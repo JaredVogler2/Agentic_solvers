@@ -41,7 +41,7 @@ Putting z=1/r transforms this exactly into
 z^4-z-1=0.
 
 Hence
-w*=z*^-3=0.549700501207...,
+w*=z*^-3=0.549700477902...,
 and the two optimal thresholds are identical.
 
 ## Significance
