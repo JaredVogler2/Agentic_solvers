@@ -27,3 +27,8 @@ If algebraic substitution shows Feliu's phi/psi construction is exactly the same
 3. Symbolically test Q'(s)=0 and d=Q(s) under K1=psi(s), K4=phi(...).
 4. Develop optimal-SONC duality proof.
 5. Search for additional CRN/signomial supports satisfying three-level elimination.
+
+## Stronger conclusion after proof-level read
+Feliu Theorem 4.4 proof explicitly states that the boundary is determined by a two-variable minimization, analytically finds the unique positive x3 minimizer for fixed x1, substitutes it to obtain phi(x1,...), and then minimizes phi in x1. Thus the DP-specialized 2D-to-1D optimization pathway is prior-art-equivalent in substance. A formula-level identity test remains useful for exposition, but is no longer required to reject a DP-only novelty claim.
+
+**Decision:** kill the DP-only 'new dimensional reduction' manuscript thesis. Retain DP as a worked application of the broader support-guided method and as a source of new consequences (support-direction uniqueness, degree-12 support bound, exact certificate pipeline, scaling invariance, and analytic weighted-cover bridge).
