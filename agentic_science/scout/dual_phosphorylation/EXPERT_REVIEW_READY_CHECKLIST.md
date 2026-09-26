@@ -32,7 +32,7 @@ The project is ready to hand to expert human reviewers only when every item belo
 - [x] SAGE/ECOS 100-instance comparison.
 - [x] exact weighted-cover Example 3.3 identity.
 - [x] second CRN symbolic regression.
-- [ ] rank-aware detector CI green.
+- [x] rank-aware detector CI green (repair commit 92c7859c; subsequent main workflows green).
 - [ ] freeze representative outputs as machine-readable JSON/CSV.
 - [ ] dependency lock / environment manifest and release checksum.
 
