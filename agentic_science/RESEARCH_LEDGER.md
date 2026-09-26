@@ -171,3 +171,36 @@ A claim can only be promoted by an agent other than the one that made it.
 - Provenance / Evidence / Novelty: KNOWN / source-verified / prior-art collision.
 - Confidence: 0.999.
 - Next: exact formula identity test against phi/psi; pivot publication thesis to general support theorem / optimal SONC relation / algorithmic advantage / new applications if equivalent.
+
+
+### F-TLE-001: Unique centered three-level direction for DP support
+- Date: 2026-09-26
+- Claim: after translating beta=(2,1), the only primitive centered three-level integer direction is +/- (0,1).
+- Evidence: finite-support proof using shifted points (-2,0),(-1,0),(1,0),(2,0); bounded computational cross-check through infinity norm 8.
+- Provenance / Evidence / Novelty: OURS / PROVED / novelty uncertain.
+- Next: lattice-width prior-art audit and general detection theorem.
+
+### F-TLE-002: Support-only stationary degree bound
+- Date: 2026-09-26
+- Claim: for Laurent ranges A:[aA,bA], B:[aB,bB], C:[aC,bC], the squared stationary Laurent polynomial lies in an explicit [L,U], giving ordinary degree <=U-L after clearing denominators. DP specializes to degree <=12, attained generically.
+- Provenance / Evidence / Novelty: OURS / PROVED / novelty uncertain.
+- Next: sparse resultant/discriminant literature audit.
+
+### F-TLE-003: Reference speed benchmark
+- Date: 2026-09-26
+- Claim: arbitrary positive coefficients on DP support: TLE and direct 2-D minimization agree to ~1e-14 or better; 1000-instance speedup 8.67x and independent 5000-instance speedup 8.05x in SciPy reference implementations.
+- Provenance / Evidence / Novelty: OURS / REPRODUCED / D.
+- Caveat: not yet compared to mature AGE/REP/SONC solver.
+
+### F-DP-010: Common-rate scaling invariance
+- Date: 2026-09-26
+- Claim: kappa->lambda*kappa leaves K_i invariant, scales a,b by lambda^2 and all face coefficient magnitudes by lambda^5. Case-4 membership, exact face classification, and pure/weighted cover classifications are invariant. Uniform [0,N]^12 conditioned experiments therefore have identical theoretical classification probabilities for all N>0.
+- Provenance / Evidence / Novelty: OURS / PROVED + numerical regression / novelty uncertain.
+- Prior-art note: Cai et al. explicitly use N=0.1,1,10,100 to compare near/far behavior and report similar behavior, but targeted text search did not reveal this homogeneity explanation.
+- Next: broader CRN scaling literature audit.
+
+### F-TLE-004: Exact weighted-cover bridge for Cai Example 3.3
+- Date: 2026-09-26
+- Claim: TLE gives z*=positive root of z^4-z-1=0 and c*=3.799604753596...; Cai's weighted-cover optimum satisfies w*=z*^-3=0.549700501207..., giving the same algebraic equation and threshold.
+- Provenance / Evidence / Novelty: OURS derivation / PROVED for example / general duality prior art.
+- Next: formulate support-structured primal-dual certificate-recovery theorem; novelty must exceed generic AGE duality.
