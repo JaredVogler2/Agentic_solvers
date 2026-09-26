@@ -48,3 +48,13 @@ Reference detector: experiments/tle_001_detect.py.
 
 ## Publication kill rule
 If TLE reduces to standard known partial minimization with no new support theorem, complexity result, iterability result, or application, do not submit the current paper. Redirect to another research branch.
+
+
+## Checkpoint 2026-09-26 — TLE theorem expansion
+Committed before further expensive work:
+- SONC_PRIOR_ART_CORRECTION.md: generic optimal SONC and one-negative-term exactness are prior art; cannot be novelty thesis.
+- TLE_002_SUPPORT_DETECTION.md + tle_002_exact_detect.py: centered three-level condition and finite exact basis enumeration; O(C(m,n)3^n) candidates for fixed full dimension.
+- TLE_003_DEGREE_BOUND.md: general Laurent exponent-range stationary degree bound; DP specialization gives sharp degree <=12.
+- TLE_004_ITERATED_CLASS.md: rigorous sufficient closure class when A*C is a square finite Laurent/signomial; induction permits repeated elimination.
+- lean/TLEGlobal.lean: generalized forall-y nonnegativity iff eliminated threshold theorem; CI triggered at commit 1e16a68b.
+Current highest novelty risk: literature collision for lattice-width/partial minimization theorem and whether TLE-2/TLE-3 combination is known.
