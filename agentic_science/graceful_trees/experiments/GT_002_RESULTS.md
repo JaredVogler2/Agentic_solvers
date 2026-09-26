@@ -17,7 +17,7 @@ Independent local execution of the transparent DFS graceful-label solver over Ne
 |10|106|34,331|3,813.0|
 |11|235|274,795|16,689.5|
 
-All 435? No: sum must be checked before citing a total. Per-order counts above are the authoritative record.
+The per-order counts sum to 435 nonisomorphic trees. All 435 returned a graceful labeling and passed the exact witness predicate.
 
 Every enumerated tree returned a graceful labeling and passed the exact witness predicate. This is reproduction only; the literature frontier is much higher.
 
