@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --upgrade pip
-      - run: pip install numpy scipy sympy
+      - run: pip install numpy scipy sympy sageopt
       - name: Support direction
         run: python tle_001_detect.py
       - name: Scaling invariance
@@ -33,3 +33,5 @@ jobs:
         run: python tle_002_benchmark.py
       - name: Second CRN application
         run: python tle_005_pantea_crn.py
+      - name: SAGE proof-based comparison
+        run: python tle_006_sageopt_benchmark.py
