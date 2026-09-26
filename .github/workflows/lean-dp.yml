@@ -7,14 +7,19 @@ on:
   pull_request:
     paths:
       - 'agentic_science/scout/dual_phosphorylation/lean/**'
+      - '.github/workflows/lean-dp.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: agentic_science/scout/dual_phosphorylation/lean
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-      - run: lake update
-      - run: lake build
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib
+        working-directory: agentic_science/scout/dual_phosphorylation/lean
+        run: lake update
+      - name: Build formalization
+        working-directory: agentic_science/scout/dual_phosphorylation/lean
+        run: lake build

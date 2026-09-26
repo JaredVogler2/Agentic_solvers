@@ -1,11 +1,5 @@
 import Mathlib
 
-/-!
-Formal core of the y-elimination used in the dual-phosphorylation hexagon.
-This deliberately formalizes the elementary exact step first; coercivity and
-strict-convexity uniqueness are separate proof obligations.
--/
-
 namespace DPHexagon
 
 open Real
@@ -32,14 +26,31 @@ theorem eliminate_y_attained
     let y := Real.sqrt (A / C)
     A / y + C * y = 2 * Real.sqrt (A * C) := by
   dsimp
+  let s : ℝ := Real.sqrt (A / C)
   have hAC : 0 < A / C := div_pos hA hC
-  have hs : 0 < Real.sqrt (A / C) := Real.sqrt_pos.2 hAC
-  have hs2 : (Real.sqrt (A / C))^2 = A / C := Real.sq_sqrt (le_of_lt hAC)
+  have hs : 0 < s := Real.sqrt_pos.2 hAC
+  have hs0 : s ≠ 0 := ne_of_gt hs
   have hC0 : C ≠ 0 := ne_of_gt hC
-  have hs0 : Real.sqrt (A / C) ≠ 0 := ne_of_gt hs
-  -- Normalize both sides through the positive square-root relation.
-  rw [div_eq_iff hs0]
-  field_simp [hC0] at hs2 ⊢
-  nlinarith [Real.sq_sqrt (mul_nonneg (le_of_lt hA) (le_of_lt hC))]
+  have hs2 : s ^ 2 = A / C := by
+    dsimp [s]
+    exact Real.sq_sqrt (le_of_lt hAC)
+  have hAs : A = C * s ^ 2 := by
+    rw [hs2]
+    field_simp
+  have hcs_nonneg : 0 ≤ C * s := le_of_lt (mul_pos hC hs)
+  have hprod_nonneg : 0 ≤ A * C := mul_nonneg (le_of_lt hA) (le_of_lt hC)
+  have hcs2 : (C * s) ^ 2 = A * C := by
+    nlinarith [hAs]
+  have hroot2 : (Real.sqrt (A * C)) ^ 2 = A * C :=
+    Real.sq_sqrt hprod_nonneg
+  have hcsroot : C * s = Real.sqrt (A * C) := by
+    have hrnonneg : 0 ≤ Real.sqrt (A * C) := Real.sqrt_nonneg _
+    nlinarith
+  have hdiv : A / s = C * s := by
+    apply (div_eq_iff hs0).2
+    nlinarith [hAs]
+  change A / s + C * s = 2 * Real.sqrt (A * C)
+  rw [hdiv, hcsroot]
+  ring
 
 end DPHexagon
