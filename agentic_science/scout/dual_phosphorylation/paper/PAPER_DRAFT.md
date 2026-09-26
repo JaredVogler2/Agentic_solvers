@@ -73,7 +73,12 @@ The TLE threshold is
 T(c)=min_{x>0} [B(x)+2 sqrt(A(x)C(x))].
 For kinetic coefficients, this is an alternative scalar representation of the exact face nonnegativity decision. It must not be presented as a new complete network classification; the exact algebraic relation to Feliu Theorem 4.4 remains a required comparison.
 
-## 6. Verification and computation
+## 6. Common-rate scaling invariance
+Under common scaling kappa_i -> lambda*kappa_i, all Michaelis-Menten K_i are invariant, a and b are homogeneous of degree 2, and all eleven face-coefficient magnitudes are homogeneous of degree 5. Hence the case-4 condition, face nonnegativity, TLE threshold decision, and every pure/weighted circuit-cover decision are invariant.
+
+Consequently, if U is uniform on [0,1]^12, then N U is uniform on [0,N]^12 and conditioning on a>0,b<0 preserves the same projective distribution for every N>0. The N=0.1,1,10,100 box experiments used in prior empirical work therefore have identical theoretical classification probabilities; differences are Monte Carlo/numerical variation. This proposition should be checked for prior-art novelty, but it already simplifies the reproduction protocol and explains the reported weak dependence on box size.
+
+## 7. Verification and computation
 Completed:
 - Lean verification of the sharp y-elimination lower bound and attainment;
 - 3,000 adversarial coefficient vectors over roughly 12 orders of magnitude;
@@ -85,13 +90,13 @@ Completed:
   * N=5,000 independent seed, max relative discrepancy 1.18e-14, reference speedup 8.05x.
 The timing baseline is direct two-dimensional BFGS and is not yet a fair comparison to a mature AGE/relative-entropy solver.
 
-## 7. Relation to AGE/SONC
+## 8. Relation to AGE/SONC
 One-negative-term exactness and optimal SONC computation are prior art. The research question is whether centered three-level support yields a provable preprocessing/elimination rule that reduces generic relative-entropy/SONC problem dimension, admits explicit algebraic certificates, and can be detected from support geometry. For the DP application, an additional goal is to recover or interpret optimal circuit allocations from the TLE minimizer, but this is not yet claimed as new.
 
-## 8. Iterated elimination
+## 9. Iterated elimination
 Exact repetition is not automatic because sqrt(A C) generally leaves the finite signomial class. A sufficient tractable case occurs when A(u)C(u) is a perfect square in the retained algebraic class, in which case the reduced expression remains finite and another centered three-level coordinate may be eliminated. A useful paper requires a nontrivial support/factorization characterization rather than this observation alone.
 
-## 9. Remaining publication gates
+## 10. Remaining publication gates
 1. Complete algebraic identity comparison with Feliu Theorem 4.4.
 2. Complete literature audit of lattice-width-based variable elimination and partial minimization in geometric/signomial programming.
 3. Green CI for the Lean global iff theorem; extend formalization if cost-effective.
