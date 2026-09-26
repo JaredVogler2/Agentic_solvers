@@ -1,0 +1,6 @@
+0 1 2 3 1 5	total=8 constrained=4
+0 1 2 2 2 1	total=24 constrained=2
+0 1 2 2 1 5	total=8 constrained=2
+0 1 2 2 1 1	total=16 constrained=2
+0 1 2 1 4 1	total=4 constrained=1
+0 1 1 1 1 1	total=240 constrained=1

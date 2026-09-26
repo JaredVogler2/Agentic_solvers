@@ -21,11 +21,9 @@ Before extending any bound, the search engine had to reproduce what is already p
 | 14 | 3159 | 147 | 145 + 2 = 147 |
 | 15 | 7741 | 254 | 250 + 4 = 254 |
 
-All nine counts agree. This checks two things:
-- The exhaustive branch of the search is sound: its pruning and symmetry reductions lose no labeling.
-- The search is complete enough to decide every tree at these sizes.
+All nine counts agree. This shows the exhaustive branch of the search is sound **in α mode**: its pruning and symmetry reductions keep at least one α-labeling for every tree that has one.
 
-The α mode shares the search engine with the `sem` and `odd` modes. Only the label and edge-value masks differ.
+It does not by itself validate the `sem` and `odd` modes. Those have their own candidate masks, the `sem` window enumeration, and their own root restrictions. R5 covers them directly.
 
 ## R2. Super edge-magic trees, n ≤ 17 (Lee & Shan 2002) — REPRODUCED
 
@@ -38,6 +36,30 @@ Every tree with 2 ≤ n ≤ 12 vertices received an odd-graceful labeling. Same 
 ## R4. Tree counts
 
 Our certificate streams have t(n) lines for every completed n, where t(n) is OEIS A000055 (1, 1, 1, 2, 3, 6, 11, 23, 47, 106, 235, 551, 1301, 3159, 7741, 19320, 48629, 123867, 317955, 823065, 2144505, 5623756, 14828074, 39299897, 104636890, 279793450, … for n = 1, 2, …). We computed t(n) with Otter's formula (`src/tree_counts.py`) before the runs, and the independent checker recomputes it separately.
+
+## R5. Soundness of the search in every mode — VALIDATED (red team)
+
+The red team built a counting variant of the production source: no early stop, no budget, construction off. It compared, tree by tree, the number of labelings the reduced search can reach against an independent brute-force count under the same root and sibling constraints:
+
+| Mode | n |
+|---|---|
+| sem, fixed windows | ≤ 12 |
+| sem, free window | ≤ 10 |
+| odd | ≤ 11 (18,319,358 constrained labelings out of 226M at n = 11) |
+| grac | ≤ 10 |
+| alpha | ≤ 10, including all 19 trees with no α-labeling |
+
+Every count matched. The constrained count was nonzero exactly when the unrestricted count was.
+
+Separately, the production binary's NONE answers were compared with brute force on **all connected graphs**:
+- sem with n ≤ 8 (7,854 NONE at n = 8);
+- odd with n ≤ 8 (10,935 NONE at n = 8);
+- sem free-window with n ≤ 7;
+- grac with n ≤ 6.
+
+There were 0 unsound NONE answers and 0 invalid labelings. The number of connected graphs found odd-graceful equals the number of connected bipartite graphs (OEIS A005142) for n ≤ 8.
+
+The harness and the brute-force counts are in `validation/redteam/`.
 
 ## Discrepancies
 

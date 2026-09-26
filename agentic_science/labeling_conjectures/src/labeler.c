@@ -26,9 +26,10 @@
  * choosing the eligible unlabelled vertex (adjacent to the labelled set) with
  * the fewest candidate labels, restarted with a growing backtrack budget.
  *
- * Pruning is sound (no labeling is lost):
+ * Pruning and symmetry reductions keep at least one labeling in every
+ * symmetry class, so an exhausted search (NONE) means no labeling exists:
  *   - a labelled vertex needs at least as many distinct usable edge values as
- *     it has unlabelled neighbours;
+ *     it has unlabelled neighbours (a necessary condition);
  *   - symmetry: the labeling problem is invariant under f -> c - f
  *     (c = n+1, m, 2m-1 for sem, grac, odd), so the first vertex gets a label
  *     in the lower half (sem, grac) or an even label (odd);
@@ -36,6 +37,7 @@
  *     isomorphic as rooted trees can be exchanged together with their labels,
  *     so their roots get increasing labels; in other graphs only pendant
  *     vertices with a common neighbour are ordered this way.
+ * Every labeling is re-checked by check_labels() before it is printed.
  * A NONE answer is only as trustworthy as this code; certificates are checked
  * by an independent program.
  */
@@ -338,9 +340,11 @@ static int check_labels(void) {
             if (val > mx) mx = val;
         }
     if (mode == SEM && mx - mn != m - 1) return 0;
-    if (mode == ALPHA) { /* threshold property */
-        int a = 0; for (int v = 0; v < n; v++) a += color[v] == color[root];
-        (void)a;
+    if (mode == ALPHA) { /* threshold property: the root's class gets exactly the labels 0..a-1 */
+        int a = 0;
+        for (int v = 0; v < n; v++) a += color[v] == color[root];
+        for (int v = 0; v < n; v++)
+            if ((color[v] == color[root]) != (lab[v] < a)) return 0;
     }
     return 1;
 }
@@ -401,7 +405,11 @@ static long long solve(long long cap) {
         classMask[0] = rangeMask(0, a - 1);
         classMask[1] = rangeMask(a, m);
     }
-    if (m == 0) { lab[0] = (mode == SEM) ? 1 : 0; return 0; }
+    if (m == 0) {
+        if (mode == ODD) return -2; /* no injection into the empty range {0..2m-1} */
+        lab[0] = (mode == SEM) ? 1 : 0;
+        return 0;
+    }
     labelMask = rangeMask(lo, hi);
     if (useConstruct && construct()) { nconstructed++; return 0; }
     if (mode == SEM) values = rangeMask(3, 2 * n - 1);
@@ -494,6 +502,10 @@ int main(int argc, char **argv) {
             printf("%s\t%s\n", r == -2 ? "NONE" : "FAIL", line);
             continue;
         }
+        if (m > 0 && !check_labels()) {
+            fprintf(stderr, "internal error: invalid labeling produced for %s\n", line);
+            return 4;
+        }
         sumbt += r;
         if (r > maxbt) { maxbt = r; strcpy(hardest, line); }
         int b = 0; while (b < 63 && (1LL << b) <= r) b++;
@@ -502,6 +514,7 @@ int main(int argc, char **argv) {
         for (int i = 0; i < n; i++) printf(i ? " %d" : "%d", lab[i]);
         putchar('\n');
     }
+    if (ferror(stdin)) { fprintf(stderr, "read error on stdin\n"); return 3; }
     if (fflush(stdout) != 0 || ferror(stdout)) { fprintf(stderr, "write error on stdout\n"); return 3; }
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double secs = (t1.tv_sec - t0.tv_sec) + 1e-9 * (t1.tv_nsec - t0.tv_nsec);

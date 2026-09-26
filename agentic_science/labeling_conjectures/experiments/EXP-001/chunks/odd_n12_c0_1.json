@@ -1,0 +1,1 @@
+{"mode": "odd", "n": 12, "res": 0, "mod": 1, "seed": 1200037, "cap": 2000000000, "graphs": 551, "labelled": 551, "fail": 0, "none": 0, "cpu_seconds": 0.01, "wall_seconds": 0.02, "mean_bt": 128.3, "max_bt": 5349, "constructed": 272, "hardest": "0 1 2 2 2 2 1 7 1 9 1 1", "sha256": "25d093349f81ee90e2233ad686c50ec9e7c3e1b9e0af4b29263cf758ba49b240"}

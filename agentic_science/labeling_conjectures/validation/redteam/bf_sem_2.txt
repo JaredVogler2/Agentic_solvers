@@ -1,0 +1,1 @@
+0 1	total=2 constrained=1
