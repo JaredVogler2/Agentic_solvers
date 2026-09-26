@@ -1,0 +1,1 @@
+{"mode": "sem", "n": 11, "res": 0, "mod": 1, "seed": 1100034, "cap": 2000000000, "graphs": 235, "labelled": 235, "fail": 0, "none": 0, "cpu_seconds": 0.01, "wall_seconds": 0.01, "mean_bt": 121.9, "max_bt": 2100, "constructed": 136, "hardest": "0 1 2 3 3 2 6 6 1 9 10", "sha256": "33b6ddf74ee274d0693a6fffd163632b1a5e7bff176f6a48d14b5e88242ef6ba"}

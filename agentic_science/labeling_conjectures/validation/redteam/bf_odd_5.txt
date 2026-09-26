@@ -1,0 +1,3 @@
+0 1 2 2 1	total=52 constrained=13
+0 1 2 1 4	total=40 constrained=10
+0 1 1 1 1	total=48 constrained=1

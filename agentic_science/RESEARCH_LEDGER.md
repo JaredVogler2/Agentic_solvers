@@ -212,3 +212,40 @@ A claim can only be promoted by an agent other than the one that made it.
 - Provenance / Evidence / Novelty: OURS formalization / FORMALLY VERIFIED / elementary theorem, no standalone novelty.
 - Verification: Lean 4.24 + Mathlib GitHub Actions run 36254355722 success; PR #3 merged as b6eba8721a1c64c070fe0a9f92d2283e32ef6e5a.
 - Next: formalize support-to-A/B/C construction only if it materially improves submission.
+
+
+### F-LC-001: Every tree with 2..23 vertices is odd-graceful
+- Date: 2026-09-26
+- Project: Labeling conjectures (fork of Graceful Trees)
+- Claim (precise): every tree T with 2 <= |V(T)| <= 23 has an injection f: V -> {0,...,2m-1} (m = |E|) whose edge differences are exactly {1,3,...,2m-1}. This is Gnanajothi's conjecture (1991), previously verified to 12 vertices (Barrientos; Gallian DS6 28th ed. 2025, section 3.6).
+- Provenance / Evidence / Novelty: OURS / CERTIFIED / C (known conjecture, stronger verification; prior-art audit found no extension beyond 12).
+- Evidence: `labeling_conjectures/experiments/EXP-001-sem-odd-verification.md`; 23,942,358 certificates in total for n = 2..23 (14,828,074 at n = 23); chunk SHA-256s in `EXP-001/chunks/`.
+- Counterexample attempts: exhaustive over all trees in range; no FAIL/NONE.
+- Independent verification: the Rust checker (`shared/verification/tree_label_checker`, written from PROBLEM.md alone) passes for every n; each labeling is valid, trees are pairwise non-isomorphic by a lossless canonical key, and the count equals Otter t(n). Red-team review found no blocking issue.
+- Prior-art status: `labeling_conjectures/PRIOR_ART.md`. Caveat: Brinkmann et al. (DMTCS 2012) alpha-deficit data plus "alpha implies odd-graceful" already implied the claim for all but ~1.5e5 trees in this range; unstated in the literature and not a certificate.
+- Formal-proof status: none (computational certificate).
+- Confidence: 0.999 - certificate-checked by independent code; remaining risk is a shared misreading of the definition (checked against Gallian and Barrientos).
+- Next experiment: n = 24, 25 (running), 26 (phase 2).
+
+### F-LC-002: Every tree with 2..22 vertices is super edge-magic
+- Date: 2026-09-26
+- Project: Labeling conjectures
+- Claim (precise): every tree T with 2 <= |V(T)| <= 22 has a bijection f: V -> {1,...,n} whose m edge sums are m consecutive integers. By Figueroa-Centeno-Ichishima-Muntaner-Batle (Discrete Math. 231, 2001, Lemma 1) this is super edge-magic. The conjecture is Enomoto-Llado-Nakamigawa-Ringel (1998), previously verified to 17 vertices (Lee-Shan 2002 talk; Gallian 2025 section 5.2; arXiv:2211.04029).
+- Provenance / Evidence / Novelty: OURS / CERTIFIED / C.
+- Evidence: EXP-001; 9,114,284 certificates for n = 2..22 (5,623,756 at n = 22).
+- Counterexample attempts: exhaustive over all trees in range; no FAIL/NONE.
+- Independent verification: as F-LC-001.
+- Prior-art status: as F-LC-001 (Brinkmann alpha-deficit caveat applies via "alpha implies super edge-magic" for trees).
+- Formal-proof status: none.
+- Confidence: 0.999.
+- Next experiment: n = 23 (running), 24 (phase 2).
+
+### F-LC-003: Every unicyclic graph with <= 17 vertices other than C_n, n = 1,2 mod 4, is graceful (not yet certified)
+- Date: 2026-09-26
+- Project: Labeling conjectures
+- Claim: Truszczynski's conjecture (1984) holds for all unicyclic graphs with n <= 17. No computational bound is reported in Gallian 2025.
+- Provenance / Evidence / Novelty: OURS / OBSERVED (search plus CP-SAT fallback; fallback labelings checked by a separate Python predicate) / novelty not yet audited beyond Gallian.
+- Evidence: /home/user/lc_runs/uni/ (run_unicyclic.py). 896 graphs that labeler.c gave up on at its low cap (1 at n=14, 8 at n=15, 97 at n=16, 790 at n=17; none below 14) were all labeled by the CP-SAT model.
+- Independent verification: PENDING - needs an independent unicyclic checker (canonical form plus count against A001429).
+- Confidence: 0.97 - the pipeline is sound, but there is no independent completeness check yet.
+- Next experiment: independent checker; n = 18.

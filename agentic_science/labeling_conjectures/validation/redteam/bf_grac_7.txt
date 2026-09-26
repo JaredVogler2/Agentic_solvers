@@ -1,0 +1,11 @@
+0 1 2 3 3 1 6	total=44 constrained=11
+0 1 2 3 2 1 6	total=36 constrained=18
+0 1 2 3 1 5 6	total=32 constrained=8
+0 1 2 2 2 2 1	total=192 constrained=4
+0 1 2 2 2 1 6	total=48 constrained=4
+0 1 2 2 2 1 1	total=168 constrained=7
+0 1 2 2 1 5 5	total=48 constrained=7
+0 1 2 2 1 5 1	total=52 constrained=13
+0 1 2 1 4 1 6	total=60 constrained=5
+0 1 2 1 4 1 1	total=64 constrained=8
+0 1 1 1 1 1 1	total=1440 constrained=1

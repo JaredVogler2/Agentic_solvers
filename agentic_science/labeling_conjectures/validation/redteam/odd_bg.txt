@@ -1,0 +1,11 @@
+odd n=10 trees=106 count_mismatch=0 symmetry_loss=0 no_labeling=0
+odd n=11 trees=235 count_mismatch=0 symmetry_loss=0 no_labeling=0
+FREEWIN sem n=2 mismatches=0 trees=1
+FREEWIN sem n=3 mismatches=0 trees=1
+FREEWIN sem n=4 mismatches=0 trees=2
+FREEWIN sem n=5 mismatches=0 trees=3
+FREEWIN sem n=6 mismatches=0 trees=6
+FREEWIN sem n=7 mismatches=0 trees=11
+FREEWIN sem n=8 mismatches=0 trees=23
+FREEWIN sem n=9 mismatches=0 trees=47
+FREEWIN sem n=10 mismatches=0 trees=106
