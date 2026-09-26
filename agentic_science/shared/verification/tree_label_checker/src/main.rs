@@ -27,9 +27,23 @@
 //! spaces, exactly one TAB, lines terminated by LF. Anything else is invalid;
 //! `FAIL<TAB>...` / `NONE<TAB>...` lines are counted separately as invalid.
 //!
-//! CHECKS: see `check_line` (validity), tree.rs (canonical form), otter.rs (t(n)).
+//! CHECKS (per line): exactly n parent entries and n labels; the parent array
+//! is a tree on vertices 1..n (entries in 0..n, no self-parent, exactly one
+//! root, connected; hence n-1 edges and acyclic); the labeling satisfies the
+//! definition of the property literally (labels.rs). Distinctness: every valid
+//! line's tree gets an exact canonical key (tree.rs); keys are sorted and must
+//! be pairwise distinct. Completeness: t(n) is computed here by Otter's formula
+//! in exact integer arithmetic, cross-checked by a centroid count (otter.rs).
+//!
 //! VERDICT: PASS iff lines == t(n), every line is a valid certificate, the
 //! canonical keys are pairwise distinct, and no input error occurred.
+//! Soundness: distinct keys => pairwise non-isomorphic trees (the key is an
+//! isomorphism invariant), and t(n) pairwise non-isomorphic trees on n
+//! vertices are all trees on n vertices.
+//!
+//! In stdin mode the checker cannot see a failure of the producer (e.g. zstd):
+//! run pipelines with `set -o pipefail`. In FILE mode zstd failures are
+//! detected and force FAIL.
 //!
 //! OUTPUT: one JSON object on stdout. Exit status 0 = PASS, 1 = FAIL, 2 = usage error.
 
@@ -387,7 +401,7 @@ impl Pump {
                 // A single line longer than the buffer: certainly malformed.
                 if !self.skipping {
                     ck.lines += 1;
-                    let head = self.buf[..MAX_SHOWN_BYTES].to_vec();
+                    let head = self.buf[..MAX_SHOWN_BYTES.min(self.buf.len())].to_vec();
                     ck.record_invalid(CAT_MALFORMED, "malformed line: longer than the input buffer", &head);
                     self.skipping = true;
                 }
@@ -665,11 +679,15 @@ fn cmd_check(args: &[String]) -> i32 {
         stored
     ));
     o.push_str(&format!(
-        "\"read_check_seconds\":{:.3},\"total_seconds\":{:.3},\"lines_per_second\":{:.0}",
+        "\"read_check_seconds\":{:.3},\"total_seconds\":{:.3},\"lines_per_second\":{:.0},",
         read_secs,
         total_secs,
         ck.lines as f64 / read_secs.max(1e-9)
     ));
+    match peak_rss_bytes() {
+        Some(b) => o.push_str(&format!("\"peak_rss_bytes\":{}", b)),
+        None => o.push_str("\"peak_rss_bytes\":null"),
+    }
     o.push('}');
     let stdout = io::stdout();
     let mut w = stdout.lock();
@@ -680,6 +698,14 @@ fn cmd_check(args: &[String]) -> i32 {
     } else {
         1
     }
+}
+
+/// Peak resident set size of this process (Linux /proc), if available.
+fn peak_rss_bytes() -> Option<u64> {
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    let line = status.lines().find(|l| l.starts_with("VmHWM:"))?;
+    let kb: u64 = line.split_whitespace().nth(1)?.parse().ok()?;
+    Some(kb * 1024)
 }
 
 fn cmd_otter(args: &[String]) {

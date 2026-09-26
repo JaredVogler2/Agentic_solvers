@@ -101,10 +101,6 @@ impl TreeWork {
         }
     }
 
-    pub fn n(&self) -> usize {
-        self.n
-    }
-
     /// `p[i-1]` is the parent of vertex i (1-based), 0 marks the root.
     /// Accepts iff the edges {i, p_i} (p_i != 0) form a tree on vertices 1..n:
     /// every entry in 0..n, no self-parent, exactly one root (so exactly n-1
