@@ -55,3 +55,17 @@ This is a genuine second scientific application of the support-guided eliminatio
 - the full AGE/relative-entropy optimum for the bivariate core;
 - later SAGE treatments of this exact CRN;
 - whether later papers already optimize the same seven-term core jointly.
+
+
+## Later-literature collision audit — 2026-09-26
+A targeted audit found that later signomial/SAGE literature explicitly returns to the Pantea-Koeppl-Craciun chemical-dynamics problem:
+- Riley Murray's thesis, *Applications of convex analysis to signomial and polynomial optimization*, Section 4.3, applies conditional SAGE to a CRN problem described by Pantea, Koeppl and Craciun and frames Jacobian-determinant injectivity in signomial variables.
+- Murray/Chandrasekaran/Wierman-related SAGE literature identifies the monomial-dominating posynomials of Pantea et al. as close predecessors of AGE/SAGE methods.
+
+Therefore:
+- DO NOT claim that TLE is the first modern signomial/convex treatment of the Pantea CRN;
+- DO NOT use this application alone as evidence of methodological novelty;
+- retain only the narrower potentially new statement: the specific seven-term bivariate core admits the explicit exact scalar threshold written above, with a degree-6 general stationary bound and quartic specialization for Example 1.
+- before calling even that formula new, search Murray's thesis/papers and supplements for an equivalent closed-form elimination of this exact core.
+
+Publication role: supporting worked example / algebraic specialization unless the narrower formula survives expert prior-art review.
