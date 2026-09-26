@@ -67,3 +67,6 @@ if __name__=="__main__":
     # Rank-deficient support embedded in R^3: all points z=0.
     emb=[(a,b,0) for a,b in dp]
     ans2=detect(emb,(2,1,0));print("embedded",ans2);assert ans2[0][0]==(0,1,0)
+    # beta need not occur among positive-support terms.
+    no_beta=[a for a in dp if a!=(2,1)]
+    ans3=detect(no_beta,(2,1));print("beta_absent",ans3);assert ans3[0][0]==(0,1)
