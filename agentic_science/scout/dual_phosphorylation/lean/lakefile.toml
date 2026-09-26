@@ -1,0 +1,6 @@
+name = "DPHexagon"
+version = "0.1.0"
+defaultTargets = ["DPHexagon"]
+
+[[lean_lib]]
+name = "DPHexagon"
