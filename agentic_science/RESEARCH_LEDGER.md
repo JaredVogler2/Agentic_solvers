@@ -201,7 +201,7 @@ A claim can only be promoted by an agent other than the one that made it.
 
 ### F-TLE-004: Exact weighted-cover bridge for Cai Example 3.3
 - Date: 2026-09-26
-- Claim: TLE gives z*=positive root of z^4-z-1=0 and c*=3.799604753596...; Cai's weighted-cover optimum satisfies w*=z*^-3=0.549700501207..., giving the same algebraic equation and threshold.
+- Claim: TLE gives z*=positive root of z^4-z-1=0 and c*=3.799604753596...; Cai's weighted-cover optimum satisfies w*=z*^-3=0.549700477902..., giving the same algebraic equation and threshold.
 - Provenance / Evidence / Novelty: OURS derivation / PROVED for example / general duality prior art.
 - Next: formulate support-structured primal-dual certificate-recovery theorem; novelty must exceed generic AGE duality.
 
