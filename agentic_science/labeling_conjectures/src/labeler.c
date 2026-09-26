@@ -383,6 +383,8 @@ static u128 values;
 static int fixwin = 1; /* sem: branch on the position of the sum window */
 static int useConstruct = 1;
 static long long nconstructed = 0;
+static int skipCycle = 0;
+static long long ncycles = 0;
 
 /* returns backtracks used (>=0), -1 if the cap was hit, -2 if no labeling exists */
 static long long solve(long long cap) {
@@ -464,6 +466,7 @@ int main(int argc, char **argv) {
     long long cap = argc > 2 ? atoll(argv[2]) : 100000000LL;
     if (getenv("FREEWIN")) fixwin = 0;
     if (getenv("NOCONSTRUCT")) useConstruct = 0;
+    if (getenv("SKIPCYCLE")) skipCycle = 1;
     if (argc > 3) rng ^= strtoull(argv[3], 0, 10) * 0x2545F4914F6CDD1DULL;
     if (!rng) rng = 1;
 
@@ -478,6 +481,11 @@ int main(int argc, char **argv) {
         if (!L || line[0] == '>') continue;
         if (!parse_line(line)) { fprintf(stderr, "bad line: %s\n", line); return 1; }
         if (2 * m + 2 > 127 || n + 1 > 127) { fprintf(stderr, "graph too large: %s\n", line); return 1; }
+        if (skipCycle && m == n) {
+            int allTwo = 1;
+            for (int i = 0; i < n; i++) allTwo &= deg[i] == 2;
+            if (allTwo) { printf("CYCLE\t%s\n", line); ncycles++; continue; }
+        }
         make_symmetry();
         count++;
         long long r = solve(cap);
@@ -494,12 +502,13 @@ int main(int argc, char **argv) {
         for (int i = 0; i < n; i++) printf(i ? " %d" : "%d", lab[i]);
         putchar('\n');
     }
+    if (fflush(stdout) != 0 || ferror(stdout)) { fprintf(stderr, "write error on stdout\n"); return 3; }
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double secs = (t1.tv_sec - t0.tv_sec) + 1e-9 * (t1.tv_nsec - t0.tv_nsec);
     fprintf(stderr, "mode=%s graphs=%lld labelled=%lld fail=%lld none=%lld time=%.2fs "
-            "mean_bt=%.1f max_bt=%lld constructed=%lld hardest=[%s]\n", argv[1], count,
+            "mean_bt=%.1f max_bt=%lld constructed=%lld cycles_skipped=%lld hardest=[%s]\n", argv[1], count,
             count - fails - none, fails, none, secs,
-            count ? (double)sumbt / count : 0.0, maxbt, nconstructed, hardest);
+            count ? (double)sumbt / count : 0.0, maxbt, nconstructed, ncycles, hardest);
     fprintf(stderr, "bt_hist(log2):");
     for (int b = 0; b < 64; b++) if (hist[b]) fprintf(stderr, " %d:%lld", b, hist[b]);
     fprintf(stderr, "\n");
