@@ -10,15 +10,15 @@ Date: 2026-09-26
 | High precision witness | PASS | 80-digit recomputation |
 | Exact retained-witness certificate | PASS-core | rational degree-12 root isolation, exact sign filtering, rational positive margin lower bound in dp_009 |
 | Generic symbolic stationary equation | PASS | degree 12, 13 nonzero powers generically |
-| Lean lower-bound lemma | COMPILED in prior failed build | CI reached theorem source; lower-bound lemma passed |
-| Lean attainment lemma | IN PROGRESS | first source compile found tactic error; repaired algebraically; rerun pending |
+| Lean lower-bound lemma | FORMALLY VERIFIED | Lean 4.24 + Mathlib CI run 36251813245 passed; merged to main in a8dcb7c5 |
+| Lean attainment lemma | FORMALLY VERIFIED | repaired proof compiled in Lean 4.24 + Mathlib CI run 36251813245; merged to main in a8dcb7c5 |
 | Full Lean reduction/uniqueness | OPEN | after elementary lemmas compile |
 | Pure-cover benchmark | PASS-initial | 30k case-4 samples, exact-only 29, false-positive 0 |
 | Published sampling-protocol reproduction | OPEN | match Cai box sizes/sample process exactly |
 | Weighted-cover comparison | PARTIAL | toy optimum + unrestricted optimizer; all published homotopies pending |
 | SONC prior-art audit | PARTIAL | generic optimization known |
 | Feliu 2020/2022 audit | CRITICAL CORRECTION COMPLETE at high level | Feliu already completely determines kinetic region and parameterizes boundary |
-| Novelty vs Feliu Section 4 boundary | OPEN / HIGHEST RISK | determine whether 1-D reduction is merely algebraic reparameterization or publishably simpler |
+| Novelty vs Feliu Section 4 boundary | HIGH-RISK PARTIAL COLLISION | Theorem 4.4 already analytically eliminates x3 and parametrizes boundary by s=x1; DP-only dimensional-reduction novelty is unsafe. Exact formula identity test remains. |
 | Manuscript | DRAFT | paper/PAPER_DRAFT.md, scope corrected |
 | External expert review | OPEN | essential before submission |
 
