@@ -38,3 +38,22 @@ Potential neutral terminology:
 - circuit/AGE certificates for width-two supports;
 - tropical / A-discriminant treatments of one-negative-term signomials;
 - chemical-reaction-network parameter homogeneity/projectivization.
+
+
+## Kill-or-survive claim matrix
+
+| Candidate contribution | Closest known literature | Current assessment |
+|---|---|---|
+| AM-GM eliminate A/y+Cy | classical AM-GM / geometric programming | KNOWN; not novelty |
+| one-negative-term nonnegativity | AGE/SAGE/SONC; Wang | KNOWN |
+| optimal SONC allocation | Papp duality/column generation | KNOWN |
+| DP exact kinetic boundary | Feliu Theorem 4.4 | KNOWN |
+| DP x3 elimination / one-variable boundary | Feliu Theorem 4.4 | COLLISION |
+| centered width-two support detector | lattice-width algorithms | OPEN; exact distinguished-middle formulation audit needed |
+| fixed-dimension exact enumeration O(C(m,n)3^n) | computational geometry | OPEN |
+| Laurent stationary-degree bound | sparse elimination/fewnomial theory | OPEN; likely elementary but useful |
+| iterated elimination under AC=D^2 | variable elimination / GP factorization | OPEN |
+| exact preprocessing before AGE/SONC with provable dimension reduction | signomial optimization | OPEN; strongest current target |
+| detector + exact algebraic certificate generator | optimization software/presolve | OPEN, depends on theory and benchmarks |
+
+Any collision found later must be added here immediately.
