@@ -225,7 +225,8 @@ A claim can only be promoted by an agent other than the one that made it.
 - Prior-art status: `labeling_conjectures/PRIOR_ART.md`. Caveat: Brinkmann et al. (DMTCS 2012) alpha-deficit data plus "alpha implies odd-graceful" already implied the claim for all but ~1.5e5 trees in this range; unstated in the literature and not a certificate.
 - Formal-proof status: none (computational certificate).
 - Confidence: 0.999 - certificate-checked by independent code; remaining risk is a shared misreading of the definition (checked against Gallian and Barrientos).
-- Next experiment: n = 24, 25 (running), 26 (phase 2).
+- Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 2,910 alpha-deficitary trees with 13 <= n <= 18 (the trees not covered by the published bound or Brinkmann's data) have explicit certificates.
+- Next experiment: n = 24, 25 (the phase-1 runs died with the container; restart), 26 (phase 2).
 
 ### F-LC-002: Every tree with 2..22 vertices is super edge-magic
 - Date: 2026-09-26
@@ -238,6 +239,7 @@ A claim can only be promoted by an agent other than the one that made it.
 - Prior-art status: as F-LC-001 (Brinkmann alpha-deficit caveat applies via "alpha implies super edge-magic" for trees).
 - Formal-proof status: none.
 - Confidence: 0.999.
+- Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 1,251 alpha-deficitary trees at n = 18 (the only trees at n = 18 not covered by Lee-Shan or Brinkmann's data) have explicit certificates.
 - Next experiment: n = 23 (running), 24 (phase 2).
 
 ### F-LC-003: Every unicyclic graph with <= 17 vertices other than C_n, n = 1,2 mod 4, is graceful (not yet certified)

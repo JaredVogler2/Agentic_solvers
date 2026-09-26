@@ -25,3 +25,14 @@ REPRODUCTION.md references certificate streams and experiment records that are n
 
 ## Compute allocation
 Do not spend compute extending n until items 1-4 are satisfied for the already claimed ranges. Reproducibility is more valuable than one more order.
+
+## Status update — 2026-09-26 (later scheduled run; `experiments/EXP-003-regeneration-and-deficitary.md`)
+1. **DONE (regenerated).** All 93 EXP-001 chunks were rebuilt from scratch with the byte-identical phase-1 binary; every SHA-256 matches. One command: `src/regenerate_exp001.sh`.
+2. **DONE.** Manifest: `experiments/EXP-003/regen_manifest.csv`.
+3. **DONE.** The Rust checker passes all 43 (property, n) on the regenerated streams, with counts equal to Otter's t(n).
+4. **DONE for n ≤ 18.** The α-deficitary counts reproduce Brinkmann et al. for n = 7..18. The 2,910 C2-open trees (n = 13..18) and 1,251 C1-open trees (n = 18) have explicit re-checked certificates in `experiments/EXP-003/deficitary/`. n ≥ 19 is pending.
+5. Open (human or database access).
+6. **Chosen:** C1 n ≤ 22, C2 n ≤ 23.
+7. Open.
+
+**Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 23), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).
