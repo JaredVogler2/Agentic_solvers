@@ -25,3 +25,15 @@ Limitations:
 - timings depend on hardware/software;
 - the 1-D bounds [-20,20] should be replaced by coercivity-based adaptive bracketing;
 - publication comparison must include a generic conic/relative-entropy implementation and Feliu-specific boundary evaluation.
+
+## Independent larger replication
+Seed=260927, N=5000, same log-uniform coefficient distribution.
+- max relative disagreement: 1.1812853751146767e-14
+- median relative disagreement: 1.36093220e-16
+- 95th percentile: 4.13565461e-16
+- 99th percentile: 8.71161392e-16
+- direct 2-D time: 16.9270 s
+- TLE time: 2.10165 s
+- reference speedup: 8.05x
+
+This second seed/scale replication supports numerical correctness and a stable reference-implementation speed advantage, but still is not a comparison to a mature AGE/relative-entropy solver.
