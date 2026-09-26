@@ -1,14 +1,14 @@
-# Exact one-dimensional classification of the unresolved hexagonal regime in dual phosphorylation
+# An exact one-dimensional reduction for the hexagonal nonnegativity problem in dual phosphorylation
 
 **Draft manuscript — 2026-09-26. Not for submission until readiness gates pass.**
 
 ## Abstract
-The dual phosphorylation cycle has a remaining parameter regime a(eta)>0, b(eta)<0 whose monostationarity is equivalent, by prior work, to nonnegativity of a bivariate polynomial supported on a hexagonal Newton-polytope face. Recent work classifies all 16 pure SONC circuit covers and investigates restricted weighted covers, but reports the unrestricted symbolic weighting problem as computationally infeasible. We observe that after division by the unique negative monomial x^2 y, the positive part of the face polynomial has the form A(x)/y+B(x)+C(x)y. Eliminating y exactly yields the necessary-and-sufficient condition d <= min_{x>0}(B(x)+2 sqrt(A(x)C(x))). The normalized positive signomial is strictly convex and coercive in logarithmic coordinates, so the minimizer is unique. Its x-coordinate satisfies an unsquared radical stationarity equation whose squared, denominator-cleared form has degree at most 12. Thus the previously bivariate nonnegativity decision reduces to a one-dimensional globally convex problem and a finite algebraic root-isolation problem. Combining the reduction with the established equivalence between face nonnegativity and monostationarity gives an exact decision criterion for the remaining a>0,b<0 regime. Numerical adversarial tests and a 30,000-point kinetic benchmark support the implementation; formal and interval verification are ongoing.
+The dual phosphorylation cycle has a remaining parameter regime a(eta)>0, b(eta)<0 whose monostationarity is equivalent, by prior work, to nonnegativity of a bivariate polynomial supported on a hexagonal Newton-polytope face. Recent work classifies all 16 pure SONC circuit covers and investigates restricted weighted covers, but reports the unrestricted symbolic weighting problem as computationally infeasible. We observe that after division by the unique negative monomial x^2 y, the positive part of the face polynomial has the form A(x)/y+B(x)+C(x)y. Eliminating y exactly yields the necessary-and-sufficient condition d <= min_{x>0}(B(x)+2 sqrt(A(x)C(x))). The normalized positive signomial is strictly convex and coercive in logarithmic coordinates, so the minimizer is unique. Its x-coordinate satisfies an unsquared radical stationarity equation whose squared, denominator-cleared form has degree at most 12. Thus the previously bivariate nonnegativity decision reduces to a one-dimensional globally convex problem and a finite algebraic root-isolation problem. Combining the reduction with the established equivalence between face nonnegativity and monostationarity gives a simple exact one-dimensional decision criterion for the a>0,b<0 regime. Feliu et al. already provide a complete kinetic-space characterization by different boundary-parametrization machinery; our contribution is an alternative reduction, not the first complete classification. Numerical adversarial tests and a 30,000-point kinetic benchmark support the implementation; formal and interval verification are ongoing.
 
 ## 1. Introduction
 Dual phosphorylation is a canonical biochemical signaling motif. Feliu, Kaihnsa, de Wolff and Yürük relate its multistationarity to signs of a parameterized polynomial. Cai, Himmelmann and Ostermann subsequently study the difficult hexagonal face using SONC decompositions, classify all 16 pure circuit covers, and empirically investigate weighted combinations.
 
-For a>0,b<0, the only negative face coefficient occurs at the interior exponent m=(2,1). Prior work states that, when a>=0, the network is monostationary if and only if the polynomial supported on this face is nonnegative on the positive orthant. Hence an exact solution of the face nonnegativity problem resolves the remaining sign case at the level of a decision criterion.
+For a>0,b<0, the only negative face coefficient occurs at the interior exponent m=(2,1). Prior work states that, when a>=0, the network is monostationary if and only if the polynomial supported on this face is nonnegative on the positive orthant. Feliu et al. already give a complete kinetic-space characterization and boundary parametrization. Our aim is instead to simplify the face decision itself and connect it directly to the weighted-cover optimization studied later.
 
 Our main observation is elementary but consequential: the three y-levels of the projected support permit one variable to be eliminated exactly.
 
@@ -47,10 +47,10 @@ Squaring gives
 B'(x)^2 A(x)C(x)-(A'(x)C(x)+A(x)C'(x))^2=0.
 After clearing denominators the polynomial has degree at most 12. Squaring introduces extraneous roots, so candidate roots must be filtered through the original unsquared equation. Strict convexity identifies the unique valid minimizer.
 
-## 5. Consequence for dual phosphorylation
+## 5. Consequence and relation to the existing complete characterization
 Prior work classifies the sign cases of a(eta),b(eta). Cases a>=0,b>=0; a<0; and a=0,b<0 have existing classifications. In the remaining a>0,b<0 case, monostationarity is equivalent to nonnegativity of p_(eta,H). Substitution of the published coefficients into the theorem therefore gives a necessary-and-sufficient one-variable criterion for this case.
 
-This is an exact algorithmic/implicit classification. We do not claim a simple quantifier-free inequality solely in eta.
+This is an exact one-dimensional representation of the case-4 decision. It must be compared explicitly with the existing Feliu Section 4 boundary parametrization; we do not claim a new complete network classification.
 
 ## 6. Validation
 - 3,000 random positive coefficient vectors spanning roughly 12 orders of magnitude: zero discrepancies above 1e-7 between the 1-D criterion and independent 2-D log-space minimization; worst relative discrepancy ~4.5e-12.
