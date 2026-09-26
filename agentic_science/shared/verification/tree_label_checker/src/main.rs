@@ -785,3 +785,12 @@ fn usage_exit_ok() -> i32 {
     );
     0
 }
+
+#[cfg(test)]
+mod tests {
+    /// `cargo test --release` runs the built-in self-tests (exhaustive up to n = 8).
+    #[test]
+    fn builtin_selftest() {
+        assert_eq!(crate::selftest::run(8), 0);
+    }
+}
