@@ -27,6 +27,8 @@ jobs:
         run: python tle_001_detect.py
       - name: Rank-aware exact support detector
         run: python tle_007_rank_aware_detect.py
+      - name: Stationary polynomial adversarial test
+        run: python tle_008_stationary_adversarial.py
       - name: Scaling invariance
         run: python dp_010_scaling_invariance.py
       - name: Weighted bridge exact identity
