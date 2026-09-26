@@ -5,7 +5,7 @@ Date: 2026-09-26
 | Gate | Status | Evidence / next action |
 |---|---|---|
 | Elementary TLE lower bound + attainment | FORMALLY VERIFIED | Lean 4.24 + Mathlib CI run 36251813245; merged main a8dcb7c5 |
-| Global nonnegativity iff after elimination | LEAN CI RERUNNING | PR #3; first attempt exposed only expression-grouping rewrite issue, repaired with linear arithmetic |
+| Global nonnegativity iff after elimination | FORMALLY VERIFIED | Lean 4.24 + Mathlib CI run 36254355722 passed; PR #3 merged as b6eba872 |
 | DP exact rational witness | PASS-core | degree-12 rational root isolation, exact sign filter, rational positive margin |
 | DP Feliu novelty | FAIL as standalone | Feliu Theorem 4.4 already eliminates x3 and parametrizes boundary by x1 |
 | Generic AGE/SONC exactness novelty | FAIL as standalone | established one-negative-term AGE/SONC literature |
