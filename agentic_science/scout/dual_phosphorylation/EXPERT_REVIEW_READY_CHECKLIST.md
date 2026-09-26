@@ -56,3 +56,7 @@ When A-D are complete, create EXPERT_REVIEW_PACKET.md containing:
 6. known limitations;
 7. suggested journal targets.
 At that point the autonomous research phase stops. Human experts decide novelty, exposition quality, and submission suitability.
+
+
+## Adversarial implementation note
+CI run 36258109991 caught an error in the first rank-aware detector implementation: the span-coordinate functional was lifted to ambient coordinates with U.T*w, which is invalid for a non-orthonormal basis and returned (3,2) instead of the known DP direction (0,1). The theorem was unaffected. Commit 92c7859c replaces the lift by the exact rational solve U*v=w. This incident is retained as evidence of adversarial CI value; the gate remains OPEN until the repaired workflow is green.
