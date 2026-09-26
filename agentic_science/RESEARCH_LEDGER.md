@@ -74,3 +74,36 @@ A claim can only be promoted by an agent other than the one that made it.
 - Formal-proof status: None.
 - Confidence: 0.95 — simple exact constraints, but broad census validation remains pending.
 - Next experiment: Exhaust all nonisomorphic trees through a tractable order, verify tree counts and every witness independently.
+
+
+### F-SCOUT-002: Dual-phosphorylation problem has a sharply bounded unresolved face
+- Date: 2026-09-26
+- Project: Scout / CRN
+- Claim: Cai–Himmelmann–Ostermann identify a remaining hexagonal face H for which the monostationarity/nonnegativity parameter region is not fully classified; they enumerate 16 pure circuit covers and improve sufficient conditions.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: Journal of Mathematical Chemistry 63 (2025), 666–692; DOI 10.1007/s10910-024-01687-5.
+- Counterexample attempts: Not applicable; literature claim.
+- Independent verification: Pending exact reconstruction of p_(eta,H) and all 16 covers.
+- Prior-art status: Primary open-access article checked.
+- Confidence: 0.99.
+- Next experiment: DP-001 exact symbolic reproduction of the polynomial, Newton polytope and 16 pure covers; then quantify the sufficient-condition gap.
+
+### F-SCOUT-003: Rational Q^3 distance coloring retains exact finite-witness opportunities
+- Date: 2026-09-26
+- Project: Scout / Rational distance coloring
+- Claim: Joe–Noble report that unresolved distances have chromatic number in {3,4} and demonstrate computational discovery of finite 4-chromatic rational-distance subgraphs.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: Discrete Applied Mathematics 339 (2023), 216–226; arXiv:2303.09513.
+- Independent verification: Pending reproduction of one published witness.
+- Confidence: 0.99.
+- Next experiment: RD-001 exact-coordinate witness reproduction and independent 3-color UNSAT check.
+
+### F-SCOUT-004: Barnette lane has active 2026 prior-art collision
+- Date: 2026-09-26
+- Project: Scout / Barnette
+- Claim: A live 2026 ProofAtlas collaboration reports substantial retained investigation and specific remaining obligations; our branch must audit it before selecting a structural subproblem.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: ProofAtlas Barnette collaboration page, checked 2026-09-26.
+- Independent verification: Not yet performed.
+- Confidence: 0.9 because the source is a live research collaboration rather than a conventional peer-reviewed publication.
+- Next experiment: Extract exact proved/conditional statements and choose a non-colliding bounded target.
