@@ -107,3 +107,23 @@ A claim can only be promoted by an agent other than the one that made it.
 - Independent verification: Not yet performed.
 - Confidence: 0.9 because the source is a live research collaboration rather than a conventional peer-reviewed publication.
 - Next experiment: Extract exact proved/conditional statements and choose a non-colliding bounded target.
+
+
+### F-DP-003: Complete hexagon threshold reduces exactly to one dimension
+- Date: 2026-09-26
+- Project: Dual phosphorylation / CRN
+- Claim: Writing the positive hexagon polynomial divided by x^2 y as A(x)/y+B(x)+C(x)y gives the exact nonnegativity threshold T=min_{x>0}[B+2 sqrt(AC)]. The stationary candidates satisfy a degree-at-most-12 univariate polynomial after clearing denominators.
+- Provenance / Evidence / Novelty: OURS derivation / SUPPORTED computationally / novelty UNCERTAIN.
+- Cross-check: complete 21-circuit allocation optimization and direct two-variable log-convex minimization agree to floating-point precision on the retained witness.
+- Prior-art status: Generic optimal SONC convex/conic optimization is known (Papp 2023 and earlier SONC/SAGE work). Targeted searches have not yet located this support-specific one-dimensional reduction in the dual-phosphorylation literature. Full audit pending.
+- Confidence: 0.97 mathematical reduction; 0.35 novelty.
+- Next: formal proof write-up, high-precision interval certificate, exhaustive literature audit, compare against Feliu et al. formulations.
+
+### F-DP-004: Retained parameter witness lies outside every pure cover but inside complete optimum
+- Date: 2026-09-26
+- Project: Dual phosphorylation / CRN
+- Claim: At the retained kappa vector in DP_003_CANDIDATE.md, best pure cover CC(10) has threshold ratio 0.9889358637<1 while complete optimum/direct positivity threshold has ratio 1.0273141794>1.
+- Provenance / Evidence / Novelty: OURS / INDEPENDENTLY REPLICATED numerically by allocation and direct minimization / novelty UNCERTAIN.
+- Robustness: ten random allocation starts agree to ~1e-15 in threshold ratio; direct minimization agrees to floating precision; margin is +12.8296 versus pure-cover margin -5.1969.
+- Caveat: Weighted-cover improvement over pure covers is already known in Cai et al.; this witness is valuable primarily as a regression/certificate case for the unrestricted optimum.
+- Next: interval/rational certificate and comparison with the paper's restricted equal-weight homotopies.
