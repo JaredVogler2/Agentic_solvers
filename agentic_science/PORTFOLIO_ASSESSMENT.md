@@ -1,51 +1,52 @@
-# Portfolio assessment — reconnaissance round 1 (26 Sep 2026)
+# Portfolio assessment — reconnaissance 0
 
-## How the reconnaissance was done
+Date: 2026-09-26
 
-The first attempt was a 22-agent workflow: two literature sweeps per program, then vetting and ranking. It failed. On this 4-core machine only two agents run at once, and those two used up the account's usage allowance in about 35 minutes; every later agent failed on start. No results were produced.
+This is a dated reconnaissance record, not a novelty claim. Current-status claims must be rechecked against primary literature before publication.
 
-The second attempt was lean:
-- targeted searches by the coordinating agent;
-- the full text of Gallian's *Dynamic Survey of Graph Labeling*, 28th ed. (30 Oct 2025);
-- one capped prior-art audit agent (≤ 15 web calls), whose result is in `labeling_conjectures/PRIOR_ART.md`.
+## Priority order
 
-Frontier facts below were retrieved in this session unless marked UNVERIFIED.
+1. **Graph reconstruction** — highest initial allocation. Crisp finite objects, exact isomorphism tests, certificates, structural reductions, and independent implementations are practical.
+2. **Graceful trees** — excellent solver/certificate fit. Important distinction: recent n=36 work located in reconnaissance is a structured non-exhaustive corpus, not an exhaustive closure of order 36. The public literature contains historical reports beyond the reproducible published frontier; these must not be conflated.
+3. **Chemical reaction networks** — highest science/application upside. Small-network classifications provide reproducible baselines; topology-to-multistationarity remains incomplete in general.
+4. **Hadwiger–Nelson** — exact finite witnesses make certification attractive, but a major bound improvement is likely computationally difficult.
+5. **Three-body dynamics** — scientifically rich but numerical discoveries require unusually strong controls against integration artifacts and prior statistical theory.
 
-## Frontier by program
+## Gate 0: verified unresolved remainder
 
-| Program | Strongest established result (KNOWN) | Why we are not attacking the parent problem now |
-|---|---|---|
-| 1. Graph reconstruction | All graphs ≤ 13 vertices reconstructible; also tournaments ≤ 13, digraphs ≤ 9, posets ≤ 13 (McKay, *Australas. J. Combin.* 83 (2022), arXiv:2102.01942). | The next size, 14 vertices, has ≈ 2.9 × 10¹⁹ graphs versus 5.05 × 10¹³ at 13 (our count). Exhaustive extension is out of reach; only restricted classes remain. |
-| 2. Graceful trees | All trees ≤ 35 vertices graceful (Fang, arXiv:1003.3045); unpublished claim to 39. Ringel's (weaker) conjecture proved for large n (Montgomery–Pokrovskiy–Sudakov, arXiv:2001.02665). | Trees on 36 vertices: ≈ 6.2 × 10¹². Beyond one machine. |
-| 3. Reaction networks | Smallest bimolecular mass-action networks with Andronov–Hopf bifurcation need ≥ 3 species and ≥ 4 irreversible reactions; 86 minimal networks (Banaji & Boros, *Nonlinearity* 36 (2023)). | Small-network enumeration is well covered. Certified NO labels need real quantifier elimination; we have no Maple/Mathematica. |
-| 4. Three-body | Statistical theories: Stone & Leigh (*Nature* 2019), flux-based (Kol, *CMDA* 2021), Lévy-flight lifetimes (Manwadkar–Trani–Leigh, *MNRAS* 497, 2020). | Empirical and compute-heavy. Results are distributional, and a publishable result needs large ensembles across integrators. |
-| 5. Hadwiger–Nelson | 5 ≤ χ ≤ 7. Smallest known 5-chromatic unit-distance graph: 509 vertices (Parts 2020). Moser-spindle-free 5-chromatic graph on 2131 vertices (arXiv:2608.04542, Aug 2026). Density of unit-distance-avoiding sets < 1/4 (Ambrus et al., *Math. Programming* 2024). | Record-breaking constructions are heavily contested; the probability of beating 509 in a session is low. |
+### Graph reconstruction
+Target: determine whether every finite simple graph with at least three vertices is determined up to isomorphism by its vertex-deleted deck. A 2026 reduction paper still treats the general conjecture as unresolved. Initial route: reproduce small-order deck uniqueness, then mine near-collisions/hard families rather than merely extend brute force.
 
-## Chosen branch: tree-labeling conjectures (a fork of program 2)
+### Graceful trees
+Target: every tree admits a graceful labeling. Recent public records still treat the universal conjecture as open. Initial route: build two independent exact solvers, reproduce small orders, measure hard-instance structure, and search for labeling-preserving transformations.
 
-Gallian's survey shows three conjectures, close relatives of the graceful tree conjecture, whose verification bounds are far below what this machine can reach:
+### Reaction networks
+Target: structural criteria for capacity for multiple positive steady states under mass-action kinetics, initially on tightly bounded network classes. Published work completely classifies selected small classes, while no complete general characterization is known. Initial route: reproduce a published small-class classification before enumerating the next bounded class.
 
-| Conjecture | Verified to (KNOWN) | Reachable here (estimate) |
-|---|---|---|
-| Every tree is super edge-magic (Enomoto et al. 1998) | 17 vertices (Lee & Shan, 2002 talk) | 23–24 vertices |
-| Every tree is odd-graceful (Gnanajothi 1991) | 12 vertices (Barrientos) | 25–26 vertices |
-| Every unicyclic graph except C_n, n ≡ 1, 2 (mod 4), is graceful (Truszczyński 1984) | no bound reported | 17–18 vertices |
+### Three-body dynamics
+Target: not a deterministic closed-form “solution,” but testable structure in chaotic non-hierarchical encounters. Stone & Leigh (2019) give statistical outcome distributions under an ergodic treatment with agreement restricted to resonant encounters. Initial route: reproduce a narrow published distribution, then study structured residuals and failure regions.
 
-Why this branch ranks first:
-- **Probability of a correct result is high.** The searches already exceed both published bounds (see `RESEARCH_LEDGER.md`).
-- **Every claim is certifiable.** Each labeling is a certificate. An independent checker re-verifies it and recomputes the tree count from Otter's formula.
-- **Novelty risk is low.** Both bounds were verified current: Gallian, Oct 2025, plus the prior-art audit, which found no later extension. One caveat is recorded in `labeling_conjectures/PRIOR_ART.md`: Brinkmann et al.'s α-deficit data already imply both conjectures for all but about 1.5 × 10⁵ trees up to 26 vertices, but nobody has stated that, and it is not a certificate.
-- **Counterexample upside.** A tree with no labeling would refute a published conjecture.
-- **Minimal publishable unit.** A certified computational-verification paper for two or three conjectures with public certificates and checker (Paper type C in `Prompt-0` §XIV).
+### Hadwiger–Nelson
+Target: exact chromatic number of the plane. Current checked status is 5 <= chi(R^2) <= 7. Initial route: reproduce exact coloring/non-coloring certificates on known finite unit-distance subgraphs, then mutate constructions with exact-coordinate validation.
 
-## Stop conditions for this branch
+## Allocation for epoch 1
 
-- Stop extending n when a size needs more than about 3 days on 4 cores.
-- Stop the branch if the independent checker disagrees with any certificate until the cause is found.
-- Stop if the prior-art audit is contradicted by a newer source.
+- Graph reconstruction: 30%
+- Graceful trees: 25%
+- Reaction networks: 20%
+- Hadwiger–Nelson: 15%
+- Three-body: 10%
 
-## Next allocation (after this branch)
+Allocation changes only from recorded evidence: reproduction success, falsifiable conjectures generated, certificate quality, and plausible publication-sized intermediate results.
 
-1. Certified verification for bounded-degree trees at larger n. Brinkmann et al. leave at most 8 max-degree-3 trees ≤ 36 vertices open for super edge-magic.
-2. The Hadwiger–Nelson small-graph questions, where SAT with DRAT proofs gives clean certificates.
-3. Three-body, only if a specific regime with a clear gap in the statistical theories is identified.
+## Immediate experiments
+
+- GR-001: canonical vertex-deck implementation + independent verifier; enumerate small graphs and confirm no deck collision in covered range.
+- GT-001: CP-SAT graceful-label solver + independent SAT/backtracking verifier; benchmark all nonisomorphic trees through a tractable baseline.
+- CRN-001: encode fully open one-nonflow-reaction class and reproduce the published arithmetic multistationarity characterization on bounded stoichiometries.
+- HN-001: exact/rational-algebraic representation and k-colorability certificate pipeline on known small unit-distance graphs.
+- TB-001: reproducible three-body integration harness with energy/angular-momentum error budgets and cross-integrator checks before any discovery search.
+
+## Publication discipline
+
+No result enters a paper as novel until (1) adversarial search, (2) independent implementation, (3) second terminology-expanded prior-art search, and (4) a certificate/proof or explicitly stated numerical scope are complete.

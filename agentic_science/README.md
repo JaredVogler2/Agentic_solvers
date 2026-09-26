@@ -21,3 +21,18 @@ The aim is correct, independently verifiable, publishable results — restricted
 - Numerical evidence is never reported as proof. Findings record provenance, evidence level and novelty separately (see the ledger).
 - Every computational claim has a second implementation written without reading the first, and a certificate where one exists.
 - Failed experiments are kept.
+
+
+## Current status — 2026-09-26
+
+Reconnaissance and research infrastructure are complete for all five initial programs.
+
+- Graph Reconstruction: prior-art frontier recorded; GR-001 exact atlas baseline completed; independent deck predicate added. Discovery effort redirected away from already-covered n<=13 census toward structural ambiguity and reductions.
+- Graceful Trees: published n<=35 frontier recorded; exact baseline solver and independent certificate predicate added. Next: census/hardness mining.
+- Reaction Networks: small-network and one-nonflow-reaction prior art recorded. Next: theorem-as-oracle reproduction followed by the minimally richer undecided class.
+- Three Body: Stone–Leigh statistical baseline recorded. Next: controlled reproduction and residual/failure-region analysis.
+- Hadwiger–Nelson: exact-certificate requirements and lower-bound prior art recorded. Next: SAT/certificate round trip on benchmark unit-distance graphs.
+
+See `NEXT_EXPERIMENTS.md` for the precise continuation queue and `RESEARCH_LEDGER.md` for claims/evidence.
+
+**No novel theorem or scientific law is claimed at this checkpoint.** The project is now past problem selection and into reproducible experiment execution.

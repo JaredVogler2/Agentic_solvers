@@ -35,4 +35,180 @@ A claim can only be promoted by an agent other than the one that made it.
 
 ## Findings
 
-_None yet._
+### F-GR-001: Exact small-order deck baseline has no collisions
+- Date: 2026-09-26
+- Project: Graph Reconstruction
+- Claim (precise): Among all 1,249 unlabeled simple graphs of orders 3 through 7 in the NetworkX graph atlas, exact brute-force canonical vertex-deck signatures produced no pair of distinct atlas graphs with the same deck.
+- Provenance / Evidence / Novelty: REPRODUCED / OBSERVED / D (expected known baseline; no novelty claimed)
+- Evidence: `graph_reconstruction/experiments/gr_001_atlas.py`; coverage counts n=3:4, n=4:11, n=5:34, n=6:156, n=7:1044.
+- Counterexample attempts: Exhaustive within the stated atlas coverage; zero deck collisions.
+- Independent verification: Pending GR-002 using a separately written nauty/Traces-based implementation.
+- Prior-art status: Reconstruction conjecture is known far beyond this toy range; this experiment is solely a pipeline sanity check.
+- Formal-proof status: None required for this baseline.
+- Confidence: 0.999 — exact finite enumeration with brute-force permutation canonicalization; remaining concern is implementation error, addressed by GR-002.
+- Next experiment: GR-002 independent canonical-deck implementation; then scale and quantify near-collision structure.
+
+
+### F-PORT-001: Published computational frontiers constrain the first search epoch
+- Date: 2026-09-26
+- Project: Portfolio
+- Claim (precise): Published sources located in reconnaissance report graph reconstruction verified for all graphs through 13 vertices (McKay 2021), Graceful Tree verified for all trees through 35 vertices (Fang 2010), and a complete arithmetic characterization of fully open one-nonflow-reaction CRNs (Joshi 2013).
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: `graph_reconstruction/PRIOR_ART.md`, `graceful_trees/PRIOR_ART.md`, `reaction_networks/PRIOR_ART.md`.
+- Counterexample attempts: Cross-checked current summaries against primary/preprint records.
+- Independent verification: Computational reproduction remains pending beyond GR-001.
+- Prior-art status: Primary sources recorded with DOI/arXiv links.
+- Formal-proof status: Not applicable; literature reconnaissance.
+- Confidence: 0.99 — direct published/preprint sources located.
+- Next experiment: Avoid spending discovery compute inside these known regions; use them as reproduction gates.
+
+### F-GT-001: Exact graceful-label baseline implementation established
+- Date: 2026-09-26
+- Project: Graceful Trees
+- Claim (precise): A transparent exact backtracking implementation and independent labeling predicate have been added for baseline graceful-tree experiments.
+- Provenance / Evidence / Novelty: OURS (implementation) / OBSERVED / —
+- Evidence: `graceful_trees/experiments/gt_001_solver.py`.
+- Counterexample attempts: Script includes path, star and asymmetric-tree smoke tests; exhaustive census pending.
+- Independent verification: Pending separate census/checker implementation.
+- Prior-art status: Algorithmic infrastructure only; no mathematical novelty claimed.
+- Formal-proof status: None.
+- Confidence: 0.95 — simple exact constraints, but broad census validation remains pending.
+- Next experiment: Exhaust all nonisomorphic trees through a tractable order, verify tree counts and every witness independently.
+
+
+### F-SCOUT-002: Dual-phosphorylation problem has a sharply bounded unresolved face
+- Date: 2026-09-26
+- Project: Scout / CRN
+- Claim: Cai–Himmelmann–Ostermann identify a remaining hexagonal face H for which the monostationarity/nonnegativity parameter region is not fully classified; they enumerate 16 pure circuit covers and improve sufficient conditions.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: Journal of Mathematical Chemistry 63 (2025), 666–692; DOI 10.1007/s10910-024-01687-5.
+- Counterexample attempts: Not applicable; literature claim.
+- Independent verification: Pending exact reconstruction of p_(eta,H) and all 16 covers.
+- Prior-art status: Primary open-access article checked.
+- Confidence: 0.99.
+- Next experiment: DP-001 exact symbolic reproduction of the polynomial, Newton polytope and 16 pure covers; then quantify the sufficient-condition gap.
+
+### F-SCOUT-003: Rational Q^3 distance coloring retains exact finite-witness opportunities
+- Date: 2026-09-26
+- Project: Scout / Rational distance coloring
+- Claim: Joe–Noble report that unresolved distances have chromatic number in {3,4} and demonstrate computational discovery of finite 4-chromatic rational-distance subgraphs.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: Discrete Applied Mathematics 339 (2023), 216–226; arXiv:2303.09513.
+- Independent verification: Pending reproduction of one published witness.
+- Confidence: 0.99.
+- Next experiment: RD-001 exact-coordinate witness reproduction and independent 3-color UNSAT check.
+
+### F-SCOUT-004: Barnette lane has active 2026 prior-art collision
+- Date: 2026-09-26
+- Project: Scout / Barnette
+- Claim: A live 2026 ProofAtlas collaboration reports substantial retained investigation and specific remaining obligations; our branch must audit it before selecting a structural subproblem.
+- Provenance / Evidence / Novelty: KNOWN / SUPPORTED / —
+- Evidence: ProofAtlas Barnette collaboration page, checked 2026-09-26.
+- Independent verification: Not yet performed.
+- Confidence: 0.9 because the source is a live research collaboration rather than a conventional peer-reviewed publication.
+- Next experiment: Extract exact proved/conditional statements and choose a non-colliding bounded target.
+
+
+### F-DP-003: Complete hexagon threshold reduces exactly to one dimension
+- Date: 2026-09-26
+- Project: Dual phosphorylation / CRN
+- Claim: Writing the positive hexagon polynomial divided by x^2 y as A(x)/y+B(x)+C(x)y gives the exact nonnegativity threshold T=min_{x>0}[B+2 sqrt(AC)]. The stationary candidates satisfy a degree-at-most-12 univariate polynomial after clearing denominators.
+- Provenance / Evidence / Novelty: OURS derivation / SUPPORTED computationally / novelty UNCERTAIN.
+- Cross-check: complete 21-circuit allocation optimization and direct two-variable log-convex minimization agree to floating-point precision on the retained witness.
+- Prior-art status: Generic optimal SONC convex/conic optimization is known (Papp 2023 and earlier SONC/SAGE work). Targeted searches have not yet located this support-specific one-dimensional reduction in the dual-phosphorylation literature. Full audit pending.
+- Confidence: 0.97 mathematical reduction; 0.35 novelty.
+- Next: formal proof write-up, high-precision interval certificate, exhaustive literature audit, compare against Feliu et al. formulations.
+
+### F-DP-004: Retained parameter witness lies outside every pure cover but inside complete optimum
+- Date: 2026-09-26
+- Project: Dual phosphorylation / CRN
+- Claim: At the retained kappa vector in DP_003_CANDIDATE.md, best pure cover CC(10) has threshold ratio 0.9889358637<1 while complete optimum/direct positivity threshold has ratio 1.0273141794>1.
+- Provenance / Evidence / Novelty: OURS / INDEPENDENTLY REPLICATED numerically by allocation and direct minimization / novelty UNCERTAIN.
+- Robustness: ten random allocation starts agree to ~1e-15 in threshold ratio; direct minimization agrees to floating precision; margin is +12.8296 versus pure-cover margin -5.1969.
+- Caveat: Weighted-cover improvement over pure covers is already known in Cai et al.; this witness is valuable primarily as a regression/certificate case for the unrestricted optimum.
+- Next: interval/rational certificate and comparison with the paper's restricted equal-weight homotopies.
+
+
+### F-DP-005: Prior-art correction — Feliu already gives complete kinetic classification
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: Feliu et al. (2020/2022) already completely determine the kinetic multistationarity set and provide a boundary parametrization / decision method. DP-003 must not be framed as the first complete classification.
+- Provenance / Evidence / Novelty: KNOWN / source-verified / N/A.
+- Consequence: manuscript thesis narrowed to exact one-dimensional reduction, simplification, weighted-SONC interpretation, and possible generalization.
+- Confidence: 0.999.
+- Next: algebraically compare DP-003 minimizer representation with Feliu Section 4 boundary parametrization.
+
+### F-DP-006: Exact rational retained-witness certificate
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: exact rational root isolation of the degree-12 squared stationarity polynomial yields two positive candidates; exact sign filtering rejects the first and retains the second. A rational lower bound on Q-d over the surviving isolating interval is strictly positive (~12.8296).
+- Provenance / Evidence / Novelty: OURS / CERTIFIED computationally with rational arithmetic / no standalone novelty claim.
+- Confidence: 0.999999.
+- Next: independent CAS implementation and archive certificate output/checksum.
+
+### F-DP-007: 30k case-4 benchmark
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: on 30,000 seeded Uniform(0,1)^12 kappa samples conditioned on a>0,b<0, exact criterion classified 29,603 monostationary versus 29,574 by union of all 16 pure covers; 29 exact-only; zero pure false positives.
+- Provenance / Evidence / Novelty: OURS / OBSERVED / D.
+- Caveat: sampling-distribution-specific; reproduce Cai protocol before direct percentage comparison.
+- Next: full runner/data CSV and larger replicated seeds.
+
+
+### F-DP-008: Lean formal verification of y-elimination core
+- Date: 2026-09-26
+- Project: Dual phosphorylation / general three-level elimination
+- Claim: For A,C,y>0, Lean proves 2*sqrt(A*C) <= A/y+C*y and equality at y=sqrt(A/C).
+- Provenance / Evidence / Novelty: OURS formalization / FORMALLY VERIFIED / no standalone novelty.
+- Verification: Lean 4.24 + Mathlib GitHub Actions run 36251813245 concluded success; PR #2 squash-merged to main at a8dcb7c521dbe3b39eca60532c0246c61081dac5.
+- Scope: does not yet formalize coercivity/unique global minimizer or the CRN coefficient map.
+- Next: formalize pointwise-to-global infimum equivalence and, if worthwhile, strict-convex uniqueness.
+
+### F-DP-009: Feliu Theorem 4.4 already uses one-variable boundary parametrization
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: Feliu Theorem 4.4 already minimizes the face boundary over x1,x3, eliminates x3 analytically, and parametrizes the remaining boundary by s=x1. Therefore a DP-only claim of novel 2D-to-1D reduction is unsafe.
+- Provenance / Evidence / Novelty: KNOWN / source-verified / prior-art collision.
+- Confidence: 0.999.
+- Next: exact formula identity test against phi/psi; pivot publication thesis to general support theorem / optimal SONC relation / algorithmic advantage / new applications if equivalent.
+
+
+### F-TLE-001: Unique centered three-level direction for DP support
+- Date: 2026-09-26
+- Claim: after translating beta=(2,1), the only primitive centered three-level integer direction is +/- (0,1).
+- Evidence: finite-support proof using shifted points (-2,0),(-1,0),(1,0),(2,0); bounded computational cross-check through infinity norm 8.
+- Provenance / Evidence / Novelty: OURS / PROVED / novelty uncertain.
+- Next: lattice-width prior-art audit and general detection theorem.
+
+### F-TLE-002: Support-only stationary degree bound
+- Date: 2026-09-26
+- Claim: for Laurent ranges A:[aA,bA], B:[aB,bB], C:[aC,bC], the squared stationary Laurent polynomial lies in an explicit [L,U], giving ordinary degree <=U-L after clearing denominators. DP specializes to degree <=12, attained generically.
+- Provenance / Evidence / Novelty: OURS / PROVED / novelty uncertain.
+- Next: sparse resultant/discriminant literature audit.
+
+### F-TLE-003: Reference speed benchmark
+- Date: 2026-09-26
+- Claim: arbitrary positive coefficients on DP support: TLE and direct 2-D minimization agree to ~1e-14 or better; 1000-instance speedup 8.67x and independent 5000-instance speedup 8.05x in SciPy reference implementations.
+- Provenance / Evidence / Novelty: OURS / REPRODUCED / D.
+- Caveat: not yet compared to mature AGE/REP/SONC solver.
+
+### F-DP-010: Common-rate scaling invariance
+- Date: 2026-09-26
+- Claim: kappa->lambda*kappa leaves K_i invariant, scales a,b by lambda^2 and all face coefficient magnitudes by lambda^5. Case-4 membership, exact face classification, and pure/weighted cover classifications are invariant. Uniform [0,N]^12 conditioned experiments therefore have identical theoretical classification probabilities for all N>0.
+- Provenance / Evidence / Novelty: OURS / PROVED + numerical regression / novelty uncertain.
+- Prior-art note: Cai et al. explicitly use N=0.1,1,10,100 to compare near/far behavior and report similar behavior, but targeted text search did not reveal this homogeneity explanation.
+- Next: broader CRN scaling literature audit.
+
+### F-TLE-004: Exact weighted-cover bridge for Cai Example 3.3
+- Date: 2026-09-26
+- Claim: TLE gives z*=positive root of z^4-z-1=0 and c*=3.799604753596...; Cai's weighted-cover optimum satisfies w*=z*^-3=0.549700477902..., giving the same algebraic equation and threshold.
+- Provenance / Evidence / Novelty: OURS derivation / PROVED for example / general duality prior art.
+- Next: formulate support-structured primal-dual certificate-recovery theorem; novelty must exceed generic AGE duality.
+
+
+### F-TLE-005: Lean formal verification of global eliminated-variable iff
+- Date: 2026-09-26
+- Claim: for A,C>0, global nonnegativity of A/y+B+Cy-d for every y>0 is equivalent to nonnegativity of B+2*sqrt(A*C)-d.
+- Provenance / Evidence / Novelty: OURS formalization / FORMALLY VERIFIED / elementary theorem, no standalone novelty.
+- Verification: Lean 4.24 + Mathlib GitHub Actions run 36254355722 success; PR #3 merged as b6eba8721a1c64c070fe0a9f92d2283e32ef6e5a.
+- Next: formalize support-to-A/B/C construction only if it materially improves submission.
