@@ -31,3 +31,5 @@ jobs:
         run: python tle_004_weighted_bridge.py
       - name: Reference minimization benchmark
         run: python tle_002_benchmark.py
+      - name: Second CRN application
+        run: python tle_005_pantea_crn.py
