@@ -25,6 +25,8 @@ jobs:
       - run: pip install numpy scipy sympy sageopt
       - name: Support direction
         run: python tle_001_detect.py
+      - name: Rank-aware exact support detector
+        run: python tle_007_rank_aware_detect.py
       - name: Scaling invariance
         run: python dp_010_scaling_invariance.py
       - name: Weighted bridge exact identity
