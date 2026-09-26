@@ -68,8 +68,7 @@ theorem eliminate_y_nonnegative_iff
     dsimp at hatt
     have hz := hall y0 hy0
     dsimp [y0] at hz
-    rw [hatt] at hz
-    linarith
+    linarith [hatt, hz]
   · intro hred y hy
     have hlb := eliminate_y_lower_bound A C y hA hC hy
     linarith
