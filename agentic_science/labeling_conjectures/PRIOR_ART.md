@@ -1,0 +1,57 @@
+# Prior art
+
+Every entry was retrieved during this work unless marked **UNVERIFIED**. The audit ran on 26 Sep 2026. It used the main survey plus targeted searches (at most 15 web calls), and did not search MathSciNet, zbMATH or Chinese-language venues.
+
+## The conjectures and their verification bounds
+
+| Result | Authors, year | Where | Status | Our reading |
+|---|---|---|---|---|
+| Every nontrivial tree is super edge-magic (C1) | Enomoto, Lladó, Nakamigawa, Ringel, 1998 | *SUT J. Math.* 34 (1998) 105–109 | Conjecture, open | Stated as open in Gallian 28th ed. (2025) §5.2 and in arXiv:2211.04029 (2022). |
+| All trees with ≤ 17 vertices are super edge-magic | S.M. Lee, Q.X. Shan, 2002 | Talk, 16th MCCCC, Carbondale, Nov 2002 | Not peer reviewed; no refereed version found | The standing bound: Gallian 2025 §5.2; Ichishima–López–Muntaner-Batle–Takahashi, arXiv:2211.04029, p. 2. |
+| Every tree is odd-graceful (C2) | Gnanajothi, 1991 | PhD thesis, Madurai Kamaraj Univ. (**UNVERIFIED**, cited via Gallian) | Conjecture, open | Gallian 2025 §3.6. |
+| All trees of order ≤ 10 are odd-graceful | Gnanajothi, 1991 | thesis | — | Gallian 2025 §3.6. |
+| All trees of order ≤ 12 are odd-graceful | Barrientos | arXiv:0807.3738 (retrieved via ar5iv); *AKCE* 6 (2009) 307–313 (**UNVERIFIED**) | One sentence; labelings "posted on a website" | The standing bound. Not stated whether the check was by computer. |
+| Graceful tree conjecture verified to 35 vertices | Fang, 2010 | arXiv:1003.3045 | Distributed computation | Different property. Graceful does not imply super edge-magic or odd-graceful. |
+| Harmonious trees verified to 31 vertices | Fang, 2011 | arXiv:1106.3490 | — | Different property. A super edge-magic tree is harmonious, not conversely. |
+
+## Implications between labelings (KNOWN)
+
+- **α ⇒ odd-graceful.** Every graph with an α-labeling is odd-graceful: Gnanajothi (Gallian §3.6); Barrientos, arXiv:0807.3738, Thm 1.
+- **α ⇒ super edge-magic, for trees.** Gallian §5.2. arXiv:2211.04029, Thm 3.3 (Ichishima–Oshima 2011) gives μ_s(G) ≤ |E| − |V| + 1 for α-graphs, which is 0 for trees.
+- **Consecutive-sums characterization.** A graph is super edge-magic iff there is a bijection f : V → {1..|V|} whose edge sums are |E| consecutive integers: Figueroa-Centeno, Ichishima, Muntaner-Batle, *Discrete Math.* 231 (2001) 153–168, Lemma 1 (restated as Lemma 1.1 in arXiv:2211.04029).
+- **Caterpillars.** Caterpillars are super edge-magic (Enomoto et al. 1998) and have α-labelings (classical).
+- **Long diameter.** Trees of order n with diameter ≥ n − 5 are super edge-magic: Fukuchi–Oshima (via arXiv:2211.04029).
+- **Short diameter.** Trees of diameter ≤ 5 are odd-graceful: Barrientos, arXiv:0807.3738.
+
+## α-deficit computations and what they imply (KNOWN computation; the implication is apparently unstated)
+
+Brinkmann, Crevals, Mélot, Rylands, Steffen, "α-Labelings and the Structure of Trees with Nonzero α-Deficit", *DMTCS* 14:1 (2012) 159–174, https://dmtcs.episciences.org/569.
+- They computed the α-deficit of every tree with ≤ 26 vertices, of max-degree-3 trees with ≤ 36 vertices, max-degree-4 with ≤ 32, and max-degree-5 with ≤ 31.
+- Appendix A gives counts of trees with nonzero deficit.
+- Summed totals: 1, 2, 5, 11, 22, 44, 82, 147, 254, 432, 744, 1251, 2080, 3374, 5582, 8971, 14461, 22940, 36903, 58241 for n = 7..26.
+- We reproduced n ≤ 15 exactly (`REPRODUCTION.md` R1).
+
+Combined with the two implications above, their data imply both conjectures for every tree with ≤ 26 vertices **except the deficitary trees**:
+- about 1.5 × 10⁵ trees remain open for C1 (n = 18..26), and a similar number for C2 (n = 13..26);
+- for max degree 3, at most 8 trees with ≤ 36 vertices remain open for C1 (2 at n = 23, 6 at n = 31), and 9 for C2.
+
+The audit found no source that states this implication; Brinkmann et al. do not mention either labeling. It also rests on their computation, which published no α-labelings: the code is "available from the authors", and their two programs were cross-checked only to 19 vertices. **So it is not a certificate.** Our verification does not use it. It is stated here so that our contribution is described accurately: the new content is (i) certificates for every tree and (ii) the resolution of the deficitary trees.
+
+## Related 2026 work (checked, not overlapping)
+
+- **Lingsen Meng, arXiv:2608.23881 (Aug 2026).** Edge-graceful trees of odd order with at most two degree-2 vertices (Lee's 1989 conjecture). This is a different labeling. The exhaustive part covers 2,245,070 restricted trees.
+- **Lingsen Meng, Zenodo 10.5281/zenodo.22652143 (Sep 2026)** and https://github.com/lsmeng/super-edge-magic-spiders. Super edge-magic labelings of spiders with equal legs. Its "negative searches" exclude construction patterns, not spiders. It gives no bound for all trees and no counterexample.
+
+## Seen only in search results (UNVERIFIED)
+
+- Ichishima et al., "The consecutively super edge-magic deficiency of graphs and related concepts", *EJGTA* (https://www.ejgta.org/index.php/ejgta/article/view/785).
+- Brankovic, survey of computer searches for graceful labelings, *EJGTA* (https://www.ejgta.org/index.php/ejgta/article/view/1057).
+- arXiv:2308.10661, super edge-magicness and degree sequences.
+- Yao et al., topological-coding papers on odd-graceful variants (arXiv:1512.08634 and later).
+- Zhou–Yao–Chen–Tao, lobsters odd-graceful.
+
+## Truszczyński's conjecture (unicyclic graphs)
+
+- **Conjecture.** Truszczyński, "Graceful unicyclic graphs", *Demonstratio Math.* 17 (1984): every unicyclic graph except C_n with n ≡ 1, 2 (mod 4) is graceful.
+- **Status.** Gallian 2025 §2.2 (p. 18): "a proof of Truszczyński's conjecture seems out of reach in the near future". The survey reports no computational verification bound. The 2020 survey by Biatch, Baggab, Arumugam (*AKCE*) could not be retrieved (HTTP 403) and is **UNVERIFIED** on this point.
+- **Cycles.** C_n is graceful iff n ≡ 0, 3 (mod 4) (Rosa).

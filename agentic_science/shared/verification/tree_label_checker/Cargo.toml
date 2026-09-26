@@ -1,0 +1,18 @@
+[package]
+name = "tree_label_checker"
+version = "1.0.0"
+edition = "2021"
+description = "Independent certificate checker for super edge-magic (C1) and odd-graceful (C2) labelings of all trees on n vertices"
+publish = false
+
+# No dependencies: std only.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# Keep integer-overflow checks on in release builds: any arithmetic overflow
+# aborts the run instead of silently wrapping.
+overflow-checks = true
+debug-assertions = false
