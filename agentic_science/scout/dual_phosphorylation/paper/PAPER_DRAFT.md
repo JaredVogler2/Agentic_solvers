@@ -30,12 +30,12 @@ F(u,y)>=0 for all positive (u,y)
 if and only if
 B(u)+2 sqrt(A(u)C(u))-d>=0 for every positive u.
 
-The proof is the sharp two-term AM-GM inequality. The lower-bound and attainment lemmas are formally verified in Lean 4.24 + Mathlib; the global iff is undergoing CI verification.
+The proof is the sharp two-term AM-GM inequality. The lower-bound and attainment lemmas are formally verified in Lean 4.24 + Mathlib; the global iff is also formally verified in Lean 4.24 + Mathlib and repeatedly passes CI on main.
 
 ## 3. Support detection
 For integer support S and negative exponent beta, translate S by -beta. A primitive integer vector v is a centered three-level direction when all positive levels <alpha-beta,v> lie in {-h,0,+h} for some h>0 and both extreme levels occur.
 
-This property is decidable directly from the finite support. A reference enumerator is included. The final algorithmic treatment should use lattice-width machinery rather than bounded brute-force enumeration.
+This property is decidable directly from the finite support. A reference enumerator is included. A complete exact detector works in the rational span of the translated support: enumerate rank-sized support bases, assign their normalized levels in {-1,0,+1}, solve the induced linear functional exactly, and filter on the full support. For fixed support rank r this requires at most C(m,r)3^r candidate linear systems before filtering. A rank-aware implementation is included and CI-tested.
 
 ### 3.1 Dual-phosphorylation support
 The shifted positive support contains (-2,0),(-1,0),(1,0),(2,0). If v=(p,q) is centered three-level, then its level set contains {-2p,-p,p,2p}. For p != 0 these contain two distinct nonzero magnitudes, contradicting the three-level condition. Thus p=0; primitivity forces q=+/-1. Hence the elimination direction is unique up to sign.
@@ -103,7 +103,7 @@ When K11<0, division by x*y gives the TLE form with
 A=K00/x+K10+K20*x, B=K01/x, C=K02/x+K12.
 Therefore the displayed core is nonnegative exactly when
 -K11 <= min_x [K01/x+2 sqrt((K00/x+K10+K20*x)(K02/x+K12))].
-All omitted determinant terms are positive, so this supplies a sufficient injectivity condition for the full CRN. The original paper explicitly notes the difficulty of optimally combining overlapping AM-GM domination inequalities. Later SAGE theory may subsume the generic optimization, so the novelty claim here is limited to the explicit support-guided reduction until that literature comparison is complete.
+All omitted determinant terms are positive, so this supplies a sufficient injectivity condition for the full CRN. The original paper explicitly notes the difficulty of optimally combining overlapping AM-GM domination inequalities. Later SAGE literature explicitly applies conditional SAGE to the Pantea–Koeppl–Craciun chemical-dynamics problem, so this is not a first modern signomial treatment. We retain only the explicit seven-term scalar threshold, degree bound, and algebraic specialization as a worked example pending expert novelty review.
 
 For their Example 1, (K00,K10,K01,K20,-K11,K02,K12)=(88,48,60,2,10,8,4). The TLE threshold is approximately 42.9792, well above 10. The stationary polynomial factors as
 -64 (x+2)^2 (x^4-4x^3-172x^2-98x-2156).
@@ -111,10 +111,10 @@ For their Example 1, (K00,K10,K01,K20,-K11,K02,K12)=(88,48,60,2,10,8,4). The TLE
 ## 11. Remaining publication gates
 1. Complete algebraic identity comparison with Feliu Theorem 4.4.
 2. Complete literature audit of lattice-width-based variable elimination and partial minimization in geometric/signomial programming.
-3. Green CI for the Lean global iff theorem; extend formalization if cost-effective.
-4. Benchmark against a genuine AGE/relative-entropy or SONC implementation.
-5. Establish a nontrivial iterated-elimination/support theorem or stronger complexity result.
-6. Audit and strengthen the Pantea-Koeppl-Craciun second CRN application against later SAGE work.
+3. Maintain green CI for the Lean global iff theorem and exact support detector.
+4. Retain the completed SAGE/ECOS benchmark and, if available to expert reviewers, compare against MOSEK-backed SAGE.
+5. Polish the sufficient iterated-elimination theorem AC=D^2 and decide whether it belongs in the main theorem package or appendix.
+6. Treat the Pantea-Koeppl-Craciun example as a worked algebraic specialization because later conditional-SAGE treatment is prior art.
 7. Reproduce Cai et al. sampling/weighted-cover protocol exactly.
 8. Independent external CRNT/SONC review.
 9. Only then freeze theorem numbering, bibliography, figures, supplement and submission target.
