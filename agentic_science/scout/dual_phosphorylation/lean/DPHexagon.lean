@@ -53,4 +53,24 @@ theorem eliminate_y_attained
   rw [hdiv, hcsroot]
   ring
 
+
+/-- Global nonnegativity in the eliminated positive variable is exactly
+equivalent to the reduced scalar inequality. -/
+theorem eliminate_y_nonnegative_iff
+    (A B C d : ℝ) (hA : 0 < A) (hC : 0 < C) :
+    (∀ y : ℝ, 0 < y → 0 ≤ A / y + B + C * y - d) ↔
+      0 ≤ B + 2 * Real.sqrt (A * C) - d := by
+  constructor
+  · intro hall
+    let y0 : ℝ := Real.sqrt (A / C)
+    have hy0 : 0 < y0 := Real.sqrt_pos.2 (div_pos hA hC)
+    have hatt := eliminate_y_attained A C hA hC
+    dsimp at hatt
+    have hz := hall y0 hy0
+    dsimp [y0] at hz
+    linarith [hatt, hz]
+  · intro hred y hy
+    have hlb := eliminate_y_lower_bound A C y hA hC hy
+    linarith
+
 end DPHexagon
