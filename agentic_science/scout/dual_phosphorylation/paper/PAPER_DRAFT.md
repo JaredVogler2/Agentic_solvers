@@ -48,7 +48,7 @@ with Laurent exponent ranges A:[aA,bA], B:[aB,bB], C:[aC,bC].
 A stationary point satisfies
 B' sqrt(AC)+A'C+AC'=0.
 After squaring,
-P=4AC(B')^2-(A'C+AC')^2=0.
+P=AC(B')^2-(A'C+AC')^2=0.
 
 The Laurent support of P lies in [L,U], where
 L=min(aA+aC+2aB-2, 2(aA+aC-1)),
