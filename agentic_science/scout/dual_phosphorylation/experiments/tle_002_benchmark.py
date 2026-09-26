@@ -12,9 +12,11 @@ E=np.array([(-2,-1),(-1,-1),(0,-1),(2,0),(2,1),(1,1),(0,1),(-2,0),(1,0),(-1,0)],
 def direct(c):
     def f(z): return np.dot(c,np.exp(E@z))
     r=minimize(f,[0.,0.],method="BFGS",options={"gtol":1e-10,"maxiter":1000})
-    if not r.success and np.linalg.norm(r.jac)>1e-5:
-        raise RuntimeError(r.message)
-    return r.fun
+    if not r.success:
+        # Independent derivative-free fallback for precision-loss cases.
+        r2=minimize(f,r.x,method="Nelder-Mead",options={"xatol":1e-11,"fatol":1e-11,"maxiter":5000})
+        return min(float(r.fun),float(r2.fun))
+    return float(r.fun)
 
 def tle(c):
     lev=E[:,1]
