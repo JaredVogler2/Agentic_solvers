@@ -1,0 +1,20 @@
+name: Lean DP hexagon
+on:
+  push:
+    paths:
+      - 'agentic_science/scout/dual_phosphorylation/lean/**'
+      - '.github/workflows/lean-dp.yml'
+  pull_request:
+    paths:
+      - 'agentic_science/scout/dual_phosphorylation/lean/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agentic_science/scout/dual_phosphorylation/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - run: lake update
+      - run: lake build
