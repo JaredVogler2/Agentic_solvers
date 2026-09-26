@@ -13,9 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: agentic_science/scout/dual_phosphorylation/lean
-          build: true
-          test: false
-          lint: false
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib
+        working-directory: agentic_science/scout/dual_phosphorylation/lean
+        run: lake update
+      - name: Build formalization
+        working-directory: agentic_science/scout/dual_phosphorylation/lean
+        run: lake build
