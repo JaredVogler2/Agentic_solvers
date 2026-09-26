@@ -96,13 +96,25 @@ One-negative-term exactness and optimal SONC computation are prior art. The rese
 ## 9. Iterated elimination
 Exact repetition is not automatic because sqrt(A C) generally leaves the finite signomial class. A sufficient tractable case occurs when A(u)C(u) is a perfect square in the retained algebraic class, in which case the reduced expression remains finite and another centered three-level coordinate may be eliminated. A useful paper requires a nontrivial support/factorization characterization rather than this observation alone.
 
-## 10. Remaining publication gates
+## 10. Second CRN application: injectivity core
+Pantea, Koeppl and Craciun (2012) collect the only potentially negative species monomial in a six-species uni/bi-molecular CRN into a seven-term bivariate core
+K00+K10*x+K01*y+K20*x^2+K11*x*y+K02*y^2+K12*x*y^2.
+When K11<0, division by x*y gives the TLE form with
+A=K00/x+K10+K20*x, B=K01/x, C=K02/x+K12.
+Therefore the displayed core is nonnegative exactly when
+-K11 <= min_x [K01/x+2 sqrt((K00/x+K10+K20*x)(K02/x+K12))].
+All omitted determinant terms are positive, so this supplies a sufficient injectivity condition for the full CRN. The original paper explicitly notes the difficulty of optimally combining overlapping AM-GM domination inequalities. Later SAGE theory may subsume the generic optimization, so the novelty claim here is limited to the explicit support-guided reduction until that literature comparison is complete.
+
+For their Example 1, (K00,K10,K01,K20,-K11,K02,K12)=(88,48,60,2,10,8,4). The TLE threshold is approximately 42.9792, well above 10. The stationary polynomial factors as
+-64 (x+2)^2 (x^4-4x^3-172x^2-98x-2156).
+
+## 11. Remaining publication gates
 1. Complete algebraic identity comparison with Feliu Theorem 4.4.
 2. Complete literature audit of lattice-width-based variable elimination and partial minimization in geometric/signomial programming.
 3. Green CI for the Lean global iff theorem; extend formalization if cost-effective.
 4. Benchmark against a genuine AGE/relative-entropy or SONC implementation.
 5. Establish a nontrivial iterated-elimination/support theorem or stronger complexity result.
-6. Find at least one additional scientific/mathematical application.
+6. Audit and strengthen the Pantea-Koeppl-Craciun second CRN application against later SAGE work.
 7. Reproduce Cai et al. sampling/weighted-cover protocol exactly.
 8. Independent external CRNT/SONC review.
 9. Only then freeze theorem numbering, bibliography, figures, supplement and submission target.
