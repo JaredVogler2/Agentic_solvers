@@ -7,14 +7,15 @@ on:
   pull_request:
     paths:
       - 'agentic_science/scout/dual_phosphorylation/lean/**'
+      - '.github/workflows/lean-dp.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: agentic_science/scout/dual_phosphorylation/lean
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
-      - run: lake update
-      - run: lake build
+        with:
+          lake-package-directory: agentic_science/scout/dual_phosphorylation/lean
+          build: true
+          test: false
+          lint: false
