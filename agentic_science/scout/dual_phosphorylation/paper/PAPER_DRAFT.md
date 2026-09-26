@@ -1,75 +1,110 @@
-# An exact one-dimensional reduction for the hexagonal nonnegativity problem in dual phosphorylation
+# Three-level elimination for sparse one-negative-term signomials, with an application to dual phosphorylation
 
-**Draft manuscript — 2026-09-26. Not for submission until readiness gates pass.**
+**Draft manuscript — 2026-09-26. Not for submission until novelty and comparison gates pass.**
 
 ## Abstract
-The dual phosphorylation cycle has a remaining parameter regime a(eta)>0, b(eta)<0 whose monostationarity is equivalent, by prior work, to nonnegativity of a bivariate polynomial supported on a hexagonal Newton-polytope face. Recent work classifies all 16 pure SONC circuit covers and investigates restricted weighted covers, but reports the unrestricted symbolic weighting problem as computationally infeasible. We observe that after division by the unique negative monomial x^2 y, the positive part of the face polynomial has the form A(x)/y+B(x)+C(x)y. Eliminating y exactly yields the necessary-and-sufficient condition d <= min_{x>0}(B(x)+2 sqrt(A(x)C(x))). The normalized positive signomial is strictly convex and coercive in logarithmic coordinates, so the minimizer is unique. Its x-coordinate satisfies an unsquared radical stationarity equation whose squared, denominator-cleared form has degree at most 12. Thus the previously bivariate nonnegativity decision reduces to a one-dimensional globally convex problem and a finite algebraic root-isolation problem. Combining the reduction with the established equivalence between face nonnegativity and monostationarity gives a simple exact one-dimensional decision criterion for the a>0,b<0 regime. Feliu et al. already provide a complete kinetic-space characterization by different boundary-parametrization machinery; our contribution is an alternative reduction, not the first complete classification. Numerical adversarial tests and a 30,000-point kinetic benchmark support the implementation; formal and interval verification are ongoing.
+We study sparse signomials with one negative term whose translated positive support occupies three centered levels in one lattice direction. After a monomial normalization and coordinate choice, such a function has the form
+F(u,y)=A(u)/y+B(u)+C(u)y-d, with A,C>0.
+The positive variable y can be eliminated exactly:
+inf_{y>0} F(u,y)=B(u)+2 sqrt(A(u)C(u))-d,
+attained at y=sqrt(A/C). This converts an n-variable global nonnegativity problem into an (n-1)-variable problem without relaxation. For a two-variable Laurent instance we derive an a priori support-only degree bound for the denominator-cleared squared stationary polynomial. Applied to the hexagonal face arising in dual phosphorylation, the support selects a unique primitive centered three-level direction up to sign and the degree bound is exactly 12. Lean 4.24/Mathlib formally verifies the elementary elimination and attainment lemmas; exact rational root isolation provides a machine-checkable route for retained examples. Feliu et al. already provide a complete kinetic-space characterization and themselves reduce the dual-phosphorylation boundary to one parameter, while one-negative-term AGE/SONC exactness and optimal SONC optimization are established prior art. Accordingly, the intended contribution is structural and algorithmic rather than a new classification of dual phosphorylation or a new SONC exactness theorem. Remaining work is to establish novelty of the support-level reduction/complexity result, compare against generic relative-entropy methods, and obtain an additional application.
 
-## 1. Introduction
-Dual phosphorylation is a canonical biochemical signaling motif. Feliu, Kaihnsa, de Wolff and Yürük relate its multistationarity to signs of a parameterized polynomial. Cai, Himmelmann and Ostermann subsequently study the difficult hexagonal face using SONC decompositions, classify all 16 pure circuit covers, and empirically investigate weighted combinations.
+## 1. Prior-art boundary and contribution discipline
+Feliu, Kaihnsa, de Wolff and Yürük completely determine the kinetic multistationarity region for dual phosphorylation and parameterize its boundary. Their Theorem 4.4 analytically eliminates one state variable and uses the remaining x1 coordinate as a boundary parameter. Therefore we do not claim the first one-dimensional treatment or the first complete classification of that network.
 
-For a>0,b<0, the only negative face coefficient occurs at the interior exponent m=(2,1). Prior work states that, when a>=0, the network is monostationary if and only if the polynomial supported on this face is nonnegative on the positive orthant. Feliu et al. already give a complete kinetic-space characterization and boundary parametrization. Our aim is instead to simplify the face decision itself and connect it directly to the weighted-cover optimization studied later.
+Likewise, nonnegativity of one-negative-term signomials (AGE functions) has exact relative-entropy characterizations, one-negative-term nonnegative polynomials admit SONC decompositions under established hypotheses, and optimal SONC bounds have dedicated convex-duality algorithms. We do not claim those facts.
 
-Our main observation is elementary but consequential: the three y-levels of the projected support permit one variable to be eliminated exactly.
+The candidate contribution is instead a support-detectable exact partial elimination, an algebraic-complexity bound for the reduced one-dimensional problem, formal/certified implementation, and identification of classes where such elimination can simplify generic AGE/SONC optimization.
 
-## 2. Hexagonal face
-Write the projected face polynomial as
-p(x,y)=sum_{i=1}^{10} c_i x^{alpha_i1}y^{alpha_i2}-d x^2y,
-where c_i,d>0 and the positive support is
-(0,0),(1,0),(2,0),(4,1),(4,2),(3,2),(2,2),(0,1),(3,1),(1,1).
+## 2. Three-level elimination theorem
+Translate the unique negative exponent beta to the origin. Suppose a primitive support direction can be chosen so that every positive exponent has level -h, 0, or +h. After rescaling the corresponding positive coordinate, write
+F(u,y)=A(u)/y+B(u)+C(u)y-d,
+where A(u),C(u)>0.
 
-After division by x^2y>0 define
-A(x)=c1/x^2+c2/x+c3,
-B(x)=c4*x^2+c8/x^2+c9*x+c10/x,
-C(x)=c5*x^2+c6*x+c7.
-Then
-p(x,y)/(x^2y)=A(x)/y+B(x)+C(x)y-d.
+**Theorem 1 (TLE).**
+For every fixed u,
+inf_{y>0} F(u,y)=B(u)+2 sqrt(A(u)C(u))-d,
+and the infimum is uniquely attained at y=sqrt(A(u)/C(u)).
+Consequently
+F(u,y)>=0 for all positive (u,y)
+if and only if
+B(u)+2 sqrt(A(u)C(u))-d>=0 for every positive u.
 
-## 3. Main theorem
-**Theorem.** For positive c_i,d, the following are equivalent:
-1. p(x,y)>=0 for every x,y>0.
-2. d <= T(c):=min_{x>0} [B(x)+2 sqrt(A(x)C(x))].
+The proof is the sharp two-term AM-GM inequality. The lower-bound and attainment lemmas are formally verified in Lean 4.24 + Mathlib; the global iff is undergoing CI verification.
 
-The minimizer x* is unique.
+## 3. Support detection
+For integer support S and negative exponent beta, translate S by -beta. A primitive integer vector v is a centered three-level direction when all positive levels <alpha-beta,v> lie in {-h,0,+h} for some h>0 and both extreme levels occur.
 
-**Proof.** For fixed x, A,C>0. AM-GM gives
-A/y+Cy >= 2sqrt(AC),
-with equality exactly at y=sqrt(A/C). Therefore the global infimum over x,y equals min_x[B+2sqrt(AC)]-d.
+This property is decidable directly from the finite support. A reference enumerator is included. The final algorithmic treatment should use lattice-width machinery rather than bounded brute-force enumeration.
 
-For uniqueness set x=e^s,y=e^t. The normalized positive part is
-F(s,t)=sum_i c_i exp((alpha_i-m) dot (s,t)).
-Its Hessian is the positive weighted sum of rank-one matrices v_i v_i^T. Since the support differences span R^2, this Hessian is positive definite. Since m is in the interior of the convex hull of the positive support, F is coercive. Thus F has a unique global minimizer, and exact minimization over t preserves its unique s-coordinate. QED.
+### 3.1 Dual-phosphorylation support
+The shifted positive support contains (-2,0),(-1,0),(1,0),(2,0). If v=(p,q) is centered three-level, then its level set contains {-2p,-p,p,2p}. For p != 0 these contain two distinct nonzero magnitudes, contradicting the three-level condition. Thus p=0; primitivity forces q=+/-1. Hence the elimination direction is unique up to sign.
 
-## 4. Algebraic decision
-At x*,
-B'(x*) sqrt(A(x*)C(x*)) + A'(x*)C(x*)+A(x*)C'(x*)=0.
-Squaring gives
-B'(x)^2 A(x)C(x)-(A'(x)C(x)+A(x)C'(x))^2=0.
-After clearing denominators the polynomial has degree at most 12. Squaring introduces extraneous roots, so candidate roots must be filtered through the original unsquared equation. Strict convexity identifies the unique valid minimizer.
+## 4. Algebraic stationary-degree bound
+After one TLE step in two variables let
+Q(x)=B(x)+2 sqrt(A(x)C(x)),
+with Laurent exponent ranges A:[aA,bA], B:[aB,bB], C:[aC,bC].
 
-## 5. Consequence and relation to the existing complete characterization
-Prior work classifies the sign cases of a(eta),b(eta). Cases a>=0,b>=0; a<0; and a=0,b<0 have existing classifications. In the remaining a>0,b<0 case, monostationarity is equivalent to nonnegativity of p_(eta,H). Substitution of the published coefficients into the theorem therefore gives a necessary-and-sufficient one-variable criterion for this case.
+A stationary point satisfies
+B' sqrt(AC)+A'C+AC'=0.
+After squaring,
+P=4AC(B')^2-(A'C+AC')^2=0.
 
-This is an exact one-dimensional representation of the case-4 decision. It must be compared explicitly with the existing Feliu Section 4 boundary parametrization; we do not claim a new complete network classification.
+The Laurent support of P lies in [L,U], where
+L=min(aA+aC+2aB-2, 2(aA+aC-1)),
+U=max(bA+bC+2bB-2, 2(bA+bC-1)).
+After clearing the lowest Laurent power, the ordinary polynomial degree is at most D=U-L. Squared roots must be filtered through the unsquared equation.
 
-## 6. Validation
-- 3,000 random positive coefficient vectors spanning roughly 12 orders of magnitude: zero discrepancies above 1e-7 between the 1-D criterion and independent 2-D log-space minimization; worst relative discrepancy ~4.5e-12.
-- Retained kinetic witness recomputed at 80 digits: exact threshold 482.53528672453108778..., required d=469.70566200948541469..., positive margin 12.82962471504567309....
-- Exact-rational stationary polynomial for the witness: degree 12; two positive roots after squaring, one extraneous and one valid.
-- 30,000 kinetic samples conditioned on a>0,b<0: exact criterion classifies 29,603 monostationary; union of all 16 pure covers certifies 29,574; 29 exact-only; zero pure-cover false positives.
+For the dual-phosphorylation hexagon:
+A:[-2,0], B:[-2,2], C:[0,2],
+so L=-8, U=4 and D<=12. Generic symbolic expansion attains degree 12.
 
-## 7. Relation to SONC
-The contribution is not generic convex SONC optimization, which is established prior art. Rather, the special three-level support permits analytical elimination of one variable, directly solving the face nonnegativity problem without selecting a cover. The result can also be interpreted as computing the optimal nonnegativity threshold that weighted SONC decompositions seek.
+## 5. Dual-phosphorylation application
+For the projected face with positive support
+(0,0),(1,0),(2,0),(4,1),(4,2),(3,2),(2,2),(0,1),(3,1),(1,1)
+and negative exponent (2,1), division by x^2 y gives
+A(x)/y+B(x)+C(x)y-d
+with
+A=c1/x^2+c2/x+c3,
+B=c4*x^2+c8/x^2+c9*x+c10/x,
+C=c5*x^2+c6*x+c7.
 
-## 8. Limitations and remaining verification
-Before submission:
-- finish Lean compilation of the elementary reduction;
-- exact interval/root certificate for retained examples;
-- reproduce the full published sampling protocol and weighted homotopies;
-- complete citation-chain novelty audit;
-- obtain external CRNT/SONC expert review.
+The TLE threshold is
+T(c)=min_{x>0} [B(x)+2 sqrt(A(x)C(x))].
+For kinetic coefficients, this is an alternative scalar representation of the exact face nonnegativity decision. It must not be presented as a new complete network classification; the exact algebraic relation to Feliu Theorem 4.4 remains a required comparison.
+
+## 6. Verification and computation
+Completed:
+- Lean verification of the sharp y-elimination lower bound and attainment;
+- 3,000 adversarial coefficient vectors over roughly 12 orders of magnitude;
+- 80-digit retained kinetic witness;
+- exact rational degree-12 root isolation with sign filtering and a positive rational margin certificate;
+- 30,000 case-4 kinetic samples against all 16 pure circuit covers;
+- arbitrary-coefficient timing/correctness benchmarks:
+  * N=1,000, max relative discrepancy 5.48e-15, reference speedup 8.67x;
+  * N=5,000 independent seed, max relative discrepancy 1.18e-14, reference speedup 8.05x.
+The timing baseline is direct two-dimensional BFGS and is not yet a fair comparison to a mature AGE/relative-entropy solver.
+
+## 7. Relation to AGE/SONC
+One-negative-term exactness and optimal SONC computation are prior art. The research question is whether centered three-level support yields a provable preprocessing/elimination rule that reduces generic relative-entropy/SONC problem dimension, admits explicit algebraic certificates, and can be detected from support geometry. For the DP application, an additional goal is to recover or interpret optimal circuit allocations from the TLE minimizer, but this is not yet claimed as new.
+
+## 8. Iterated elimination
+Exact repetition is not automatic because sqrt(A C) generally leaves the finite signomial class. A sufficient tractable case occurs when A(u)C(u) is a perfect square in the retained algebraic class, in which case the reduced expression remains finite and another centered three-level coordinate may be eliminated. A useful paper requires a nontrivial support/factorization characterization rather than this observation alone.
+
+## 9. Remaining publication gates
+1. Complete algebraic identity comparison with Feliu Theorem 4.4.
+2. Complete literature audit of lattice-width-based variable elimination and partial minimization in geometric/signomial programming.
+3. Green CI for the Lean global iff theorem; extend formalization if cost-effective.
+4. Benchmark against a genuine AGE/relative-entropy or SONC implementation.
+5. Establish a nontrivial iterated-elimination/support theorem or stronger complexity result.
+6. Find at least one additional scientific/mathematical application.
+7. Reproduce Cai et al. sampling/weighted-cover protocol exactly.
+8. Independent external CRNT/SONC review.
+9. Only then freeze theorem numbering, bibliography, figures, supplement and submission target.
 
 ## References
-1. E. Feliu, N. Kaihnsa, T. de Wolff, O. Yürük, *The kinetic space of multistationarity in dual phosphorylation*, 2020/2022, arXiv:2001.08285.
-2. M. Cai, M. Himmelmann, B. Ostermann, *Empirically exploring the space of monostationarity in dual phosphorylation*, Journal of Mathematical Chemistry 63 (2025), 666–692, DOI 10.1007/s10910-024-01687-5.
-3. D. Papp, work on optimal SONC bounds by column generation / convex optimization; exact bibliographic entry to be finalized in the citation audit.
+1. E. Feliu, N. Kaihnsa, T. de Wolff, O. Yürük, The kinetic space of multistationarity in dual phosphorylation, Journal of Dynamics and Differential Equations 34 (2022), 825–852; arXiv:2001.08285.
+2. M. Cai, M. Himmelmann, B. Ostermann, Empirically exploring the space of monostationarity in dual phosphorylation, Journal of Mathematical Chemistry 63 (2025), 666–692.
+3. D. Papp, Duality of sum of nonnegative circuit polynomials and optimal SONC bounds, arXiv:1912.04718.
+4. J. Wang, work on supports of sums of nonnegative circuit polynomials / one-negative-term SONC decompositions.
+5. SAGE/AGE and relative-entropy optimization references to be finalized in the citation audit.
