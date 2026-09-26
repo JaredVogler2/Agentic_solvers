@@ -50,8 +50,13 @@ def detect(support,beta):
             w=B.inv()*sp.Matrix(sig)
             vals=[int((q*w)[0]) if (q*w)[0] in (-1,0,1) else 99 for q in coords]
             if set(vals).issubset({-1,0,1}) and -1 in vals and 1 in vals:
-                # ambient rational covector v=U.T*w
-                v=U.T*w
+                # Lift span-coordinate functional w to an ambient covector v by
+                # solving U*v=w. U.T*w is WRONG unless U is orthonormal.
+                solset=sp.linsolve((U,w))
+                sol=next(iter(solset))
+                free=set().union(*[q.free_symbols for q in sol])
+                sub={z:sp.Rational(0) for z in free}
+                v=sp.Matrix([sp.simplify(q.subs(sub)) for q in sol])
                 key=primitive_int(list(v))
                 found[key]=tuple(vals)
     return sorted(found.items())
