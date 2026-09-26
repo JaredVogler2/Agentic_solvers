@@ -5,23 +5,23 @@ Date: 2026-09-26
 | Gate | Status | Evidence / next action |
 |---|---|---|
 | Elementary TLE lower bound + attainment | FORMALLY VERIFIED | Lean 4.24 + Mathlib CI run 36251813245; merged main a8dcb7c5 |
-| Global nonnegativity iff after elimination | FORMALLY VERIFIED | Lean 4.24 + Mathlib CI run 36254355722 passed; PR #3 merged as b6eba872 |
+| Global nonnegativity iff after elimination | FORMALLY VERIFIED | Lean 4.24 + Mathlib; CI runs 36256424772, 36256429757, 36256437154 passed on main |
 | DP exact rational witness | PASS-core | degree-12 rational root isolation, exact sign filter, rational positive margin |
 | DP Feliu novelty | FAIL as standalone | Feliu Theorem 4.4 already eliminates x3 and parametrizes boundary by x1 |
 | Generic AGE/SONC exactness novelty | FAIL as standalone | established one-negative-term AGE/SONC literature |
 | Optimal SONC optimization novelty | FAIL as standalone | Papp and related work |
 | Support-direction theorem | PASS for DP | unique primitive centered direction +/- (0,1) proved |
-| General support detection algorithm | PROTOTYPE | tle_001_detect.py; needs lattice-width formulation/complexity |
+| General support detection algorithm | PASS-draft | exact rank-basis enumeration tle_002_exact_detect.py; fixed-dimension candidate bound O(C(m,n)3^n); rank-deficient quotient treatment/proof polish remains |
 | Stationary degree bound | PASS-draft | support-only Laurent bound; DP gives degree <=12 |
 | Weighted-cover bridge | PASS example | Cai Example 3.3: z^4-z-1=0, w*=z^-3, exact same optimum |
 | Scaling invariance | PASS-draft | common kappa scaling proof + numerical regression; novelty audit open |
 | Arbitrary-coefficient benchmark | REPRODUCED | N=1000 and N=5000, ~8x reference speedup, <=1.2e-14 discrepancy |
-| Mature AGE/REP solver benchmark | OPEN | required; BFGS is not sufficient |
+| Mature AGE/REP solver benchmark | PASS-initial | sageopt 0.6.1 + ECOS in reproducibility CI; 100-instance script active and workflow green. Need archive exact 100-instance metrics and optional MOSEK/expert benchmark |
 | Second application | PASS-draft | Pantea-Koeppl-Craciun bivariate injectivity core; later SAGE collision audit open |
-| Iterated elimination theorem | OPEN | perfect-square sufficient observation only; needs nontrivial class |
+| Iterated elimination theorem | PASS-sufficient / novelty open | if A*C=D^2 in retained finite class, elimination remains finite and iterates; factorized subclass A=RS^2,C=RT^2. Need prior-art audit/natural application |
 | Literature audit | PARTIAL | major Feliu/AGE/SONC/lattice-width collisions identified |
 | Manuscript | REWRITTEN DRAFT | now methods-first TLE paper, DP + second CRN applications |
-| Reproducibility CI | ADDED | Python workflow for detector/scaling/bridge/benchmark/second app; confirm Actions execution |
+| Reproducibility CI | PASS | repeated green main runs including 36256470057; detector/scaling/bridge/direct benchmark/second CRN/SAGE comparison |
 | External expert review | OPEN | CRNT + SAGE/SONC expert required before submission |
 
 ## Current publication thesis
