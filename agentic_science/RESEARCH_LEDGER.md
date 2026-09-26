@@ -204,3 +204,11 @@ A claim can only be promoted by an agent other than the one that made it.
 - Claim: TLE gives z*=positive root of z^4-z-1=0 and c*=3.799604753596...; Cai's weighted-cover optimum satisfies w*=z*^-3=0.549700501207..., giving the same algebraic equation and threshold.
 - Provenance / Evidence / Novelty: OURS derivation / PROVED for example / general duality prior art.
 - Next: formulate support-structured primal-dual certificate-recovery theorem; novelty must exceed generic AGE duality.
+
+
+### F-TLE-005: Lean formal verification of global eliminated-variable iff
+- Date: 2026-09-26
+- Claim: for A,C>0, global nonnegativity of A/y+B+Cy-d for every y>0 is equivalent to nonnegativity of B+2*sqrt(A*C)-d.
+- Provenance / Evidence / Novelty: OURS formalization / FORMALLY VERIFIED / elementary theorem, no standalone novelty.
+- Verification: Lean 4.24 + Mathlib GitHub Actions run 36254355722 success; PR #3 merged as b6eba8721a1c64c070fe0a9f92d2283e32ef6e5a.
+- Next: formalize support-to-A/B/C construction only if it materially improves submission.
