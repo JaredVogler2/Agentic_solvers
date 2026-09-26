@@ -153,3 +153,21 @@ A claim can only be promoted by an agent other than the one that made it.
 - Provenance / Evidence / Novelty: OURS / OBSERVED / D.
 - Caveat: sampling-distribution-specific; reproduce Cai protocol before direct percentage comparison.
 - Next: full runner/data CSV and larger replicated seeds.
+
+
+### F-DP-008: Lean formal verification of y-elimination core
+- Date: 2026-09-26
+- Project: Dual phosphorylation / general three-level elimination
+- Claim: For A,C,y>0, Lean proves 2*sqrt(A*C) <= A/y+C*y and equality at y=sqrt(A/C).
+- Provenance / Evidence / Novelty: OURS formalization / FORMALLY VERIFIED / no standalone novelty.
+- Verification: Lean 4.24 + Mathlib GitHub Actions run 36251813245 concluded success; PR #2 squash-merged to main at a8dcb7c521dbe3b39eca60532c0246c61081dac5.
+- Scope: does not yet formalize coercivity/unique global minimizer or the CRN coefficient map.
+- Next: formalize pointwise-to-global infimum equivalence and, if worthwhile, strict-convex uniqueness.
+
+### F-DP-009: Feliu Theorem 4.4 already uses one-variable boundary parametrization
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: Feliu Theorem 4.4 already minimizes the face boundary over x1,x3, eliminates x3 analytically, and parametrizes the remaining boundary by s=x1. Therefore a DP-only claim of novel 2D-to-1D reduction is unsafe.
+- Provenance / Evidence / Novelty: KNOWN / source-verified / prior-art collision.
+- Confidence: 0.999.
+- Next: exact formula identity test against phi/psi; pivot publication thesis to general support theorem / optimal SONC relation / algorithmic advantage / new applications if equivalent.
