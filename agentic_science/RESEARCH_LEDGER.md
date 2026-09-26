@@ -127,3 +127,29 @@ A claim can only be promoted by an agent other than the one that made it.
 - Robustness: ten random allocation starts agree to ~1e-15 in threshold ratio; direct minimization agrees to floating precision; margin is +12.8296 versus pure-cover margin -5.1969.
 - Caveat: Weighted-cover improvement over pure covers is already known in Cai et al.; this witness is valuable primarily as a regression/certificate case for the unrestricted optimum.
 - Next: interval/rational certificate and comparison with the paper's restricted equal-weight homotopies.
+
+
+### F-DP-005: Prior-art correction — Feliu already gives complete kinetic classification
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: Feliu et al. (2020/2022) already completely determine the kinetic multistationarity set and provide a boundary parametrization / decision method. DP-003 must not be framed as the first complete classification.
+- Provenance / Evidence / Novelty: KNOWN / source-verified / N/A.
+- Consequence: manuscript thesis narrowed to exact one-dimensional reduction, simplification, weighted-SONC interpretation, and possible generalization.
+- Confidence: 0.999.
+- Next: algebraically compare DP-003 minimizer representation with Feliu Section 4 boundary parametrization.
+
+### F-DP-006: Exact rational retained-witness certificate
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: exact rational root isolation of the degree-12 squared stationarity polynomial yields two positive candidates; exact sign filtering rejects the first and retains the second. A rational lower bound on Q-d over the surviving isolating interval is strictly positive (~12.8296).
+- Provenance / Evidence / Novelty: OURS / CERTIFIED computationally with rational arithmetic / no standalone novelty claim.
+- Confidence: 0.999999.
+- Next: independent CAS implementation and archive certificate output/checksum.
+
+### F-DP-007: 30k case-4 benchmark
+- Date: 2026-09-26
+- Project: Dual phosphorylation
+- Claim: on 30,000 seeded Uniform(0,1)^12 kappa samples conditioned on a>0,b<0, exact criterion classified 29,603 monostationary versus 29,574 by union of all 16 pure covers; 29 exact-only; zero pure false positives.
+- Provenance / Evidence / Novelty: OURS / OBSERVED / D.
+- Caveat: sampling-distribution-specific; reproduce Cai protocol before direct percentage comparison.
+- Next: full runner/data CSV and larger replicated seeds.
