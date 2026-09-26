@@ -24,7 +24,7 @@ def sage(c):
     p.solve(solver="ECOS",verbose=False)
     return float(p.value)
 
-def run(n=10,seed=260928):
+def run(n=100,seed=260928):
     rng=np.random.default_rng(seed)
     cs=np.exp(rng.uniform(-5,5,(n,len(E))))
     t=time.perf_counter(); tv=np.array([tle(c) for c in cs]); tt=time.perf_counter()-t
