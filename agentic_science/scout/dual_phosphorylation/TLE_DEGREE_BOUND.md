@@ -10,7 +10,7 @@ where A,B,C are positive-coefficient Laurent polynomials.
 At a stationary point with A,C>0,
 B'(x) sqrt(A C) + A'C + A C' = 0.
 Squaring gives
-P(x)=4 A C (B')^2 - (A'C+AC')^2 = 0.
+P(x)=A C (B')^2 - (A'C+AC')^2 = 0.
 
 Let the exponent ranges be:
 A: [aA,bA], B: [aB,bB], C: [aC,bC].
