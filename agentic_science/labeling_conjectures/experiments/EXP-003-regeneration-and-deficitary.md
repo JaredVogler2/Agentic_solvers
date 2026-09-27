@@ -74,3 +74,17 @@ only identifies which of our certificates are *new information* rather than cons
 * Item 5: a MathSciNet/zbMATH audit, or an expert, is still required.
 * Item 6: the conservative headline supported by complete, reproducible data is **C1 for n ≤ 22 and C2 for n ≤ 23**.
 * Item 7: paper draft.
+
+## Addendum (2026-09-27): second independent regeneration, different binary
+
+A later scheduled session, which had not seen this experiment (it ran concurrently), regenerated all 93 EXP-001 chunks
+again in another fresh container. It used the same `5311a0a` source, nauty 2.8.8+ds-5 and the same seeds and chunking.
+This time gcc 13.3.0 `-O3 -march=native` on a different host CPU gave a **different labeler binary**, with SHA-256
+`c24f1c0a…2b87` rather than `bf200a4a…dcfb`.
+
+Result: **93/93 chunks reproduce the committed SHA-256, tree count and zero FAIL/NONE**
+(`EXP-003/regen2_second_container.csv`). Labeler wall time: sem n = 22 took 7,863 s and odd n = 23 took 2,169 s,
+both on 4 jobs.
+
+So the certificate streams are byte-deterministic across compiler code generation, not only across repeat runs of
+one binary. Because the streams are identical, the checker PASS in §1 applies to this run too.
