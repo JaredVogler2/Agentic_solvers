@@ -22,3 +22,17 @@ Agentic_solvers decisions:
   `labeling_conjectures/EXPERT_REVIEW_PACKET.md`: whether the 2020 AKCE survey (doi 10.1080/09728600.2020.1832853)
   reports a computer bound. This run found the survey (Pambe Biatch, Bagga, Arumugam) but could not open it:
   tandfonline, ResearchGate and Scribd all refused access (HTTP 403 or empty page).
+
+## Update 2026-09-27 (evening scheduled run)
+- Agentic_maths PR #110 (merged) extends the P05 least-length side results:
+  - L(27) = 103 = 4M − 5, equal to the LP threshold;
+  - L(26) ∈ {99, 100}, with a new cover of length 100.
+  So L(M) equals the LP threshold for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31; M = 26 is the only open case up to 31. See
+  Agentic_maths `research/P05_MINMOD_LOWER_BOUND_2026-09-27.md` §B.
+- Agentic_solvers PR #18 (tree-labelling regeneration) is still open. It is superseded by what is now on `main`:
+  - EXP-003 and its addendum (#19, #20) already regenerate every EXP-001 chunk twice, byte-identically;
+  - `main` has since extended C1 to n = 23 and C2 to n = 24;
+  - the PR's `PAPER_DRAFT.md` and status line still state the older bounds (C1 ≤ 22, C2 ≤ 23), and the PR conflicts
+    with `main` in `EXP-001-sem-odd-verification.md`.
+  It was not merged. Recommendation: close it, or keep only its regeneration manifest as a third independent
+  regeneration record.
