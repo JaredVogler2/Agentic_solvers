@@ -14,3 +14,4 @@
 {"n": 16, "verdict": "PASS", "lines": 311465, "expected": 311465, "graceful": 311464, "via_fallback": 88, "cycle_lines": 1, "errors": []}
 {"n": 17, "verdict": "PASS", "lines": 880840, "expected": 880840, "graceful": 880839, "via_fallback": 803, "cycle_lines": 1, "errors": []}
 {"n": 18, "verdict": "PASS", "lines": 2497405, "expected": 2497405, "graceful": 2497404, "via_fallback": 8776, "cycle_lines": 1, "errors": []}
+{"n": 19, "verdict": "PASS", "lines": 7093751, "expected": 7093751, "graceful": 7093750, "via_fallback": 72425, "cycle_lines": 1, "errors": []}

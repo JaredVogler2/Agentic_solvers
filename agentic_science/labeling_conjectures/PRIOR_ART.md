@@ -72,6 +72,15 @@ The audit found no source that states this implication; Brinkmann et al. do not 
     the survey page reproduce only the Doma sentence ("all unicyclic graphs on up to nine edges (except C5, C6 and
     C9) are graceful") and Gallian's "out of reach" remark; no larger computer bound surfaced. The survey's full text
     remains **UNVERIFIED**; a library copy is still needed.
+  - **zbMATH / OpenAlex check (2026-09-27, later scheduled run).** The survey is Zbl 1477.05159 (DOI match via the
+    zbMATH Open API). The zbMATH review by R. Euler says: "This conjecture is still open and the authors survey large
+    classes of unicyclic graphs known to be graceful. Finally, they show the gracefulness of [star-plus-paths
+    unicyclic graphs whose cycle-edge deletion gives a lobster]." The full abstract (OpenAlex, CC BY) mentions only
+    the survey and a new class. Neither the review nor the abstract mentions a computer verification. A zbMATH
+    search for "graceful unicyclic" (71 records) found no exhaustive-verification paper either; the closest are
+    Bagga–Heinz 2010 (Zbl 1231.05226; all graceful labelings of Sun(n,k)) and Pambe Biatch–Bagga–Fotso 2019
+    (Zbl 1428.05264; specific classes). The survey's full text is still unread, so it stays **UNVERIFIED**, but the
+    risk that it contains a larger bound is now lower.
   - Bagga, Heinz and Majumder (2007, 2008, 2010) generate all graceful labelings of particular unicyclic classes; this
     is not an exhaustive verification of all graphs of an order.
   - Consequence: our n ≤ 19 extends the known exhaustive bound from 9 to 19 (n ≤ 18 at the time of the correction). It is not a first bound.

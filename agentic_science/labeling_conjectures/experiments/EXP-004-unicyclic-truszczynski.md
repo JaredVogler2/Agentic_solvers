@@ -5,7 +5,7 @@
 | ID | EXP-004 (supersedes the uncertified F-LC-003 run, whose data lived only in a lost container) |
 | Date | 2026-09-27 (scheduled run, fresh container) |
 | Hypothesis | Every connected unicyclic graph on n vertices other than the cycle C_n is graceful (Truszczyński 1984; C_n itself is graceful iff n ≡ 0, 3 mod 4, Rosa 1967). |
-| Status | **CERTIFIED for 3 ≤ n ≤ 18.** (n = 18 added later on 2026-09-27; an independent second pipeline, EXP-005, also certifies n ≤ 18.) |
+| Status | **CERTIFIED for 3 ≤ n ≤ 19.** (n = 18 and n = 19 added later on 2026-09-27; an independent second pipeline, EXP-005, also certifies n ≤ 19.) |
 | Validation | New independent checker `../../shared/verification/unicyclic_checker.py` (no code shared with the search, nauty or networkx). |
 
 ## Pipeline
@@ -103,3 +103,28 @@ CP-SAT at n = 18).
 * **Independence at n = 18.** EXP-005 is a separately written search with different chunking. Its output passes the
   Rust checker; EXP-004's output passes both checkers. Both searches use nauty-geng as the generator, which neither
   checker trusts.
+
+## n = 19 with the EXP-004 pipeline (2026-09-27, later scheduled run)
+
+A third n = 19 run. EXP-005 (PR #17) and its reproduction (PR #19) used 64 chunks. This run uses the EXP-004
+driver with **96 chunks**, so the per-chunk DFS seeds and graph order differ. The labeler source and binary are the
+same (`labeler.c` at `376cd58`, SHA-256 `5739c6b7…eabc5`), so this is **not** an independent search implementation:
+it is an independent run with a different search trajectory and a different set of CP-SAT fallbacks
+(72,425 here vs 72,561 in EXP-005).
+* Setup check: labeler2 rebuilt from `376cd58` is byte-identical (SHA-256 `5739c6b7…eabc5`, nauty 2.8.8+ds-5, gcc
+  13.3.0). The four n = 16 chunk streams reproduce their committed SHA-256s.
+* Run: `run_unicyclic.py runs 19:96 --jobs 4` (96 chunks, seeds `19·100003 + 7·res + 96`, cap 2 × 10⁶). The run took
+  54,165 CPU s of DFS, about 4.4 h wall on 4 cores including CP-SAT.
+* Result: 7,093,750 non-cycle graphs plus the one `CYCLE` line = U(19) = 7,093,751. The DFS labelled 7,021,325 graphs
+  and gave up on 72,425 (FAIL). CP-SAT labelled all 72,425 of them (0 NONE, 0 UNKNOWN).
+* **Python checker** (`shared/verification/unicyclic_checker.py runs 19`): PASS. The verdict line is in
+  `checker_results.jsonl`.
+* **Rust checker** (`shared/verification/unicyclic_checker`): PASS, with 7,093,751 distinct graphs,
+  7,021,325 labelings verified directly and 72,425 resolved by fallback. The checker built and verified its own
+  labeling of C₁₉. Its report is `EXP-004/rust_cross_check/n19_exp004_streams.json`.
+* Artifacts: chunk summaries (with stream SHA-256s) are in `EXP-004/chunks/uni_n19_*_96.json`, and the 72,425 CP-SAT
+  labelings are in `EXP-004/fallback/uni_n19_*_96.fallback`. The compressed streams (about 140 MB) are not committed;
+  `src/regenerate_exp004.sh WORKDIR 19 4` regenerates them deterministically.
+* So n = 19 is now certified by three runs with two chunkings, each passing both independent checkers. Correctness
+  rests on the checkers, not the search.
+

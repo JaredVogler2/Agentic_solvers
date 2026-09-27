@@ -33,7 +33,8 @@ previous exhaustive bound n ≤ 9, Doma 1991 M.S. thesis via Arumugam–Bagga 20
 4. **Truszczyński bound.** Does the 2020 *AKCE* survey of graceful unicyclic graphs (
    doi 10.1080/09728600.2020.1832853), or any other source, report an exhaustive computer verification? We could not
    retrieve it. The previous bound we know of is Doma's n ≤ 9 (1991 thesis, second-hand via Arumugam–Bagga 2011); can
-   the thesis be checked?
+   the thesis be checked? (2026-09-27: the survey is Zbl 1477.05159; its zbMATH review and abstract mention no computer
+   verification, but the full text is still unread.)
 5. **Venue and scope.** Is a certified verification note (e.g. a short paper with data deposit) publishable on its own,
    or should the three results be combined, or extended further (C1 to 23, C2 to 25)?
 
