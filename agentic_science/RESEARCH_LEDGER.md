@@ -229,19 +229,20 @@ A claim can only be promoted by an agent other than the one that made it.
 - n = 24 (2026-09-27): 39,299,897 certificates, 32 chunks, same phase-1 binary; Rust checker PASS (count = t(24)). Chunk JSONs in `EXP-001/chunks/odd_n24_*`, report `EXP-001/checker_reports/odd_n24.json`.
 - Next experiment: n = 25 (about 2.7x the n = 24 cost), 26 (phase 2).
 
-### F-LC-002: Every tree with 2..22 vertices is super edge-magic
+### F-LC-002: Every tree with 2..23 vertices is super edge-magic
 - Date: 2026-09-26
 - Project: Labeling conjectures
-- Claim (precise): every tree T with 2 <= |V(T)| <= 22 has a bijection f: V -> {1,...,n} whose m edge sums are m consecutive integers. By Figueroa-Centeno-Ichishima-Muntaner-Batle (Discrete Math. 231, 2001, Lemma 1) this is super edge-magic. The conjecture is Enomoto-Llado-Nakamigawa-Ringel (1998), previously verified to 17 vertices (Lee-Shan 2002 talk; Gallian 2025 section 5.2; arXiv:2211.04029).
+- Claim (precise): every tree T with 2 <= |V(T)| <= 23 has a bijection f: V -> {1,...,n} whose m edge sums are m consecutive integers. By Figueroa-Centeno-Ichishima-Muntaner-Batle (Discrete Math. 231, 2001, Lemma 1) this is super edge-magic. The conjecture is Enomoto-Llado-Nakamigawa-Ringel (1998), previously verified to 17 vertices (Lee-Shan 2002 talk; Gallian 2025 section 5.2; arXiv:2211.04029).
 - Provenance / Evidence / Novelty: OURS / CERTIFIED / C.
-- Evidence: EXP-001; 9,114,284 certificates for n = 2..22 (5,623,756 at n = 22).
+- Evidence: EXP-001; 23,942,358 certificates for n = 2..23 (14,828,074 at n = 23).
 - Counterexample attempts: exhaustive over all trees in range; no FAIL/NONE.
 - Independent verification: as F-LC-001.
 - Prior-art status: as F-LC-001 (Brinkmann alpha-deficit caveat applies via "alpha implies super edge-magic" for trees).
 - Formal-proof status: none.
 - Confidence: 0.999.
 - Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 1,251 alpha-deficitary trees at n = 18 (the only trees at n = 18 not covered by Lee-Shan or Brinkmann's data) have explicit certificates.
-- Next experiment: n = 23 (running), 24 (phase 2).
+- n = 23 (2026-09-27): 14,828,074 certificates, 32 chunks, same phase-1 binary bf200a4a...; Rust checker PASS (count = t(23)). Chunk JSONs `EXP-001/chunks/sem_n23_*`, report `EXP-001/checker_reports/sem_n23.json`.
+- Next experiment: n = 24 (about 2.6x the n = 23 cost, ~24 CPU-hours).
 
 ### F-LC-003: Every unicyclic graph with <= 18 vertices other than a cycle is graceful (Truszczynski's conjecture to n = 18)
 - Date: 2026-09-26 (observed); certified 2026-09-27 (EXP-004 to n = 17; EXP-005 to n = 18; cross-check at n = 18 at merge).

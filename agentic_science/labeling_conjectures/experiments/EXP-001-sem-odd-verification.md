@@ -4,7 +4,7 @@
 |---|---|
 | ID | EXP-001 |
 | Hypothesis | Every tree with 2 ≤ n ≤ N vertices has a super edge-magic labeling (C1) and an odd-graceful labeling (C2), for N as large as the machine allows. The published bounds are 17 (C1) and 12 (C2); see `../PRIOR_ART.md`. |
-| Status | **In progress.** C1 certified for n ≤ 22; C2 certified for n ≤ 24 (n = 24 added 2026-09-27: same phase-1 binary `bf200a4a…`, 32 chunks, checker PASS). |
+| Status | **In progress.** C1 certified for n ≤ 23 (n = 23 added 2026-09-27: phase-1 binary `bf200a4a…`, 32 chunks, checker PASS); C2 certified for n ≤ 24 (n = 24 added 2026-09-27: same phase-1 binary `bf200a4a…`, 32 chunks, checker PASS). |
 | Validation | Independent checker (`../../shared/verification/tree_label_checker`, Rust, written from `../PROBLEM.md` alone). Red-team review (`../validation/redteam/`). |
 
 ## Code and parameters
@@ -33,6 +33,7 @@
 | sem | 20 | 823,065 | yes | 0 | 65,792 | 537 | PASS |
 | sem | 21 | 2,144,505 | yes | 0 | 131,328 | 2,158 | PASS |
 | sem | 22 | 5,623,756 | yes | 0 | 262,656 | 9,450 | PASS |
+| sem | 23 | 14,828,074 | yes | 0 | 524,800 | 32,519 | PASS |
 | odd | 2–12 | 1 … 551 | yes | 0 | (as above) | < 1 | PASS |
 | odd | 13–17 | 1,301 … 48,629 | yes | 0 | (as above) | ≤ 2 | PASS |
 | odd | 18 | 123,867 | yes | 0 | 16,512 | 7 | PASS |
@@ -76,7 +77,7 @@ The checker's own validation: an exhaustive self-test to n = 10 (every labeled t
 
 ## Interpretation
 
-These are certified computational verifications (evidence level CERTIFIED). They extend C1 from 17 to 22 vertices and C2 from 12 to 23 vertices, pending the phase-1 runs still in progress. No counterexample exists in these ranges.
+These are certified computational verifications (evidence level CERTIFIED). They extend C1 from 17 to 23 vertices and C2 from 12 to 24 vertices. No counterexample exists in these ranges.
 
 Novelty class **C** (known conjecture, stronger verification), per the prior-art audit.
 
@@ -84,7 +85,7 @@ The honest framing in `../PRIOR_ART.md` must go with any write-up: Brinkmann et 
 
 ## Next
 
-1. Finish phase 1 (C2 n = 24, 25; C1 n = 23), then phase 2 (C1 n = 24; C2 n = 26) with the fixed binary.
+1. Finish phase 1 (C2 n = 25; C1 n = 23 done 2026-09-27), then phase 2 (C1 n = 24; C2 n = 26) with the fixed binary.
 2. Run the checker on each n as it completes, and update this table and the ledger.
 3. Truszczyński's conjecture (EXP-002): needs an independent checker for unicyclic graphs before its results can be certified.
 4. Consider Barrientos's conjecture that every bipartite graph is odd-graceful. No computational bound has been reported; the red team found all connected bipartite graphs with n ≤ 8 odd-graceful.

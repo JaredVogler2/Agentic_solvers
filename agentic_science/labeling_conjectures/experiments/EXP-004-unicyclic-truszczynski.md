@@ -5,7 +5,7 @@
 | ID | EXP-004 (supersedes the uncertified F-LC-003 run, whose data lived only in a lost container) |
 | Date | 2026-09-27 (scheduled run, fresh container) |
 | Hypothesis | Every connected unicyclic graph on n vertices other than the cycle C_n is graceful (Truszczyński 1984; C_n itself is graceful iff n ≡ 0, 3 mod 4, Rosa 1967). |
-| Status | **CERTIFIED for 3 ≤ n ≤ 18.** n = 18 added in the 2026-09-27 merge run; see the n = 18 section at the bottom. |
+| Status | **CERTIFIED for 3 ≤ n ≤ 18.** (n = 18 added later on 2026-09-27; an independent second pipeline, EXP-005, also certifies n ≤ 18.) |
 | Validation | New independent checker `../../shared/verification/unicyclic_checker.py` (no code shared with the search, nauty or networkx). |
 
 ## Pipeline
@@ -55,7 +55,7 @@ passes. Malformed graph6 and non-unicyclic inputs raise and are recorded as erro
 | 15 | 110,381 | 110,380 | 110,372 | 8 | 0 | 64 | PASS |
 | 16 | 311,465 | 311,464 | 311,376 | 88 | 0 | 376 | PASS |
 | 17 | 880,840 | 880,839 | 880,036 | 803 | 0 | 1,979 | PASS |
-| 18 | 2,497,405 | 2,497,404 | 2,488,628 | 8,776 | 0 | 10,648 | PASS |
+| 18 | 2,497,405 | 2,497,404 | 2,488,628 | 8,776 | 0 | 11,163 | PASS |
 
 **Result (computer-assisted, CERTIFIED):** every connected unicyclic graph with at most 18 vertices, other than a
 cycle, is graceful. With Rosa's theorem on cycles, Truszczyński's conjecture holds for all unicyclic graphs with
@@ -78,27 +78,28 @@ n ≤ 18.
 
 ## Caveats
 
-* The number of graphs the capped DFS gives up on grows by about 9× per order (1, 8, 88, 803). CP-SAT labelled every
+* The number of graphs the capped DFS gives up on grows by about 10× per order (1, 8, 88, 803, 8,776). CP-SAT labelled every
   one quickly, so this reflects the cap, not hardness.
 * The earlier run in the lost container reported 790 fallbacks at n = 17; this run has 803 with the same cap. The
   counts depend on the run's chunking (the DFS seed is per chunk), so they are not comparable; only the checker verdict
   matters.
 
-## n = 18 (2026-09-27 merge run)
+## n = 18
 
-* **Command:** `src/regenerate_exp004.sh /tmp/uni 16 4`, then `run_unicyclic.py /tmp/uni/runs 18:32 --jobs 4`.
-* **Environment:** fresh container, 4 cores, nauty 2.8.8+ds-5, gcc 13.3.0, OR-Tools 9.15.
-* **Regeneration first.** The labeler2 binary is byte-identical to the earlier one (SHA-256 `5739c6b7…eabc5`). All
-  17/17 chunks for n ≤ 16 reproduce their committed SHA-256, and the checker passes for n = 3..16.
-* **n = 18 search.** 32 chunks, 2,497,404 non-cycle graphs. The capped DFS gave up on 8,776 of them, and CP-SAT
-  labelled all 8,776 (none `NONE`, none `unknown`). DFS time was 10,648 CPU-s; wall time was about 55 min.
-* **Committed data.** Chunk JSONs, with stream SHA-256, are in `EXP-004/chunks/uni_n18_*`. Fallback labelings are in
-  `EXP-004/fallback/uni_n18_*`. The streams (tens of MB) are regenerable and not committed.
-* **Python checker** (`unicyclic_checker.py`): PASS, with 2,497,405 lines = U(18).
-* **Cross-check with the Rust checker.** The Rust checker `shared/verification/unicyclic_checker` (PR #11; no code
-  shared with the Python checker) was also run on these same streams and fallbacks. It passes, with 2,497,405 distinct
-  graphs = U(18); 2,488,628 labelings verified directly and 8,776 resolved by fallback. The report is
+`run_unicyclic.py … 18:32` (32 chunks, seeds as above), U(18) = 2,497,405. The checker gives PASS
+(`checker_results.jsonl`); chunk summaries and the 8,776 CP-SAT labellings are in `EXP-004/chunks/uni_n18_*` and
+`EXP-004/fallback/uni_n18_*`. `src/regenerate_exp004.sh WORKDIR 18` reproduces it (about 3 CPU-hours for the DFS and
+CP-SAT at n = 18).
+
+**Reproduced in a second container (2026-09-27 merge run, PR #14).**
+* Before n = 18, `src/regenerate_exp004.sh /tmp/uni 16 4` confirmed the setup: labeler2 is byte-identical (SHA-256
+  `5739c6b7…eabc5`), all 17/17 chunks for n ≤ 16 reproduce, and the checker passes.
+* n = 18 was then run with `--jobs 4`. **All 32 stream SHA-256s are identical to those of the first n = 18 run
+  (PR #13).** The fail counts (8,776 in total) also agree, and every graph the DFS gave up on was labelled by CP-SAT.
+* **Cross-check with the Rust checker.** The Rust checker `shared/verification/unicyclic_checker` (from PR #11; no
+  code shared with the Python checker) was run on these streams and fallbacks. It passes, with 2,497,405 distinct
+  graphs = U(18): 2,488,628 labelings verified directly and 8,776 resolved by fallback. The report is
   `EXP-004/rust_cross_check/n18_exp004_streams.json`.
-* **Independence at n = 18.** Two sessions ran the search independently, with different chunking: EXP-004 (here) and
-  EXP-005. Each run's output passes the Rust checker, and EXP-004's also passes the Python checker. Both runs use the
-  same generator (nauty-geng); the checkers do not trust it.
+* **Independence at n = 18.** EXP-005 is a separately written search with different chunking. Its output passes the
+  Rust checker; EXP-004's output passes both checkers. Both searches use nauty-geng as the generator, which neither
+  checker trusts.

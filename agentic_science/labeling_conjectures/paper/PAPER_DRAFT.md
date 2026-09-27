@@ -8,7 +8,7 @@ Data and code: `agentic_science/labeling_conjectures/` and `agentic_science/shar
 We verify, with certificates checked by an independent program, three open conjectures on graph labellings for all
 graphs of small order:
 
-* **(C1)** every tree on n ≤ 22 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; previous
+* **(C1)** every tree on n ≤ 23 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; previous
   bound 17, Lee–Shan 2002);
 * **(C2)** every tree on n ≤ 24 vertices is odd-graceful (Gnanajothi 1991; previous bound 12, Barrientos 2009);
 * **(T)** every connected unicyclic graph on n ≤ 18 vertices, other than the cycles C_n with n ≡ 1, 2 (mod 4), is
@@ -90,14 +90,14 @@ Pairwise non-isomorphism together with the correct count shows that every isomor
 
 | property | n | graphs | labelled | checker |
 |---|---|---|---|---|
-| C1 super edge-magic | 2 … 22 | 1 … 5,623,756 | all | PASS |
+| C1 super edge-magic | 2 … 23 | 1 … 14,828,074 | all | PASS |
 | C2 odd-graceful | 2 … 24 | 1 … 39,299,897 | all | PASS |
 | T graceful unicyclic (C_n excluded) | 3 … 18 | 1 … 2,497,405 (3,861,222 in total) | all | PASS (both checkers, two independent runs) |
 
 Per-chunk data: `experiments/EXP-001/` (trees); `experiments/EXP-004/` and `experiments/EXP-005/` (unicyclic, two
 independent runs).
 
-**Theorem 1 (computer-assisted).** Every tree with 2 ≤ n ≤ 22 vertices is super edge-magic.
+**Theorem 1 (computer-assisted).** Every tree with 2 ≤ n ≤ 23 vertices is super edge-magic.
 
 **Theorem 2 (computer-assisted).** Every tree with 2 ≤ n ≤ 24 vertices is odd-graceful.
 
@@ -111,7 +111,7 @@ for n = 7..19. Given the published bounds and the α-deficit data, the trees not
 
 * C2: the 4,990 α-deficitary trees with 13 ≤ n ≤ 19 (all now labelled), and those with 20 ≤ n ≤ 24 (labelled but not
   separately listed: the α search for n ≥ 20 costs about 11 CPU-hours per order);
-* C1: the 3,331 α-deficitary trees with n = 18, 19 (all now labelled), and those with 20 ≤ n ≤ 22.
+* C1: the 3,331 α-deficitary trees with n = 18, 19 (all now labelled), and those with 20 ≤ n ≤ 23.
 
 For T, the prior exhaustive computations are Doma's (all unicyclic graphs with ≤ 9 edges, 1991) and the n ≤ 10
 implied by OEIS A308549. Nagoji Rao (1999 talk, arXiv:2006.03801) reports order 8 and order 9 with a 5-cycle. Every
