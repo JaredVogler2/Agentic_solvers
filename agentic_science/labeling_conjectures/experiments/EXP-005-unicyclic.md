@@ -70,6 +70,13 @@ Novelty class: **B/C** — extends the prior exhaustive bound n ≤ 9 (Doma 1991
   72,561 FAIL lines all resolved by fallback, C_19 constructed graceful (`EXP-005/checker_reports/n19.json`).
   Wall time 53 s.
 * Python checker (`shared/verification/unicyclic_checker.py`, no code shared with the Rust checker; it also checks each chunk stream against the SHA-256 in its JSON summary): **PASS**, 7,093,751 lines = U(19), 72,561 via fallback, no errors (`EXP-005/checker_reports/n19_python.json`). Wall time 9 min 51 s.
+* **Independent reproduction (2026-09-27, a second scheduled run in a separate container).** The same command was
+  run again with the `labeler2` binary rebuilt from the same source, whose SHA-256 (`5739c6b7…eabc5`) is that of the
+  n ≤ 18 build rather than the `889f8789…` build above. **All 64 chunk stream SHA-256s equal the committed ones,** and
+  so do all 64 fail counts (72,561 in total). The streams therefore do not depend on which of the two builds is used.
+  The CP-SAT fallbacks were computed afresh in this container. The Rust checker passes on the reproduced streams
+  together with these independently computed fallbacks (7,093,751 distinct graphs = U(19); 72,561 fallback
+  labelings verified; C_19 constructed graceful). The Python checker also passes on them (7,093,751 lines = U(19), 72,561 via fallback, no errors). Labeler CPU: 67,657 s. Report: `EXP-005/checker_reports/n19_repro_rust.json`.
 * Validation suite `unicyclic_checker/tests/run_tests.sh` re-run the same day: ALL TESTS PASSED. It needs `nauty` and
   `zstd`; without nauty the geng cross-checks fail spuriously.
 
