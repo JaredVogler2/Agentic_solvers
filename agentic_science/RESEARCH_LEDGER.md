@@ -258,6 +258,7 @@ A claim can only be promoted by an agent other than the one that made it.
 - Next experiment: n = 19 (7,093,751 graphs, about 10 core-hours). Also a MathSciNet/zbMATH check of the 2020 survey.
 - Extension (2026-09-27, scheduled run): n = 19 certified. EXP-005 covers 7,093,751 graphs = U(19), with 72,561 CP-SAT fallbacks. The Rust and Python checkers both PASS (`EXP-005/checker_reports/n19.json`, `n19_python.json`). The claim now reads n <= 19.
 - Reproduction (2026-09-27, second scheduled run in a separate container, binary 5739c6b7 = the n <= 18 build): all 64 n = 19 stream SHA-256s and fail counts equal the committed ones. CP-SAT fallbacks were recomputed independently, and the Rust and Python checkers both pass on them (see EXP-005 doc).
+- Third run (2026-09-27, later scheduled run; EXP-004 driver, 96 chunks, same labeler binary 5739c6b7): 7,093,751 graphs = U(19), 72,425 DFS give-ups all labelled by CP-SAT. The Python and Rust checkers both PASS (`EXP-004/checker_results.jsonl`, `EXP-004/rust_cross_check/n19_exp004_streams.json`). Prior-art: the 2020 AKCE survey is Zbl 1477.05159. Its zbMATH review and its OpenAlex abstract mention no computer verification, and a zbMATH search for 'graceful unicyclic' (71 records) found no exhaustive bound. The full text is still UNVERIFIED (see PRIOR_ART.md).
 
 ### 2026-09-27 scheduled run: alpha-deficitary trees at n = 19 (two independent runs)
 - There are 2,080 trees with no alpha-labeling at n = 19, which matches Brinkmann et al. 2012.
