@@ -1,9 +1,9 @@
-# Expert review packet — labeling verification (C1 to 22, C2 to 24, Truszczyński to 18)
+# Expert review packet — labeling verification (C1 to 23, C2 to 24, Truszczyński to 18)
 
 Date: 2026-09-27. Status: `EXPERT_REVIEW_READY` (computational claims). Not peer reviewed; not submitted.
 
 ## 1. Claim
-Every tree with 2 ≤ n ≤ 22 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; published bound 17).
+Every tree with 2 ≤ n ≤ 23 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; published bound 17).
 Every tree with n ≤ 24 vertices is odd-graceful (Gnanajothi 1991; published bound 12). Every unicyclic graph with at most 18 vertices other than C_n, n ≡ 1, 2 (mod 4), is graceful (Truszczyński 1984;
 previous exhaustive bound n ≤ 9, Doma 1991 M.S. thesis via Arumugam–Bagga 2011; `experiments/EXP-004-unicyclic-truszczynski.md`, `experiments/EXP-005-unicyclic.md`). Manuscript: `paper/PAPER_DRAFT.md`.
 
