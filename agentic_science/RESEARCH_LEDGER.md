@@ -256,6 +256,7 @@ A claim can only be promoted by an agent other than the one that made it.
 - Reproducibility: `labeling_conjectures/src/regenerate_exp004.sh`. The stream hashes reproduced on a re-run.
 - Confidence: 0.999.
 - Next experiment: n = 19 (7,093,751 graphs, about 10 core-hours). Also a MathSciNet/zbMATH check of the 2020 survey.
+- Extension (2026-09-27, scheduled run): n = 19 certified. EXP-005 covers 7,093,751 graphs = U(19), with 72,561 CP-SAT fallbacks. The Rust and Python checkers both PASS (`EXP-005/checker_reports/n19.json`, `n19_python.json`). The claim now reads n <= 19.
 
 ### 2026-09-27 scheduled run: alpha-deficitary trees at n = 19 (two independent runs)
 - There are 2,080 trees with no alpha-labeling at n = 19, which matches Brinkmann et al. 2012.

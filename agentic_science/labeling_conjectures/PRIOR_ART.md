@@ -69,5 +69,5 @@ The audit found no source that states this implication; Brinkmann et al. do not 
     of order 8 and all unicyclic graphs of order 9 with a 5-cycle".
   - Bagga, Heinz and Majumder (2007, 2008, 2010) generate all graceful labelings of particular unicyclic classes; this
     is not an exhaustive verification of all graphs of an order.
-  - Consequence: our n ≤ 18 extends the known exhaustive bound from 9 to 18. It is not a first bound.
+  - Consequence: our n ≤ 19 extends the known exhaustive bound from 9 to 19 (n ≤ 18 at the time of the correction). It is not a first bound.
   - Earlier audits did not find this, because the Gallian 2025 §2.2 passage they relied on gives no bound.
