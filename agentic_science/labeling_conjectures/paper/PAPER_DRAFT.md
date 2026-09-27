@@ -1,6 +1,6 @@
 # Certified computational verification of three graph-labelling conjectures for small orders
 
-**Draft, 2026-09-27 (T extended to n ≤ 18 at the merge of PR #11). Not peer reviewed. Status: EXPERT_REVIEW_READY (computational claims only).**
+**Draft, 2026-09-27 (T extended to n ≤ 18 at the merge of PR #11, and to n ≤ 19 by a scheduled run the same day). Not peer reviewed. Status: EXPERT_REVIEW_READY (computational claims only).**
 Data and code: `agentic_science/labeling_conjectures/` and `agentic_science/shared/verification/` in this repository.
 
 ## Abstract
@@ -11,7 +11,7 @@ graphs of small order:
 * **(C1)** every tree on n ≤ 23 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; previous
   bound 17, Lee–Shan 2002);
 * **(C2)** every tree on n ≤ 24 vertices is odd-graceful (Gnanajothi 1991; previous bound 12, Barrientos 2009);
-* **(T)** every connected unicyclic graph on n ≤ 18 vertices, other than the cycles C_n with n ≡ 1, 2 (mod 4), is
+* **(T)** every connected unicyclic graph on n ≤ 19 vertices, other than the cycles C_n with n ≡ 1, 2 (mod 4), is
   graceful (Truszczyński 1984). The previous exhaustive bound was n ≤ 9 (Doma, M.S. thesis, McMaster 1991, as
   reported by Arumugam–Bagga 2011). The enumeration of graceful connected graphs, OEIS A308549, implies n ≤ 10.
 
@@ -101,8 +101,10 @@ independent runs).
 
 **Theorem 2 (computer-assisted).** Every tree with 2 ≤ n ≤ 24 vertices is odd-graceful.
 
-**Theorem 3 (computer-assisted).** Every connected unicyclic graph with n ≤ 18 vertices other than a cycle is
-graceful. With Rosa's theorem, Truszczyński's conjecture holds for n ≤ 18.
+**Theorem 3 (computer-assisted).** Every connected unicyclic graph with n ≤ 19 vertices other than a cycle is
+graceful. With Rosa's theorem, Truszczyński's conjecture holds for n ≤ 19. For n ≤ 18 there are two independent search
+pipelines (EXP-004, EXP-005). For n = 19 there is one pipeline (EXP-005: 7,093,751 graphs, 72,561 CP-SAT fallbacks),
+whose output both independent checkers (Rust and Python) accept.
 
 ## 5. New information relative to known results
 
@@ -115,7 +117,7 @@ for n = 7..19. Given the published bounds and the α-deficit data, the trees not
 
 For T, the prior exhaustive computations are Doma's (all unicyclic graphs with ≤ 9 edges, 1991) and the n ≤ 10
 implied by OEIS A308549. Nagoji Rao (1999 talk, arXiv:2006.03801) reports order 8 and order 9 with a 5-cycle. Every
-certificate for 11 ≤ n ≤ 18 is therefore new information.
+certificate for 11 ≤ n ≤ 19 is therefore new information.
 
 The α-deficitary trees at n = 19 were found by two independent runs with different seeds. Both runs found the same
 2,080 trees, and both certificate sets are committed (`EXP-003/deficitary/n19.tsv`, `n19_run2.tsv`).

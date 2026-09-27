@@ -57,3 +57,11 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 
 **Decision: EXPERT_REVIEW_READY** for C1 (n ≤ 22), C2 (n ≤ 24) and T (n ≤ 18), as a single short paper, pending the
 human bibliographic checks in `EXPERT_REVIEW_PACKET.md` §3.
+
+## Addendum 2026-09-27 (scheduled run): T extended to n = 19
+* EXP-005 ran at n = 19: 7,093,751 graphs = U(19), and the labeler gave up on 72,561 of them, all labelled by CP-SAT.
+  Both independent checkers accept it: the Rust `unicyclic_checker` and the Python `unicyclic_checker.py`, which also
+  checks the stream SHA-256s. Reports: `experiments/EXP-005/checker_reports/n19.json` and `n19_python.json`.
+* n = 19 rests on one search pipeline, where n ≤ 18 has two. Both checkers are independent of the search, so this
+  does not weaken the certificate.
+* **Decision update:** T is `EXPERT_REVIEW_READY` for n ≤ 19. It extends Doma's exhaustive bound from 9 to 19.

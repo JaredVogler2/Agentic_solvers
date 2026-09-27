@@ -69,7 +69,7 @@ Novelty class: **B/C** — extends the prior exhaustive bound n ≤ 9 (Doma 1991
 * Rust checker (`unicyclic_checker --n 19`): **PASS**, 7,093,751 distinct graphs = U(19), 7,021,189 labelled lines,
   72,561 FAIL lines all resolved by fallback, C_19 constructed graceful (`EXP-005/checker_reports/n19.json`).
   Wall time 53 s.
-* Python checker (`shared/verification/unicyclic_checker.py`, no code shared with the Rust checker): running at commit time; result to follow.
+* Python checker (`shared/verification/unicyclic_checker.py`, no code shared with the Rust checker; it also checks each chunk stream against the SHA-256 in its JSON summary): **PASS**, 7,093,751 lines = U(19), 72,561 via fallback, no errors (`EXP-005/checker_reports/n19_python.json`). Wall time 9 min 51 s.
 * Validation suite `unicyclic_checker/tests/run_tests.sh` re-run the same day: ALL TESTS PASSED. It needs `nauty` and
   `zstd`; without nauty the geng cross-checks fail spuriously.
 
