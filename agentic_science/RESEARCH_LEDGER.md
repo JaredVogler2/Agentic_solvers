@@ -243,12 +243,13 @@ A claim can only be promoted by an agent other than the one that made it.
 - Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 1,251 alpha-deficitary trees at n = 18 (the only trees at n = 18 not covered by Lee-Shan or Brinkmann's data) have explicit certificates.
 - Next experiment: n = 23 (running), 24 (phase 2).
 
-### F-LC-003: Every unicyclic graph with <= 17 vertices other than C_n, n = 1,2 mod 4, is graceful (not yet certified)
-- Date: 2026-09-26
+### F-LC-003: Every unicyclic graph with <= 17 vertices other than a cycle is graceful (Truszczynski's conjecture to n = 17)
+- Date: 2026-09-26 (observed); certified 2026-09-27 (EXP-004).
 - Project: Labeling conjectures
-- Claim: Truszczynski's conjecture (1984) holds for all unicyclic graphs with n <= 17. No computational bound is reported in Gallian 2025.
-- Provenance / Evidence / Novelty: OURS / OBSERVED (search plus CP-SAT fallback; fallback labelings checked by a separate Python predicate) / novelty not yet audited beyond Gallian.
-- Evidence: /home/user/lc_runs/uni/ (run_unicyclic.py). 896 graphs that labeler.c gave up on at its low cap (1 at n=14, 8 at n=15, 97 at n=16, 790 at n=17; none below 14) were all labeled by the CP-SAT model.
-- Independent verification: PENDING - needs an independent unicyclic checker (canonical form plus count against A001429).
-- Confidence: 0.97 - the pipeline is sound, but there is no independent completeness check yet.
-- Next experiment: independent checker; n = 18.
+- Claim (precise): every connected unicyclic graph G with 3 <= |V(G)| <= 17 and G not a cycle has a graceful labeling. With Rosa's theorem (C_n graceful iff n = 0, 3 mod 4), Truszczynski's conjecture (1984) holds for n <= 17.
+- Provenance / Evidence / Novelty: OURS / CERTIFIED / B-C (no computational bound found in Gallian 2025 or web search; 2020 AKCE survey UNVERIFIED).
+- Evidence: `labeling_conjectures/experiments/EXP-004-unicyclic-truszczynski.md`; 1,363,817 graphs for n = 3..17 (880,840 at n = 17); DFS labeler plus CP-SAT fallback (900 graphs), fallback labelings committed in `EXP-004/fallback/`.
+- Independent verification: `shared/verification/unicyclic_checker.py` (own graph6 decoder, complete dihedral/AHU invariant, U(n) = A001429 by Polya counting, chunk hashes): PASS for every n = 3..17; fault-injection tests rejected.
+- Reproducibility: `labeling_conjectures/src/regenerate_exp004.sh`; stream hashes reproduced on re-run.
+- Confidence: 0.999.
+- Next experiment: n = 18 (running 2026-09-27); MathSciNet/zbMATH check of the 2020 survey.
