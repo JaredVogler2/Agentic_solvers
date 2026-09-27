@@ -251,7 +251,7 @@ A claim can only be promoted by an agent other than the one that made it.
 - Evidence: two pipelines, run independently by two parallel sessions.
   - EXP-004: `labeling_conjectures/experiments/EXP-004-unicyclic-truszczynski.md`, n <= 18. Fallback labelings are in `EXP-004/fallback/`. The Python checker `shared/verification/unicyclic_checker.py` (complete dihedral/AHU invariant, U(n) by Polya counting) passes.
   - EXP-005: `labeling_conjectures/experiments/EXP-005-unicyclic.md`, n <= 18. The Rust checker `shared/verification/unicyclic_checker/` (canonical form, U(n) by Burnside) passes.
-  - The two checkers share no code.
+  - The two checkers share no code. At n = 18 (merge run, 2026-09-27), the EXP-004 streams (8,776 CP-SAT fallbacks) pass both the Python and the Rust checker (`EXP-004/rust_cross_check/`).
 - Reproducibility: `labeling_conjectures/src/regenerate_exp004.sh`. The stream hashes reproduced on a re-run.
 - Confidence: 0.999.
 - Next experiment: n = 19 (7,093,751 graphs, about 10 core-hours). Also a MathSciNet/zbMATH check of the 2020 survey.
