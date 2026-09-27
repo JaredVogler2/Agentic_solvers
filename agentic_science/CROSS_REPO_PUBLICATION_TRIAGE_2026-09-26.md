@@ -9,3 +9,16 @@ Agentic_solvers decisions:
 - MAYBE: rational-distance coloring, but insufficient investigation so far for a claim.
 - NO as current routes: DP-only dimensional-reduction manuscript; generic graph-reconstruction enumeration; generic graceful-tree enumeration; generic small-CRN enumeration; broad three-body numerical search; generic Hadwiger-Nelson record attack; generic Barnette search.
 - Highest overall priority across both repositories is Agentic_maths P05, which currently has the shortest path to expert-review-ready publication.
+
+## Update 2026-09-27 (scheduled run)
+- Agentic_maths PR #106 (merged) adds a new P05 side package, in the opposite direction to the P05 theorem. It is
+  expert-review ready:
+  - every IRDCS of length n has minimum modulus ≤ ((2√10−4)/9)(n+1) + 2.16, so the least length L(M) is > 3.87·M;
+  - exact least lengths for 10 ≤ M ≤ 25 show that L(M) drops below 4M − 3 from M = 18;
+  - Emanuel's Conjecture 5.1 was checked for 10 ≤ M ≤ 44.
+  See Agentic_maths `research/P05_MINMOD_LOWER_BOUND_2026-09-27.md`.
+- Agentic_solvers packages were reviewed this run and are unchanged. The tree-labelling package (C1 ≤ 23, C2 ≤ 24,
+  Truszczyński ≤ 18) remains `EXPERT_REVIEW_READY`. Its open gate is still expert question 4 in
+  `labeling_conjectures/EXPERT_REVIEW_PACKET.md`: whether the 2020 AKCE survey (doi 10.1080/09728600.2020.1832853)
+  reports a computer bound. This run found the survey (Pambe Biatch, Bagga, Arumugam) but could not open it:
+  tandfonline, ResearchGate and Scribd all refused access (HTTP 403 or empty page).
