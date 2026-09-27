@@ -67,6 +67,11 @@ The audit found no source that states this implication; Brinkmann et al. do not 
     was not seen.
   - Nagoji Rao, arXiv:2006.03801 (a 1999 talk), Conjecture 3.14, reports the conjecture "verified for unicyclic graphs
     of order 8 and all unicyclic graphs of order 9 with a 5-cycle".
+  - **Third retrieval attempt (2026-09-27, evening scheduled run).** The 2020 AKCE survey returned HTTP 403 again at
+    tandfonline (full and PDF), ResearchGate, and Scribd (the Scribd copy did not render). Search-engine abstracts of
+    the survey page reproduce only the Doma sentence ("all unicyclic graphs on up to nine edges (except C5, C6 and
+    C9) are graceful") and Gallian's "out of reach" remark; no larger computer bound surfaced. The survey's full text
+    remains **UNVERIFIED**; a library copy is still needed.
   - Bagga, Heinz and Majumder (2007, 2008, 2010) generate all graceful labelings of particular unicyclic classes; this
     is not an exhaustive verification of all graphs of an order.
   - Consequence: our n ≤ 18 extends the known exhaustive bound from 9 to 18. It is not a first bound.
