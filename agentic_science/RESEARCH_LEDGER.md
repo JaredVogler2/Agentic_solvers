@@ -243,12 +243,15 @@ A claim can only be promoted by an agent other than the one that made it.
 - Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 1,251 alpha-deficitary trees at n = 18 (the only trees at n = 18 not covered by Lee-Shan or Brinkmann's data) have explicit certificates.
 - Next experiment: n = 23 (running), 24 (phase 2).
 
-### F-LC-003: Every unicyclic graph with <= 17 vertices other than C_n, n = 1,2 mod 4, is graceful (not yet certified)
-- Date: 2026-09-26
+### F-LC-003: Every unicyclic graph with <= 18 vertices other than C_n, n = 1,2 mod 4, is graceful
+- Date: 2026-09-26 (search); 2026-09-27 (certified, extended to n = 18)
 - Project: Labeling conjectures
-- Claim: Truszczynski's conjecture (1984) holds for all unicyclic graphs with n <= 17. No computational bound is reported in Gallian 2025.
-- Provenance / Evidence / Novelty: OURS / OBSERVED (search plus CP-SAT fallback; fallback labelings checked by a separate Python predicate) / novelty not yet audited beyond Gallian.
-- Evidence: /home/user/lc_runs/uni/ (run_unicyclic.py). 896 graphs that labeler.c gave up on at its low cap (1 at n=14, 8 at n=15, 97 at n=16, 790 at n=17; none below 14) were all labeled by the CP-SAT model.
-- Independent verification: PENDING - needs an independent unicyclic checker (canonical form plus count against A001429).
-- Confidence: 0.97 - the pipeline is sound, but there is no independent completeness check yet.
-- Next experiment: independent checker; n = 18.
+- Claim: Truszczynski's conjecture (1984) holds for all 3,861,222 connected unicyclic graphs with 3 <= n <= 18. No computational bound is reported in Gallian 2025; OEIS A308549 implies it only for n <= 10.
+- Provenance / Evidence / Novelty: OURS / CERTIFIED / B-C (first stated bound, pending a human check of the 2020 AKCE survey).
+- Evidence: labeling_conjectures/experiments/EXP-005-unicyclic.md; EXP-005/ (chunk JSONs with stream SHA-256, CP-SAT labelings for all 9,709 graphs the labeler gave up on, checker reports).
+- Independent verification: shared/verification/unicyclic_checker (Rust, written from the definitions only): literal graceful check, exact canonical form, count = A001429 computed by Burnside; PASS for every n = 3..18. Validation suite passes (brute-force canonical form, fault injection).
+- Confidence: 0.999.
+- Next experiment: n = 19 (7,093,751 graphs, ~10 core-hours).
+
+### 2026-09-27 scheduled run: alpha-deficitary trees at n = 19
+- EXP-004: 2,080 trees with no alpha-labeling at n = 19 (= Brinkmann et al. 2012); each has re-checked odd-graceful and super edge-magic labelings (EXP-003/deficitary/n19.tsv). Paper draft and expert-review packet written (labeling_conjectures/paper/PAPER_DRAFT.md, EXPERT_REVIEW_PACKET.md). Gate decision: EXPERT_REVIEW_READY for the computational claims.

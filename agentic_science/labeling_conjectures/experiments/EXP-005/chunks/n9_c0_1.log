@@ -1,0 +1,2 @@
+mode=grac graphs=239 labelled=239 fail=0 none=0 time=0.02s mean_bt=285.9 max_bt=4353 constructed=0 cycles_skipped=1 hardest=[H??E@qs]
+bt_hist(log2): 0:6 1:1 2:5 3:8 4:12 5:25 6:34 7:39 8:34 9:42 10:21 11:6 12:5 13:1

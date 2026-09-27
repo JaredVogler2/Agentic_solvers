@@ -36,3 +36,18 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 7. Open.
 
 **Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 24), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).
+
+## Status update — 2026-09-27 (scheduled run)
+* **Item 4 extended to n = 19** (`experiments/EXP-004-deficitary-n19.md`): 2,080 α-deficitary trees, matching
+  Brinkmann et al.; each has re-checked odd-graceful and super edge-magic labelings (`EXP-003/deficitary/n19.tsv`).
+* **Item 5 (partial):** fresh web prior-art searches on 2026-09-27 found no bound beyond 17 (C1) or 12 (C2).
+  MathSciNet/zbMATH still require a human.
+* **Item 7 done:** `paper/PAPER_DRAFT.md`, and `EXPERT_REVIEW_PACKET.md` listing the questions only an expert can
+  answer.
+* **New: Truszczyński's conjecture certified for n ≤ 18** (`experiments/EXP-005-unicyclic.md`): 3,861,222 unicyclic
+  graphs, independent Rust checker (`../shared/verification/unicyclic_checker`) PASS for every n, count = A001429
+  computed by the checker. No computational bound for this conjecture was found in the literature (implicit n ≤ 10
+  from OEIS A308549). One source (2020 *AKCE* survey) could not be retrieved and must be checked by a human.
+
+**Decision: EXPERT_REVIEW_READY** for C1 ≤ 22, C2 ≤ 24 and Truszczyński ≤ 18 (computational claims), pending the
+human bibliographic checks in `EXPERT_REVIEW_PACKET.md` §3.
