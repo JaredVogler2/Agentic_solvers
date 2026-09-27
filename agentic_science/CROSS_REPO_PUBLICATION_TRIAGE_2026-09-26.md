@@ -22,3 +22,13 @@ Agentic_solvers decisions:
   `labeling_conjectures/EXPERT_REVIEW_PACKET.md`: whether the 2020 AKCE survey (doi 10.1080/09728600.2020.1832853)
   reports a computer bound. This run found the survey (Pambe Biatch, Bagga, Arumugam) but could not open it:
   tandfonline, ResearchGate and Scribd all refused access (HTTP 403 or empty page).
+
+## Update 2026-09-27 (evening scheduled run)
+- Agentic_maths P05 side package (`research/P05_MINMOD_LOWER_BOUND_2026-09-27.md` §B): the least-length table L(M) now
+  has exact values for 10 ≤ M ≤ 31 and for M = 33, 35, 37, 38, 39. The previously open L(26) = 99 and L(27) = 103 are
+  settled by a one-defect template model. L(M) = 4M − 6 for M = 33..39 wherever settled. At M = 40 there is a second
+  integrality gap (LP feasible at n = 153, CP-SAT infeasible). Still `EXPERT_REVIEW_READY` as a side package.
+- Agentic_solvers: PR #19 (Truszczyński n = 19 cross-container reproduction; docs and a checker report only) was merged.
+  PR #18 (tree-labelling regeneration) has merge conflicts with main, and main already contains the equivalent
+  regeneration (EXP-003, `src/regenerate_exp001.sh`). It needs an owner decision: close it as superseded, or keep its
+  second paper draft. It was not merged automatically.
