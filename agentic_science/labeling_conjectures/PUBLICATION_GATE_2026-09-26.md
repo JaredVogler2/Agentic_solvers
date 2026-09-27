@@ -38,13 +38,22 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 **Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 24), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).
 
 ## Status update — 2026-09-27 (scheduled run)
-* **Item 7: draft written** — `paper/PAPER_DRAFT.md` (abstract, method, results, what is new relative to the
-  α-deficit data, limitations, questions for the expert reviewer). Not yet submission-formatted.
-* **Truszczyński's conjecture added and certified for n ≤ 17** (`experiments/EXP-004-unicyclic-truszczynski.md`), with
-  a new independent checker (`../shared/verification/unicyclic_checker.py`). No computational bound for this
-  conjecture was found in the literature (the 2020 AKCE survey remains unverified), so this is the most novel of the
-  three results. n = 18 is running.
-* C1 n = 23 is running with the phase-1 binary.
-* Item 5 (MathSciNet/zbMATH or expert) remains the only open gate item besides formatting.
+* **Item 7: draft written** (`paper/PAPER_DRAFT.md`) together with `EXPERT_REVIEW_PACKET.md`. It covers the abstract,
+  method, results, what is new relative to the α-deficit data, limitations and questions for the expert. It is not
+  yet formatted for submission.
+* **Item 4 extended to n = 19.** Two independent runs (EXP-003 and `experiments/EXP-006-deficitary-n19.md`) found the
+  same 2,080 α-deficitary trees, which matches Brinkmann et al.; both certificate sets were re-checked.
+* **Truszczyński's conjecture certified for n ≤ 18.** It is supported by two pipelines, run by two parallel sessions,
+  each with its own checker:
+  * EXP-004 (`experiments/EXP-004-unicyclic-truszczynski.md`), checked by the Python checker
+    `../shared/verification/unicyclic_checker.py`;
+  * EXP-005 (`experiments/EXP-005-unicyclic.md`), checked by the Rust checker `../shared/verification/unicyclic_checker/`.
 
-**Decision: EXPERT_REVIEW_READY** for C1 (n ≤ 22), C2 (n ≤ 24) and T (n ≤ 17), as a single short paper.
+  Correction (2026-09-27 merge run): the prior exhaustive bound is **n ≤ 9**, from Doma's 1991 McMaster M.S. thesis
+  as reported by Arumugam–Bagga (J. Indones. Math. Soc. 2011). OEIS A308549 implies n ≤ 10. The earlier "no bound
+  found" statement was wrong. The result extends the bound from 9 to 18, which is still the largest relative
+  extension of the three results. The 2020 AKCE survey is still unverified.
+* Item 5 (MathSciNet/zbMATH or expert check) remains open, together with formatting.
+
+**Decision: EXPERT_REVIEW_READY** for C1 (n ≤ 22), C2 (n ≤ 24) and T (n ≤ 18), as a single short paper, pending the
+human bibliographic checks in `EXPERT_REVIEW_PACKET.md` §3.

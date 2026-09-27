@@ -1,0 +1,2 @@
+mode=grac graphs=1 labelled=1 fail=0 none=0 time=0.00s mean_bt=1.0 max_bt=1 constructed=0 cycles_skipped=1 hardest=[CV]
+bt_hist(log2): 1:1

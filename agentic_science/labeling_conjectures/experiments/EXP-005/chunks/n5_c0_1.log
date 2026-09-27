@@ -1,0 +1,2 @@
+mode=grac graphs=4 labelled=4 fail=0 none=0 time=0.00s mean_bt=4.2 max_bt=8 constructed=0 cycles_skipped=1 hardest=[DEw]
+bt_hist(log2): 2:2 3:1 4:1

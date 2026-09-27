@@ -1,6 +1,6 @@
 # Certified computational verification of three graph-labelling conjectures for small orders
 
-**Draft, 2026-09-27. Not peer reviewed. Status: EXPERT_REVIEW_READY (computational claims only).**
+**Draft, 2026-09-27 (T extended to n ≤ 18 at the merge of PR #11). Not peer reviewed. Status: EXPERT_REVIEW_READY (computational claims only).**
 Data and code: `agentic_science/labeling_conjectures/` and `agentic_science/shared/verification/` in this repository.
 
 ## Abstract
@@ -11,8 +11,9 @@ graphs of small order:
 * **(C1)** every tree on n ≤ 22 vertices is super edge-magic (Enomoto–Lladó–Nakamigawa–Ringel 1998; previous
   bound 17, Lee–Shan 2002);
 * **(C2)** every tree on n ≤ 24 vertices is odd-graceful (Gnanajothi 1991; previous bound 12, Barrientos 2009);
-* **(T)** every connected unicyclic graph on n ≤ 17 vertices, other than the cycles C_n with n ≡ 1, 2 (mod 4), is
-  graceful (Truszczyński 1984; no computational bound was found in the literature).
+* **(T)** every connected unicyclic graph on n ≤ 18 vertices, other than the cycles C_n with n ≡ 1, 2 (mod 4), is
+  graceful (Truszczyński 1984). The previous exhaustive bound was n ≤ 9 (Doma, M.S. thesis, McMaster 1991, as
+  reported by Arumugam–Bagga 2011). The enumeration of graceful connected graphs, OEIS A308549, implies n ≤ 10.
 
 For every order, every graph carries an explicit labelling. An independent checker, written from the definitions
 alone, confirms each labelling, confirms that the graphs are pairwise non-isomorphic by an exact canonical form, and
@@ -41,7 +42,7 @@ All graphs are finite and simple; n = |V|, m = |E|.
 |---|---|---|---|
 | C1 | Enomoto et al., SUT J. Math. 34 (1998) | n ≤ 17 (Lee–Shan, 2002 conference talk; unrefereed) | open (§5.2) |
 | C2 | Gnanajothi, PhD thesis (1991) | n ≤ 12 (Barrientos, arXiv:0807.3738) | open (§3.6) |
-| T | Truszczyński, Demonstratio Math. 17 (1984) | none reported | open; "a proof … seems out of reach" (§2.2) |
+| T | Truszczyński, Demonstratio Math. 17 (1984) | n ≤ 9 (Doma 1991 M.S. thesis, via Arumugam–Bagga 2011; not in Gallian 2025); n ≤ 10 implied by OEIS A308549 | open; "a proof … seems out of reach" (§2.2) |
 
 Every tree with an α-labelling is odd-graceful and super edge-magic (Gallian §3.6, §5.2). Brinkmann, Crevals, Mélot,
 Rylands and Steffen (DMTCS 14 (2012)) computed the α-deficit of every tree with ≤ 26 vertices. Their data therefore
@@ -72,7 +73,10 @@ rebuilds every tree stream and matches every hash.
 * `shared/verification/tree_label_checker` (Rust) for C1 and C2: validates every labelling literally; canonical form
   by AHU encoding at the centre (lossless, no hashing); counts t(n) from Otter's formula and cross-checks by a centroid
   count; checks chunk hashes.
-* `shared/verification/unicyclic_checker.py` for T: decodes graph6 itself; validates every graceful labelling
+* For T there are two checkers that share no code. Each was written by a different session from the definitions
+  alone. The Rust checker `shared/verification/unicyclic_checker/` uses its own canonical form and counts U(n) by
+  Burnside's lemma. It has a validation suite with a brute-force canonical form and fault injection.
+  The Python checker `shared/verification/unicyclic_checker.py`, described next, was run on a separate search: decodes graph6 itself; validates every graceful labelling
   (including those from CP-SAT); computes a complete invariant (the cyclic sequence of AHU codes of the rooted trees
   hanging from the cycle, minimised over the dihedral group); computes U(n) (OEIS A001429) by evaluating the dihedral
   cycle indices Z(D_k), k ≥ 3, at the rooted-tree series (A000081); checks chunk hashes. Fault-injection tests (a
@@ -87,16 +91,17 @@ Pairwise non-isomorphism together with the correct count shows that every isomor
 |---|---|---|---|---|
 | C1 super edge-magic | 2 … 22 | 1 … 5,623,756 | all | PASS |
 | C2 odd-graceful | 2 … 24 | 1 … 39,299,897 | all | PASS |
-| T graceful unicyclic (C_n excluded) | 3 … 17 | 1 … 880,840 (1,363,817 in total) | all | PASS |
+| T graceful unicyclic (C_n excluded) | 3 … 18 | 1 … 2,497,405 (3,861,222 in total) | all | PASS (both checkers, two independent runs) |
 
-Per-chunk data: `experiments/EXP-001/` (trees), `experiments/EXP-004/` (unicyclic).
+Per-chunk data: `experiments/EXP-001/` (trees); `experiments/EXP-004/` and `experiments/EXP-005/` (unicyclic, two
+independent runs).
 
 **Theorem 1 (computer-assisted).** Every tree with 2 ≤ n ≤ 22 vertices is super edge-magic.
 
 **Theorem 2 (computer-assisted).** Every tree with 2 ≤ n ≤ 24 vertices is odd-graceful.
 
-**Theorem 3 (computer-assisted).** Every connected unicyclic graph with n ≤ 17 vertices other than a cycle is
-graceful. With Rosa's theorem, Truszczyński's conjecture holds for n ≤ 17.
+**Theorem 3 (computer-assisted).** Every connected unicyclic graph with n ≤ 18 vertices other than a cycle is
+graceful. With Rosa's theorem, Truszczyński's conjecture holds for n ≤ 18.
 
 ## 5. New information relative to known results
 
@@ -107,13 +112,19 @@ for n = 7..19. Given the published bounds and the α-deficit data, the trees not
   separately listed: the α search for n ≥ 20 costs about 11 CPU-hours per order);
 * C1: the 3,331 α-deficitary trees with n = 18, 19 (all now labelled), and those with 20 ≤ n ≤ 22.
 
-For T there is no comparable prior computation, so every certificate is new information.
+For T, the prior exhaustive computations are Doma's (all unicyclic graphs with ≤ 9 edges, 1991) and the n ≤ 10
+implied by OEIS A308549. Nagoji Rao (1999 talk, arXiv:2006.03801) reports order 8 and order 9 with a 5-cycle. Every
+certificate for 11 ≤ n ≤ 18 is therefore new information.
+
+The α-deficitary trees at n = 19 were found by two independent runs with different seeds. Both runs found the same
+2,080 trees, and both certificate sets are committed (`EXP-003/deficitary/n19.tsv`, `n19_run2.tsv`).
 
 ## 6. Search difficulty
 
 For trees the hardest instances are seed- and heuristic-dependent and are not reported as properties of trees. For
 unicyclic graphs, the fraction of graphs the capped DFS gives up on grows from 0 (n ≤ 13) to 1/39,259 (n = 14),
-8/110,380 (n = 15), 88/311,464 (n = 16) and 803/880,839 (n = 17); every such graph was labelled by CP-SAT.
+8/110,380 (n = 15), 88/311,464 (n = 16), 803/880,839 (n = 17) and about 9 × 10³/2,497,404 (n = 18). The exact counts depend on the run's
+chunking and seeds (EXP-004 and EXP-005 differ). Every such graph was labelled by CP-SAT.
 
 ## 7. Limitations
 
@@ -127,8 +138,8 @@ unicyclic graphs, the fraction of graphs the capped DFS gives up on grows from 0
 
 ## 8. Questions for the expert reviewer
 
-1. Is a computational bound for Truszczyński's conjecture known (e.g. in the 2020 AKCE survey or in unpublished
-   tables)? If so, which n?
+1. Is any computational bound for Truszczyński's conjecture beyond Doma's n ≤ 9 (1991) known, e.g. in the 2020
+   AKCE survey or in unpublished tables? If so, which n? Can Doma's thesis be obtained to confirm its exact scope?
 2. Is Lee–Shan 17 still the best published bound for C1, and Barrientos 12 for C2?
 3. Is the "α-deficit ⇒ C1, C2 except deficitary trees" observation worth stating, and is the Brinkmann et al. data
    considered reliable enough to cite as such?
@@ -143,6 +154,11 @@ unicyclic graphs, the fraction of graphs the capped DFS gives up on grows from 0
 * R.M. Figueroa-Centeno, R. Ichishima, F.A. Muntaner-Batle, The place of super edge-magic labelings among other
   classes of labelings, Discrete Math. 231 (2001) 153–168.
 * J.A. Gallian, A dynamic survey of graph labeling, Electron. J. Combin. DS6, 28th ed. (2025).
+* S. Arumugam, J. Bagga, Graceful labeling algorithms and complexity – a survey, J. Indones. Math. Soc., Special
+  Edition (2011) 1–9 (reports Doma's result).
+* J. Doma, Unicyclic graceful graphs, M.S. thesis, McMaster University (1991) (not seen; cited via Arumugam–Bagga and
+  Nagoji Rao).
+* S. Nagoji Rao, Graceful and prime labelings – algorithms, embeddings and conjectures (1999 talk), arXiv:2006.03801.
 * R.B. Gnanajothi, Topics in graph theory, PhD thesis, Madurai Kamaraj University (1991).
 * R. Ichishima, S.C. López, F.A. Muntaner-Batle, A. Takahashi, arXiv:2211.04029 (2022).
 * S.M. Lee, Q.X. Shan, talk at the 16th Midwest Conference on Combinatorics, Cryptography and Computing, Carbondale (2002), cited via Gallian §5.2.
