@@ -76,7 +76,8 @@ rebuilds every tree stream and matches every hash.
 * For T there are two checkers that share no code. Each was written by a different session from the definitions
   alone. The Rust checker `shared/verification/unicyclic_checker/` uses its own canonical form and counts U(n) by
   Burnside's lemma. It has a validation suite with a brute-force canonical form and fault injection.
-  The Python checker `shared/verification/unicyclic_checker.py`, described next, was run on a separate search: decodes graph6 itself; validates every graceful labelling
+  The Python checker `shared/verification/unicyclic_checker.py` was run on the separate EXP-004 search; at n = 18 the
+  Rust checker was also run on the EXP-004 streams. The Python checker decodes graph6 itself; validates every graceful labelling
   (including those from CP-SAT); computes a complete invariant (the cyclic sequence of AHU codes of the rooted trees
   hanging from the cycle, minimised over the dihedral group); computes U(n) (OEIS A001429) by evaluating the dihedral
   cycle indices Z(D_k), k ≥ 3, at the rooted-tree series (A000081); checks chunk hashes. Fault-injection tests (a
@@ -123,7 +124,7 @@ The α-deficitary trees at n = 19 were found by two independent runs with differ
 
 For trees the hardest instances are seed- and heuristic-dependent and are not reported as properties of trees. For
 unicyclic graphs, the fraction of graphs the capped DFS gives up on grows from 0 (n ≤ 13) to 1/39,259 (n = 14),
-8/110,380 (n = 15), 88/311,464 (n = 16), 803/880,839 (n = 17) and about 9 × 10³/2,497,404 (n = 18). The exact counts depend on the run's
+8/110,380 (n = 15), 88/311,464 (n = 16), 803/880,839 (n = 17) and 8,776/2,497,404 (n = 18; EXP-004 run; 8,813 in the EXP-005 run). The exact counts depend on the run's
 chunking and seeds (EXP-004 and EXP-005 differ). Every such graph was labelled by CP-SAT.
 
 ## 7. Limitations

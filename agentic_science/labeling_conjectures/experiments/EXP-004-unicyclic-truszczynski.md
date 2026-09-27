@@ -86,7 +86,20 @@ n ≤ 18.
 
 ## n = 18
 
-`run_unicyclic.py … 18:32 --jobs 2` (32 chunks, seeds as above), U(18) = 2,497,405. The checker gives PASS
+`run_unicyclic.py … 18:32` (32 chunks, seeds as above), U(18) = 2,497,405. The checker gives PASS
 (`checker_results.jsonl`); chunk summaries and the 8,776 CP-SAT labellings are in `EXP-004/chunks/uni_n18_*` and
 `EXP-004/fallback/uni_n18_*`. `src/regenerate_exp004.sh WORKDIR 18` reproduces it (about 3 CPU-hours for the DFS and
 CP-SAT at n = 18).
+
+**Reproduced in a second container (2026-09-27 merge run, PR #14).**
+* Before n = 18, `src/regenerate_exp004.sh /tmp/uni 16 4` confirmed the setup: labeler2 is byte-identical (SHA-256
+  `5739c6b7…eabc5`), all 17/17 chunks for n ≤ 16 reproduce, and the checker passes.
+* n = 18 was then run with `--jobs 4`. **All 32 stream SHA-256s are identical to those of the first n = 18 run
+  (PR #13).** The fail counts (8,776 in total) also agree, and every graph the DFS gave up on was labelled by CP-SAT.
+* **Cross-check with the Rust checker.** The Rust checker `shared/verification/unicyclic_checker` (from PR #11; no
+  code shared with the Python checker) was run on these streams and fallbacks. It passes, with 2,497,405 distinct
+  graphs = U(18): 2,488,628 labelings verified directly and 8,776 resolved by fallback. The report is
+  `EXP-004/rust_cross_check/n18_exp004_streams.json`.
+* **Independence at n = 18.** EXP-005 is a separately written search with different chunking. Its output passes the
+  Rust checker; EXP-004's output passes both checkers. Both searches use nauty-geng as the generator, which neither
+  checker trusts.
