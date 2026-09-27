@@ -4,7 +4,7 @@
 |---|---|
 | ID | EXP-001 |
 | Hypothesis | Every tree with 2 ≤ n ≤ N vertices has a super edge-magic labeling (C1) and an odd-graceful labeling (C2), for N as large as the machine allows. The published bounds are 17 (C1) and 12 (C2); see `../PRIOR_ART.md`. |
-| Status | **In progress.** C1 certified for n ≤ 22; C2 certified for n ≤ 23. |
+| Status | **Complete for the claimed range.** C1 certified for n ≤ 22; C2 certified for n ≤ 23. Deterministically regenerated and re-checked on 2026-09-27 (`EXP-001/regen_2026-09-27/`). |
 | Validation | Independent checker (`../../shared/verification/tree_label_checker`, Rust, written from `../PROBLEM.md` alone). Red-team review (`../validation/redteam/`). |
 
 ## Code and parameters
