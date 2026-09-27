@@ -55,3 +55,7 @@ The audit found no source that states this implication; Brinkmann et al. do not 
 - **Conjecture.** Truszczyński, "Graceful unicyclic graphs", *Demonstratio Math.* 17 (1984): every unicyclic graph except C_n with n ≡ 1, 2 (mod 4) is graceful.
 - **Status.** Gallian 2025 §2.2 (p. 18): "a proof of Truszczyński's conjecture seems out of reach in the near future". The survey reports no computational verification bound. The 2020 survey by Biatch, Baggab, Arumugam (*AKCE*) could not be retrieved (HTTP 403) and is **UNVERIFIED** on this point.
 - **Cycles.** C_n is graceful iff n ≡ 0, 3 (mod 4) (Rosa).
+- **Web re-check 2026-09-27.** Searches for computer or exhaustive verification of Truszczyński's conjecture found only
+  structural results (graceful classes; forests embedded in graceful unicyclic graphs, AKCE 17 (2020),
+  doi:10.1016/j.akcej.2019.02.007). OEIS has no "graceful unicyclic" sequence. The 2020 survey
+  (doi:10.1080/09728600.2020.1832853) again returned HTTP 403.

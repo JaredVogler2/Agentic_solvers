@@ -36,3 +36,15 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 7. Open.
 
 **Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 24), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).
+
+## Status update — 2026-09-27 (scheduled run)
+* **Item 7: draft written** — `paper/PAPER_DRAFT.md` (abstract, method, results, what is new relative to the
+  α-deficit data, limitations, questions for the expert reviewer). Not yet submission-formatted.
+* **Truszczyński's conjecture added and certified for n ≤ 17** (`experiments/EXP-004-unicyclic-truszczynski.md`), with
+  a new independent checker (`../shared/verification/unicyclic_checker.py`). No computational bound for this
+  conjecture was found in the literature (the 2020 AKCE survey remains unverified), so this is the most novel of the
+  three results. n = 18 is running.
+* C1 n = 23 is running with the phase-1 binary.
+* Item 5 (MathSciNet/zbMATH or expert) remains the only open gate item besides formatting.
+
+**Decision: EXPERT_REVIEW_READY** for C1 (n ≤ 22), C2 (n ≤ 24) and T (n ≤ 17), as a single short paper.
