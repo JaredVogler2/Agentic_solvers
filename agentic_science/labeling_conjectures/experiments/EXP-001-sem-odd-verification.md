@@ -4,7 +4,7 @@
 |---|---|
 | ID | EXP-001 |
 | Hypothesis | Every tree with 2 ≤ n ≤ N vertices has a super edge-magic labeling (C1) and an odd-graceful labeling (C2), for N as large as the machine allows. The published bounds are 17 (C1) and 12 (C2); see `../PRIOR_ART.md`. |
-| Status | **In progress.** C1 certified for n ≤ 22; C2 certified for n ≤ 23. |
+| Status | **In progress.** C1 certified for n ≤ 22; C2 certified for n ≤ 24 (n = 24 added 2026-09-27: same phase-1 binary `bf200a4a…`, 32 chunks, checker PASS). |
 | Validation | Independent checker (`../../shared/verification/tree_label_checker`, Rust, written from `../PROBLEM.md` alone). Red-team review (`../validation/redteam/`). |
 
 ## Code and parameters
@@ -41,6 +41,7 @@
 | odd | 21 | 2,144,505 | yes | 0 | 131,328 | 218 | PASS |
 | odd | 22 | 5,623,756 | yes | 0 | 262,656 | 806 | PASS |
 | odd | 23 | 14,828,074 | yes | 0 | 524,800 | 3,011 | PASS |
+| odd | 24 | 39,299,897 | yes | 0 | 1,049,600 | 5,819 | PASS |
 
 The full per-n table is in `summary.csv`. The labeler wall times are for runs sharing 4 cores with other jobs, so they overstate single-core CPU.
 
