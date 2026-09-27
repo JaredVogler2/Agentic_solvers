@@ -1,0 +1,2 @@
+mode=grac graphs=12 labelled=12 fail=0 none=0 time=0.00s mean_bt=20.8 max_bt=64 constructed=0 cycles_skipped=1 hardest=[ECRo]
+bt_hist(log2): 0:1 1:1 2:2 3:2 4:1 5:2 6:1 7:2

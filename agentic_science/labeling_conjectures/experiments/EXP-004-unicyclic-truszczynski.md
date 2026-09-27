@@ -68,7 +68,11 @@ n ≤ 17.
   exhaustive verification. OEIS has no "graceful unicyclic" sequence.
 * The 2020 survey "A survey and a new class of graceful unicyclic graphs" (AKCE, doi:10.1080/09728600.2020.1832853)
   returned HTTP 403 and is **UNVERIFIED** on this point.
-* Novelty class: **B/C** — first reported computational bound for a known open conjecture, if the unverified survey and
+* **Correction (2026-09-27, merge run).** A prior exhaustive bound exists. Doma, *Unicyclic graceful graphs*, M.S.
+  thesis, McMaster 1991, showed that every unicyclic graph with ≤ 9 edges, except C5, C6 and C9, is graceful. Source:
+  Arumugam–Bagga, J. Indones. Math. Soc. Special Ed. (2011) 1–9, §3, read from the PDF. Nagoji Rao (arXiv:2006.03801)
+  reports order 8 and order 9 with a 5-cycle. Our result extends n ≤ 9 to n ≤ 18.
+* Novelty class: **B/C** — extension of a known computational bound (9 → 18) for a known open conjecture, if the unverified survey and
   a MathSciNet/zbMATH search confirm none exists. Not a proof of the conjecture.
 
 ## Caveats

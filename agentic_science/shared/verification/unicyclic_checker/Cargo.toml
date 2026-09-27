@@ -1,0 +1,11 @@
+[package]
+name = "unicyclic_checker"
+version = "0.1.0"
+edition = "2021"
+description = "Independent certificate checker for Truszczynski's conjecture (graceful unicyclic graphs)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
