@@ -229,26 +229,38 @@ A claim can only be promoted by an agent other than the one that made it.
 - n = 24 (2026-09-27): 39,299,897 certificates, 32 chunks, same phase-1 binary; Rust checker PASS (count = t(24)). Chunk JSONs in `EXP-001/chunks/odd_n24_*`, report `EXP-001/checker_reports/odd_n24.json`.
 - Next experiment: n = 25 (about 2.7x the n = 24 cost), 26 (phase 2).
 
-### F-LC-002: Every tree with 2..22 vertices is super edge-magic
+### F-LC-002: Every tree with 2..23 vertices is super edge-magic
 - Date: 2026-09-26
 - Project: Labeling conjectures
-- Claim (precise): every tree T with 2 <= |V(T)| <= 22 has a bijection f: V -> {1,...,n} whose m edge sums are m consecutive integers. By Figueroa-Centeno-Ichishima-Muntaner-Batle (Discrete Math. 231, 2001, Lemma 1) this is super edge-magic. The conjecture is Enomoto-Llado-Nakamigawa-Ringel (1998), previously verified to 17 vertices (Lee-Shan 2002 talk; Gallian 2025 section 5.2; arXiv:2211.04029).
+- Claim (precise): every tree T with 2 <= |V(T)| <= 23 has a bijection f: V -> {1,...,n} whose m edge sums are m consecutive integers. By Figueroa-Centeno-Ichishima-Muntaner-Batle (Discrete Math. 231, 2001, Lemma 1) this is super edge-magic. The conjecture is Enomoto-Llado-Nakamigawa-Ringel (1998), previously verified to 17 vertices (Lee-Shan 2002 talk; Gallian 2025 section 5.2; arXiv:2211.04029).
 - Provenance / Evidence / Novelty: OURS / CERTIFIED / C.
-- Evidence: EXP-001; 9,114,284 certificates for n = 2..22 (5,623,756 at n = 22).
+- Evidence: EXP-001; 23,942,358 certificates for n = 2..23 (14,828,074 at n = 23).
 - Counterexample attempts: exhaustive over all trees in range; no FAIL/NONE.
 - Independent verification: as F-LC-001.
 - Prior-art status: as F-LC-001 (Brinkmann alpha-deficit caveat applies via "alpha implies super edge-magic" for trees).
 - Formal-proof status: none.
 - Confidence: 0.999.
 - Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 1,251 alpha-deficitary trees at n = 18 (the only trees at n = 18 not covered by Lee-Shan or Brinkmann's data) have explicit certificates.
-- Next experiment: n = 23 (running), 24 (phase 2).
+- n = 23 (2026-09-27): 14,828,074 certificates, 32 chunks, same phase-1 binary bf200a4a...; Rust checker PASS (count = t(23)). Chunk JSONs `EXP-001/chunks/sem_n23_*`, report `EXP-001/checker_reports/sem_n23.json`.
+- Next experiment: n = 24 (about 2.6x the n = 23 cost, ~24 CPU-hours).
 
-### F-LC-003: Every unicyclic graph with <= 17 vertices other than C_n, n = 1,2 mod 4, is graceful (not yet certified)
-- Date: 2026-09-26
+### F-LC-003: Every unicyclic graph with <= 18 vertices other than a cycle is graceful (Truszczynski's conjecture to n = 18)
+- Date: 2026-09-26 (observed); certified 2026-09-27 (EXP-004 to n = 17; EXP-005 to n = 18; cross-check at n = 18 at merge).
 - Project: Labeling conjectures
-- Claim: Truszczynski's conjecture (1984) holds for all unicyclic graphs with n <= 17. No computational bound is reported in Gallian 2025.
-- Provenance / Evidence / Novelty: OURS / OBSERVED (search plus CP-SAT fallback; fallback labelings checked by a separate Python predicate) / novelty not yet audited beyond Gallian.
-- Evidence: /home/user/lc_runs/uni/ (run_unicyclic.py). 896 graphs that labeler.c gave up on at its low cap (1 at n=14, 8 at n=15, 97 at n=16, 790 at n=17; none below 14) were all labeled by the CP-SAT model.
-- Independent verification: PENDING - needs an independent unicyclic checker (canonical form plus count against A001429).
-- Confidence: 0.97 - the pipeline is sound, but there is no independent completeness check yet.
-- Next experiment: independent checker; n = 18.
+- Claim (precise): every connected unicyclic graph G with 3 <= |V(G)| <= 18 and G not a cycle has a graceful labeling. With Rosa's theorem (C_n graceful iff n = 0, 3 mod 4), Truszczynski's conjecture (1984) holds for n <= 18. That is 3,861,222 graphs (U(18) = 2,497,405).
+- Provenance / Evidence / Novelty: OURS / CERTIFIED / B-C. The prior exhaustive bound is n <= 9 (Doma, McMaster M.S. thesis 1991, via Arumugam-Bagga 2011; found in the 2026-09-27 merge run, which corrects the earlier 'no bound' statement). OEIS A308549 implies n <= 10. The 2020 AKCE survey is UNVERIFIED.
+- Evidence: two pipelines, run independently by two parallel sessions.
+  - EXP-004: `labeling_conjectures/experiments/EXP-004-unicyclic-truszczynski.md`, n <= 18. Fallback labelings are in `EXP-004/fallback/`. The Python checker `shared/verification/unicyclic_checker.py` (complete dihedral/AHU invariant, U(n) by Polya counting) passes.
+  - EXP-005: `labeling_conjectures/experiments/EXP-005-unicyclic.md`, n <= 18. The Rust checker `shared/verification/unicyclic_checker/` (canonical form, U(n) by Burnside) passes.
+  - The two checkers share no code. At n = 18 (merge run, 2026-09-27), the EXP-004 streams (8,776 CP-SAT fallbacks) pass both the Python and the Rust checker (`EXP-004/rust_cross_check/`).
+- Reproducibility: `labeling_conjectures/src/regenerate_exp004.sh`. The stream hashes reproduced on a re-run.
+- Confidence: 0.999.
+- Next experiment: n = 19 (7,093,751 graphs, about 10 core-hours). Also a MathSciNet/zbMATH check of the 2020 survey.
+- Extension (2026-09-27, scheduled run): n = 19 certified. EXP-005 covers 7,093,751 graphs = U(19), with 72,561 CP-SAT fallbacks. The Rust and Python checkers both PASS (`EXP-005/checker_reports/n19.json`, `n19_python.json`). The claim now reads n <= 19.
+- Reproduction (2026-09-27, second scheduled run in a separate container, binary 5739c6b7 = the n <= 18 build): all 64 n = 19 stream SHA-256s and fail counts equal the committed ones. CP-SAT fallbacks were recomputed independently, and the Rust and Python checkers both pass on them (see EXP-005 doc).
+
+### 2026-09-27 scheduled run: alpha-deficitary trees at n = 19 (two independent runs)
+- There are 2,080 trees with no alpha-labeling at n = 19, which matches Brinkmann et al. 2012.
+- Two runs with different seeds found the same set of 2,080 trees (EXP-003 on main; EXP-006, from PR #11).
+- Each tree has an odd-graceful and a super edge-magic labeling in both certificate files, `EXP-003/deficitary/n19.tsv` and `n19_run2.tsv`. Both files were re-validated at merge: 0 bad.
+- A paper draft and an expert-review packet are written. Gate decision: EXPERT_REVIEW_READY for the computational claims.

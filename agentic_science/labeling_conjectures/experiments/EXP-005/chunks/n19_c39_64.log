@@ -1,0 +1,2 @@
+mode=grac graphs=3004 labelled=2968 fail=36 none=0 time=28.96s mean_bt=99723.1 max_bt=2453927 constructed=0 cycles_skipped=0 hardest=[R???????C?K?W?c?@_?S?CO?CoE??_]
+bt_hist(log2): 4:1 5:2 6:5 7:10 8:19 9:34 10:59 11:102 12:195 13:285 14:401 15:464 16:410 17:426 18:311 19:142 20:56 21:43 22:3

@@ -1,0 +1,16 @@
+{"n": 3, "verdict": "PASS", "lines": 1, "expected": 1, "graceful": 0, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 4, "verdict": "PASS", "lines": 2, "expected": 2, "graceful": 1, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 5, "verdict": "PASS", "lines": 5, "expected": 5, "graceful": 4, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 6, "verdict": "PASS", "lines": 13, "expected": 13, "graceful": 12, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 7, "verdict": "PASS", "lines": 33, "expected": 33, "graceful": 32, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 8, "verdict": "PASS", "lines": 89, "expected": 89, "graceful": 88, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 9, "verdict": "PASS", "lines": 240, "expected": 240, "graceful": 239, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 10, "verdict": "PASS", "lines": 657, "expected": 657, "graceful": 656, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 11, "verdict": "PASS", "lines": 1806, "expected": 1806, "graceful": 1805, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 12, "verdict": "PASS", "lines": 5026, "expected": 5026, "graceful": 5025, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 13, "verdict": "PASS", "lines": 13999, "expected": 13999, "graceful": 13998, "via_fallback": 0, "cycle_lines": 1, "errors": []}
+{"n": 14, "verdict": "PASS", "lines": 39260, "expected": 39260, "graceful": 39259, "via_fallback": 1, "cycle_lines": 1, "errors": []}
+{"n": 15, "verdict": "PASS", "lines": 110381, "expected": 110381, "graceful": 110380, "via_fallback": 8, "cycle_lines": 1, "errors": []}
+{"n": 16, "verdict": "PASS", "lines": 311465, "expected": 311465, "graceful": 311464, "via_fallback": 88, "cycle_lines": 1, "errors": []}
+{"n": 17, "verdict": "PASS", "lines": 880840, "expected": 880840, "graceful": 880839, "via_fallback": 803, "cycle_lines": 1, "errors": []}
+{"n": 18, "verdict": "PASS", "lines": 2497405, "expected": 2497405, "graceful": 2497404, "via_fallback": 8776, "cycle_lines": 1, "errors": []}
