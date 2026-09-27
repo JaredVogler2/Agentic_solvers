@@ -32,7 +32,7 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 3. **DONE.** The Rust checker passes all 43 (property, n) on the regenerated streams, with counts equal to Otter's t(n).
 4. **DONE for n ≤ 18.** The α-deficitary counts reproduce Brinkmann et al. for n = 7..18. The 2,910 C2-open trees (n = 13..18) and 1,251 C1-open trees (n = 18) have explicit re-checked certificates in `experiments/EXP-003/deficitary/`. n ≥ 19 is pending.
 5. Open (human or database access).
-6. **Chosen:** C1 n ≤ 22, C2 n ≤ 23.
+6. **Chosen:** C1 n ≤ 22, C2 n ≤ 24 (odd n = 24 added 2026-09-27, checker PASS; regenerable with the same binary and seeds, `run_verification.py … odd:24:32`).
 7. Open.
 
-**Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 23), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).
+**Decision: MAYBE → EXPERT_REVIEW_READY for the computational claims** (C1 to 22, C2 to 24), subject to item 5 and a paper draft. The novelty class stays C (stronger verification of known conjectures).

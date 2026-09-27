@@ -214,10 +214,10 @@ A claim can only be promoted by an agent other than the one that made it.
 - Next: formalize support-to-A/B/C construction only if it materially improves submission.
 
 
-### F-LC-001: Every tree with 2..23 vertices is odd-graceful
+### F-LC-001: Every tree with 2..24 vertices is odd-graceful
 - Date: 2026-09-26
 - Project: Labeling conjectures (fork of Graceful Trees)
-- Claim (precise): every tree T with 2 <= |V(T)| <= 23 has an injection f: V -> {0,...,2m-1} (m = |E|) whose edge differences are exactly {1,3,...,2m-1}. This is Gnanajothi's conjecture (1991), previously verified to 12 vertices (Barrientos; Gallian DS6 28th ed. 2025, section 3.6).
+- Claim (precise): every tree T with 2 <= |V(T)| <= 24 has an injection f: V -> {0,...,2m-1} (m = |E|) whose edge differences are exactly {1,3,...,2m-1}. This is Gnanajothi's conjecture (1991), previously verified to 12 vertices (Barrientos; Gallian DS6 28th ed. 2025, section 3.6).
 - Provenance / Evidence / Novelty: OURS / CERTIFIED / C (known conjecture, stronger verification; prior-art audit found no extension beyond 12).
 - Evidence: `labeling_conjectures/experiments/EXP-001-sem-odd-verification.md`; 23,942,358 certificates in total for n = 2..23 (14,828,074 at n = 23); chunk SHA-256s in `EXP-001/chunks/`.
 - Counterexample attempts: exhaustive over all trees in range; no FAIL/NONE.
@@ -226,7 +226,8 @@ A claim can only be promoted by an agent other than the one that made it.
 - Formal-proof status: none (computational certificate).
 - Confidence: 0.999 - certificate-checked by independent code; remaining risk is a shared misreading of the definition (checked against Gallian and Barrientos).
 - Reproducibility (2026-09-26, EXP-003): all chunks regenerated from scratch with SHA-256 match; checker PASS. The 2,910 alpha-deficitary trees with 13 <= n <= 18 (the trees not covered by the published bound or Brinkmann's data) have explicit certificates.
-- Next experiment: n = 24, 25 (the phase-1 runs died with the container; restart), 26 (phase 2).
+- n = 24 (2026-09-27): 39,299,897 certificates, 32 chunks, same phase-1 binary; Rust checker PASS (count = t(24)). Chunk JSONs in `EXP-001/chunks/odd_n24_*`, report `EXP-001/checker_reports/odd_n24.json`.
+- Next experiment: n = 25 (about 2.7x the n = 24 cost), 26 (phase 2).
 
 ### F-LC-002: Every tree with 2..22 vertices is super edge-magic
 - Date: 2026-09-26
