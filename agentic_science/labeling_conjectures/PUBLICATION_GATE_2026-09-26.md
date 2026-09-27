@@ -30,7 +30,7 @@ Do not spend compute extending n until items 1-4 are satisfied for the already c
 1. **DONE (regenerated).** All 93 EXP-001 chunks were rebuilt from scratch with the byte-identical phase-1 binary; every SHA-256 matches. One command: `src/regenerate_exp001.sh`.
 2. **DONE.** Manifest: `experiments/EXP-003/regen_manifest.csv`.
 3. **DONE.** The Rust checker passes all 43 (property, n) on the regenerated streams, with counts equal to Otter's t(n).
-4. **DONE for n ≤ 18.** The α-deficitary counts reproduce Brinkmann et al. for n = 7..18. The 2,910 C2-open trees (n = 13..18) and 1,251 C1-open trees (n = 18) have explicit re-checked certificates in `experiments/EXP-003/deficitary/`. n ≥ 19 is pending.
+4. **DONE for n ≤ 19.** The α-deficitary counts reproduce Brinkmann et al. for n = 7..19. The 4,990 C2-open trees (n = 13..19) and 3,331 C1-open trees (n = 18, 19) have explicit re-checked certificates in `experiments/EXP-003/deficitary/`. n ≥ 20 is pending (about 11 CPU-hours per further n with the current search).
 5. Open (human or database access).
 6. **Chosen:** C1 n ≤ 22, C2 n ≤ 24 (odd n = 24 added 2026-09-27, checker PASS; regenerable with the same binary and seeds, `run_verification.py … odd:24:32`).
 7. Open.
