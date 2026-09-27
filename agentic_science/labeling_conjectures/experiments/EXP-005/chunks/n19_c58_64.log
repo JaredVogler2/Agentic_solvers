@@ -1,0 +1,2 @@
+mode=grac graphs=0 labelled=0 fail=0 none=0 time=0.08s mean_bt=0.0 max_bt=0 constructed=0 cycles_skipped=0 hardest=[]
+bt_hist(log2):
