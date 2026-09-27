@@ -5,7 +5,7 @@
 | ID | EXP-004 (supersedes the uncertified F-LC-003 run, whose data lived only in a lost container) |
 | Date | 2026-09-27 (scheduled run, fresh container) |
 | Hypothesis | Every connected unicyclic graph on n vertices other than the cycle C_n is graceful (Truszczyński 1984; C_n itself is graceful iff n ≡ 0, 3 mod 4, Rosa 1967). |
-| Status | **CERTIFIED for 3 ≤ n ≤ 17.** n = 18 running (see bottom). |
+| Status | **CERTIFIED for 3 ≤ n ≤ 18.** (n = 18 added later on 2026-09-27; an independent second pipeline, EXP-005, also certifies n ≤ 18.) |
 | Validation | New independent checker `../../shared/verification/unicyclic_checker.py` (no code shared with the search, nauty or networkx). |
 
 ## Pipeline
@@ -55,10 +55,11 @@ passes. Malformed graph6 and non-unicyclic inputs raise and are recorded as erro
 | 15 | 110,381 | 110,380 | 110,372 | 8 | 0 | 64 | PASS |
 | 16 | 311,465 | 311,464 | 311,376 | 88 | 0 | 376 | PASS |
 | 17 | 880,840 | 880,839 | 880,036 | 803 | 0 | 1,979 | PASS |
+| 18 | 2,497,405 | 2,497,404 | 2,488,628 | 8,776 | 0 | 11,163 | PASS |
 
-**Result (computer-assisted, CERTIFIED):** every connected unicyclic graph with at most 17 vertices, other than a
+**Result (computer-assisted, CERTIFIED):** every connected unicyclic graph with at most 18 vertices, other than a
 cycle, is graceful. With Rosa's theorem on cycles, Truszczyński's conjecture holds for all unicyclic graphs with
-n ≤ 17.
+n ≤ 18.
 
 ## Prior art and novelty
 
@@ -77,13 +78,15 @@ n ≤ 17.
 
 ## Caveats
 
-* The number of graphs the capped DFS gives up on grows by about 9× per order (1, 8, 88, 803). CP-SAT labelled every
+* The number of graphs the capped DFS gives up on grows by about 10× per order (1, 8, 88, 803, 8,776). CP-SAT labelled every
   one quickly, so this reflects the cap, not hardness.
 * The earlier run in the lost container reported 790 fallbacks at n = 17; this run has 803 with the same cap. The
   counts depend on the run's chunking (the DFS seed is per chunk), so they are not comparable; only the checker verdict
   matters.
 
-## n = 18 (running at commit time)
+## n = 18
 
-`run_unicyclic.py … 18:32 --jobs 2`, U(18) = 2,497,405. Will be added to the table and to `checker_results.jsonl`
-when it completes.
+`run_unicyclic.py … 18:32 --jobs 2` (32 chunks, seeds as above), U(18) = 2,497,405. The checker gives PASS
+(`checker_results.jsonl`); chunk summaries and the 8,776 CP-SAT labellings are in `EXP-004/chunks/uni_n18_*` and
+`EXP-004/fallback/uni_n18_*`. `src/regenerate_exp004.sh WORKDIR 18` reproduces it (about 3 CPU-hours for the DFS and
+CP-SAT at n = 18).
