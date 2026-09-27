@@ -36,3 +36,12 @@ Agentic_solvers decisions:
     with `main` in `EXP-001-sem-odd-verification.md`.
   It was not merged. Recommendation: close it, or keep only its regeneration manifest as a third independent
   regeneration record.
+
+## Update 2026-09-27 (night scheduled run)
+- Agentic_maths PR #111 (L(26) = 99, L(27) = 103, L(M) = 4M − 6 for M = 33, 35, 37, 38, 39) had merge conflicts
+  after #110. It is merged through this run's branch, together with two new values, **L(34) = 130 and
+  L(36) = 138**. Both equal the LP threshold (covers by `bb_progress.py`). This run also added an independent exact
+  LP re-check of every lower-bound step for M = 26..40 (`audit/lp_recheck_independent.py`, 1,385 instances). The
+  table is now exact for 10 ≤ M ≤ 39 except M = 32. The side package stays `EXPERT_REVIEW_READY`.
+- Agentic_solvers PR #21 (evening triage note) is merged through this branch; its content duplicated the section
+  above. PR #18 is unchanged and still needs the owner's decision.
