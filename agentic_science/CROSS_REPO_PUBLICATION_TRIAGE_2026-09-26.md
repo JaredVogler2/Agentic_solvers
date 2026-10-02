@@ -74,3 +74,19 @@ Agentic_solvers decisions:
   longer needed for the table.
 - Agentic_solvers packages: no change this run. The tree-labelling package is still `EXPERT_REVIEW_READY`, and
   expert question 4 (the 2020 AKCE survey full text) is still open.
+
+## Correction and update 2026-10-02 (scheduled run, branch `claude/adoring-davinci-5y0i6c`)
+- **Correction.** The previous update said the Agentic_maths least-length table was "exact for every 10 ≤ M ≤ 70"
+  after PR #116. That was an overstatement. At the time `least_length_parity.jsonl` on `main` had M = 58 and M = 65 as
+  `bb_parity.py` TIMEOUT, and M = 59, 60, 66..70 had not been run; PR #116's own note says these "were still
+  running". The table was then exact for 10 ≤ M ≤ 57 and 61 ≤ M ≤ 64.
+- **Now closed** (Agentic_maths branch `claude/admiring-einstein-5y0i6c`): L(58..60) = 223, 227, 231 and
+  L(65..70) = 250, 254, 258, 262, 266, 270. In each case L(M) is the parity threshold (no new parity gaps). The covers
+  for M = 58, 59, 60, 65 came from a new randomized-restart construction heuristic (`bb_parity_restart.py`); the
+  others came from `bb_parity.py`. All covers were accepted by the Python, C and Rust verifiers. Every smaller n has an
+  exact parity/LP certificate and is re-checked by the independent `audit/lp_recheck_independent.py` from n = M + 1.
+  So the table is now genuinely exact for **10 ≤ M ≤ 70**, and L(70)/70 = 3.857.
+- Agentic_maths PR #113 (HiGHS MIP cross-check, SCIP+VIPR pipeline) was merged into `main` this run, after its four
+  covers were re-verified.
+- Agentic_solvers PR #28 (branch `claude/adoring-davinci-wrpla0`) is stale. It predates PR #116 and still calls
+  L(40) open, so it should be closed without merging.
