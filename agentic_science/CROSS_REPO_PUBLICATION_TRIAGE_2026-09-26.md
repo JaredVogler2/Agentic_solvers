@@ -51,7 +51,7 @@ Agentic_solvers decisions:
   `claude/admiring-einstein-wrpla0`):
   - new exact LP-probing certificates (`probe_exact.py`, with an independent checker) settle **L(32) = 123**, one
     above the LP threshold. They also make **L(40) ∈ {154, 155}** exact; it was previously conditional on CP-SAT;
-  - a sweep adds L(M) = LP threshold for M = 42, 44, 45, 47..51 (gap 4M − L(M) up to 8). M = 40, 41, 43, 46 are
-    open.
+  - a sweep adds L(M) = LP threshold for M = 42, 44, 45, 47..51 (gap 4M − L(M) up to 8). M = 40, 41, 43, 46 and 52
+    are open.
   The side package stays `EXPERT_REVIEW_READY`.
 - Agentic_solvers packages were not changed this run. PR #18 is no longer open.
