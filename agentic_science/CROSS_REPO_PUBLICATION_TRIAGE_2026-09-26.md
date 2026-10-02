@@ -135,3 +135,11 @@ Agentic_solvers decisions:
   - Expert question 4 is still blocked.
   - OpenAlex and Semantic Scholar list the 2020 AKCE survey as gold OA (CC BY), but the publisher PDF and HTML both return HTTP 403 from this environment, and no repository copy was found (DOAJ lists only metadata).
   - A human can likely open https://doi.org/10.1080/09728600.2020.1832853 directly in a browser.
+
+## Update 2026-10-02 (late scheduled run)
+- **Agentic_maths PR #126: the P05 least-length table is exact for every 10 ≤ M ≤ 95.**
+  - L(90..95) = 347, 351, 355, 359, 363, 366, each at the parity threshold. The offset 4M − L(M) is 13 for 87 ≤ M ≤ 94 and 14 at M = 95.
+  - **A sixth integrality gap at (94, 362):** the parity bounds force S = 27 (odd) while n is even. Two independent checkers accept it. The gaps are at M = 17, 32, 40, 64, 79, 94. A side observation: 64, 79, 94 are 15 apart, so M = 109 is a cheap test.
+  - This run also reproduced L(86..89) independently of PR #125, with identical covers.
+- The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
+- Agentic_solvers packages: no change.
