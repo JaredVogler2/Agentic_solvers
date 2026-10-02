@@ -45,3 +45,15 @@ Agentic_solvers decisions:
   table is now exact for 10 ≤ M ≤ 39 except M = 32. The side package stays `EXPERT_REVIEW_READY`.
 - Agentic_solvers PR #21 (evening triage note) is merged through this branch; its content duplicated the section
   above. PR #18 is unchanged and still needs the owner's decision.
+
+## Update 2026-10-02 (scheduled run)
+- Agentic_maths PR #114 adds a Lean 4 + Mathlib proof of the rational form of P05 Theorem LB:
+  - statement: every IRDCS of [1, n] has a modulus m with 120m ≤ 31(n + 1) + 260, so L(M) > 3.87·M − 9.4;
+  - kernel-checked, standard axioms only;
+  - details in Agentic_maths `research/P05_LB_LEAN_FORMALISATION_2026-10-02.md`.
+  The side package stays `EXPERT_REVIEW_READY`, with less proof left for a human to check. Agentic_maths PR #113
+  (another session) is extending the least-length table: L(32) ∈ {122, 123}.
+- Tree-labelling package: expert question 4 (the 2020 AKCE survey) is still open. The full text is still blocked
+  (HTTP 403). The survey's reference list contains no computer-verification source (see `PRIOR_ART.md`). No other
+  change.
+
