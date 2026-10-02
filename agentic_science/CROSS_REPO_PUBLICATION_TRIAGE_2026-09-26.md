@@ -143,3 +143,14 @@ Agentic_solvers decisions:
   - This run also reproduced L(86..89) independently of PR #125, with identical covers.
 - The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
 - Agentic_solvers packages: no change.
+
+## Update 2026-10-02 (scheduled run, about 17:20 UTC)
+- Agentic_maths PR #126 (L(90..95), sixth parity gap (94, 362)) was merged by its own session.
+- Agentic_maths PR #127 adds exploratory work, with nothing claimed, on MPS open problem (1): can the minimum modulus
+  of an IRDCS be arbitrarily large?
+  - Bounded class size is enough.
+  - No IRDCS of length 4 ≤ n ≤ 160 consists only of residue-0 or residue-(n+1) classes (CP-SAT).
+  - Proposed proof route: an explicit skeleton plus a rainbow perfect matching (Erdős–Spencer, lopsided LLL).
+  - See Agentic_maths `research/P05_MPS1_EXPLORATION_2026-10-02.md`. Labels are `EXPERIMENTAL` and `PROPOSAL`.
+    This does not change any review package.
+- Agentic_solvers packages: no change this run.
