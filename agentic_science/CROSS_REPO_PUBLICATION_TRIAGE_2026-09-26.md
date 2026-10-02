@@ -103,3 +103,15 @@ Agentic_solvers decisions:
   - the M = 68..70 lower bounds (exact LP duality).
 - The side package stays `EXPERT_REVIEW_READY`. Nothing in it changes what the expert is asked to review, except that the table now reaches M = 70.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`. Expert question 4 (the 2020 AKCE survey full text) still needs a human with journal access.
+
+## Update 2026-10-02 (afternoon scheduled run)
+- **Agentic_maths:**
+  - re-verified and merged PR #121 (the consolidation) and closed #118, #119 and #120 as superseded;
+  - merged #122 (docs only): LP probing does **not** close the fourth gap (64, 246), so L(64) rests on the parity certificate alone (two checkers). An independent second proof of that gap is still wanted;
+  - opened PR #123.
+- **PR #123: the P05 least-length table is exact for every 10 ≤ M ≤ 77.**
+  - L(71..77) = 273, 277, 281, 285, 289, 293, 297. This is 4M − 11 throughout, each value at the parity threshold, and there are no new gaps.
+  - The covers are accepted by the Python, C and Rust verifiers and by a from-scratch checker.
+  - The lower bounds were independently re-checked by exact LP duality (51 instances).
+- The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
