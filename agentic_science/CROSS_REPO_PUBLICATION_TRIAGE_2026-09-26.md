@@ -87,3 +87,19 @@ Agentic_solvers decisions:
   - See Agentic_maths `research/P05_PARITY_CUT_2026-10-02.md`.
 - Agentic_solvers packages are unchanged this run. The tree-labelling package is still `EXPERT_REVIEW_READY`, and its
   open gate (expert question 4, the 2020 AKCE survey) still needs a human with journal access.
+
+## Update 2026-10-02 (consolidating scheduled run)
+- Three parallel sessions had left open PRs in each repo. This run merged them.
+  - **Agentic_maths:** PR #121 merges #118, #119 and #120.
+  - **Agentic_solvers:** this PR records #28, #29 and #31 as superseded. Their notes were partly stale: "exact to 70" before that was true, and "M = 41..52 open" after it had been closed. This section replaces them.
+- The P05 least-length table is exact for every **10 ≤ M ≤ 70**:
+  - new values L(68) = 262, L(69) = 266, L(70) = 270, each equal to the parity threshold (Conjecture D′ holds throughout);
+  - 4M − L(M) = 10 for 65 ≤ M ≤ 70;
+  - L(70)/70 = 3.857, still below the conjectured limit (6 + 3√10)/4 ≈ 3.8717.
+- **Second, independent certification of the integrality gaps.** LP-probing proofs that do not use the parity lemma exclude (n, M) = (64, 17), (122, 32) and (153, 40). Each proof is accepted by a Python checker and a C + GMP checker.
+- **Re-checked from scratch in this run:**
+  - 158 covers: repo verifiers plus a new definition checker;
+  - the 3 probing proofs (Python checker);
+  - the M = 68..70 lower bounds (exact LP duality).
+- The side package stays `EXPERT_REVIEW_READY`. Nothing in it changes what the expert is asked to review, except that the table now reaches M = 70.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`. Expert question 4 (the 2020 AKCE survey full text) still needs a human with journal access.
