@@ -124,9 +124,83 @@ Agentic_solvers decisions:
 - The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
 
+## Update 2026-10-02 (night scheduled run)
+- **Agentic_maths PR #125 (merged): the P05 least-length table is exact for every 10 ≤ M ≤ 89.**
+  - L(86..89) = 332, 335, 339, 343, each at the parity threshold. There are no new integrality gaps.
+  - 4M − L(M) is 12 at M = 86 and 13 for 87 ≤ M ≤ 89.
+  - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker.
+  - The lower bounds were re-checked by exact LP duality (29 instances).
+- The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`.
+  - Expert question 4 is still blocked.
+  - OpenAlex and Semantic Scholar list the 2020 AKCE survey as gold OA (CC BY), but the publisher PDF and HTML both return HTTP 403 from this environment, and no repository copy was found (DOAJ lists only metadata).
+  - A human can likely open https://doi.org/10.1080/09728600.2020.1832853 directly in a browser.
+
 ## Update 2026-10-02 (late scheduled run)
-- **Agentic_maths: new attack on MPS question (1)** (is the least modulus of an IRDCS unbounded?). This is an open question that the least-length table cannot answer.
-  - A block blow-up reduction (`PROOF_DRAFT`): a finite block-level design of "gadgets" (bands of t classes sweeping whole blocks or residue classes mod 3) yields, for every large odd t, an IRDCS of [1, Tt] with least modulus ≥ c·t. That would answer the question positively.
-  - The LP relaxation of the design problem is feasible at T = 72. No integral design has been found yet: the best has 6–7 uncovered units at T = 72 and T = 96.
-  - Status: exploratory and **not** expert-review ready. See Agentic_maths `research/P05_MPS_Q1_BLOWUP_2026-10-02.md`.
-- Nothing else changed: the P05 packages and the tree-labelling package (still waiting on expert question 4) are as before.
+- **Agentic_maths PR #126: the P05 least-length table is exact for every 10 ≤ M ≤ 95.**
+  - L(90..95) = 347, 351, 355, 359, 363, 366, each at the parity threshold. The offset 4M − L(M) is 13 for 87 ≤ M ≤ 94 and 14 at M = 95.
+  - **A sixth integrality gap at (94, 362):** the parity bounds force S = 27 (odd) while n is even. Two independent checkers accept it. The gaps are at M = 17, 32, 40, 64, 79, 94. A side observation: 64, 79, 94 are 15 apart, so M = 109 is a cheap test.
+  - This run also reproduced L(86..89) independently of PR #125, with identical covers.
+- The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
+- Agentic_solvers packages: no change.
+
+## Update 2026-10-02 (scheduled run, about 17:20 UTC)
+- Agentic_maths PR #126 (L(90..95), sixth parity gap (94, 362)) was merged by its own session.
+- Agentic_maths PR #127 adds exploratory work, with nothing claimed, on MPS open problem (1): can the minimum modulus
+  of an IRDCS be arbitrarily large?
+  - Bounded class size is enough.
+  - No IRDCS of length 4 ≤ n ≤ 160 consists only of residue-0 or residue-(n+1) classes (CP-SAT).
+  - Proposed proof route: an explicit skeleton plus a rainbow perfect matching (Erdős–Spencer, lopsided LLL).
+  - See Agentic_maths `research/P05_MPS1_EXPLORATION_2026-10-02.md`. Labels are `EXPERIMENTAL` and `PROPOSAL`.
+    This does not change any review package.
+- Agentic_solvers packages: no change this run.
+
+## Update 2026-10-02 (evening scheduled run)
+- Agentic_maths (branch `claude/admiring-einstein-655x4p`): further exploratory work on MPS open problem (1), with
+  nothing claimed.
+  - An IRDCS whose classes all have 2 or 3 points has minimum modulus ≥ (n + 1)/4. Such covers exist for every
+    65 ≤ n ≤ 202 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
+    search for n ≤ 35).
+  - Conjecture C23: they exist for every n ≥ 65. This would answer MPS (1) positively at the near-optimal rate
+    (n + 1)/4; Theorem LB caps the rate at 31/120.
+  - Elementary Lemma P: no IRDCS consists only of 2-point classes.
+  - Searches for an explicit linear family were negative. See Agentic_maths
+    `research/P05_MPS1_EXPLORATION_2026-10-02.md` §5. Labels: `EXPERIMENTAL`, `CONJECTURE`.
+- No review package changes in either repository. Agentic_solvers packages: no change this run.
+
+## Update 2026-10-02 (late-night scheduled run; P03)
+- **Agentic_maths P03 (Earth–Moon, n = 19 programme): leaf 16 has no counterexample.** This is conditional on the
+  reduction chain: the unrefereed n ≤ 18 claim, the t = 12/15 `PROOF_DRAFT`s, and Szeider's α ≤ 2 result.
+  - A five-line lemma gives α(J) ≤ 3.
+  - Every J − T is then one of 1,522 + 42 explicit 15-vertex bases. Neither the 1,522 nor the 42 can be extended
+    back to J: exact attachment SAT finds 0 solutions.
+  - The 42 come from 500,000 12-vertex cores R. SMS and geng plus a C filter (5.4 × 10^9 graphs) give the same set of
+    cores.
+  - An independent referee re-implemented every finite step and found no blocking issue.
+  - **Leaf 11 (K6 ∨ C5) is the only open leaf before N10 ≥ 20**, which would be a new lower bound on the order of a
+    10-chromatic biplanar graph. Not yet expert-review ready, because leaf 11 is open.
+  - See Agentic_maths `research/P03_LEAF16_ALPHA3_2026-10-02.md` and `research/P03_LEAF16_REFEREE_2026-10-02.md`.
+- **Decision:** P03 moves from MAYBE to **active, high priority**. The next run should attack leaf 11 with the
+  exact-clause method that closed leaf 16; the plan is at the end of the leaf-16 note.
+- **Tree labelling (expert question 4):** a fourth retrieval attempt failed (`labeling_conjectures/PRIOR_ART.md`).
+  Semantic Scholar marks the 2020 AKCE survey as Gold open access (CC BY), but every route from this container is
+  blocked by Cloudflare. A human with a browser can download it directly.
+- **Process:** Agentic_maths `main` now has the daily discovery program brief (#129) and the per-opportunity folder
+  convention (#130). This run did not do the bootstrap, so as not to collide with a session that may be running it.
+  The P03 work stays in `research/` and `results/P03/`, and the bootstrap should register a P03 opportunity folder
+  that points there.
+
+## Update 2026-10-02 (late scheduled run, session_01QqUN5gzN9GHQqX4A4FHaJ3)
+- **Agentic_maths PR #131: candidate answer to MPS open problem (1).**
+  - Theorem M: for every t ≥ 5 with gcd(t, 6) = 1 there is an explicit IRDCS of [1, 45t]. Its classes have 2 or 3
+    points and its moduli are exactly [12t − h, 31t + h], where h = (t − 1)/2. So the minimum modulus of an IRDCS can be
+    arbitrarily large (n/min < 3.913; the proven limit is ≈ 3.871).
+  - Labels: `PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`. It was checked for every admissible t ≤ 999, three verifiers
+    accept 76 certificates, and an agent red-team found no error.
+  - Next: a novelty citation search, Lean, and expert review. The hub opportunity folder is `PS-L055`.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`; expert question 4
+  still needs journal access (the AKCE survey returns 403).
+
+## Update 2026-10-02 (late scheduled run, session 01Eohwq9)
+- **Agentic_maths Theorem M (MPS open problem (1)) was re-checked by a third literal checker** (`results/P05/large_minmod/blowup/indep_check_theorem_M.py`). It covers all 134 admissible t ≤ 399 and t = 1001, 2003, with moduli exactly [12t − h, 31t + h]. It checks the generator's output, not the proof. Status unchanged: candidate, waiting on human expert review and the novelty audit.
+- This session independently tried the same blow-up route with a different gadget library and no run absorber. The design LP is feasible from T = 72, but no integral design was found, so that attempt is superseded by Theorem M. It is recorded in Agentic_maths `research/P05_MPS_Q1_BLOWUP_2026-10-02.md`.
