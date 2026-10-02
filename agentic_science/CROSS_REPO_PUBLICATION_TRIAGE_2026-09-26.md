@@ -57,3 +57,20 @@ Agentic_solvers decisions:
   (HTTP 403). The survey's reference list contains no computer-verification source (see `PRIOR_ART.md`). No other
   change.
 
+
+## Update 2026-10-02 (later scheduled run)
+- Agentic_maths PR #116 settles both open entries of the P05 least-length table, using a parity cut. In an IRDCS
+  of [1, n], the number of classes with an odd number of points is ≡ n (mod 2). Together with weak LP duality this
+  gives exact certificates that exclude n = 122 for M = 32 and n = 153 for M = 40. So **L(32) = 123** (cover from
+  Agentic_maths PR #113) and **L(40) = 154** (new cover, found by the parity-leaf branch and bound in 22 s).
+  - The table is exact for every 10 ≤ M ≤ 40, and is extended to 41 ≤ M ≤ 57 and 61 ≤ M ≤ 64 (other rows still
+    running).
+  - Every integrality gap found so far, (M, n) = (17, 64), (32, 122), (40, 153), (64, 246), is closed by the
+    parity cut. This gives a new conjecture: L(M) equals the threshold of the parity-strengthened LP.
+  - Independent checks: two exact certificate checkers; the Python, C and Rust cover verifiers.
+  - Write-up: Agentic_maths `research/P05_PARITY_CUT_2026-10-02.md`. The side package stays
+    `EXPERT_REVIEW_READY`; for the expert, the table is now complete up to M = 40.
+- PR #113 (another session's M = 32 / M = 40 work) is merged into PR #116. Its DRAT attempt at (40, 153) is no
+  longer needed for the table.
+- Agentic_solvers packages: no change this run. The tree-labelling package is still `EXPERT_REVIEW_READY`, and
+  expert question 4 (the 2020 AKCE survey full text) is still open.
