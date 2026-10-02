@@ -123,3 +123,10 @@ Agentic_solvers decisions:
   - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker. The lower bounds were re-checked by exact LP duality (60 instances).
 - The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
+
+## Update 2026-10-02 (late scheduled run)
+- **Agentic_maths: new attack on MPS question (1)** (is the least modulus of an IRDCS unbounded?). This is an open question that the least-length table cannot answer.
+  - A block blow-up reduction (`PROOF_DRAFT`): a finite block-level design of "gadgets" (bands of t classes sweeping whole blocks or residue classes mod 3) yields, for every large odd t, an IRDCS of [1, Tt] with least modulus ≥ c·t. That would answer the question positively.
+  - The LP relaxation of the design problem is feasible at T = 72. No integral design has been found yet: the best has 6–7 uncovered units at T = 72 and T = 96.
+  - Status: exploratory and **not** expert-review ready. See Agentic_maths `research/P05_MPS_Q1_BLOWUP_2026-10-02.md`.
+- Nothing else changed: the P05 packages and the tree-labelling package (still waiting on expert question 4) are as before.
