@@ -123,3 +123,15 @@ Agentic_solvers decisions:
   - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker. The lower bounds were re-checked by exact LP duality (60 instances).
 - The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
+
+## Update 2026-10-02 (night scheduled run)
+- **Agentic_maths PR #125 (merged): the P05 least-length table is exact for every 10 ≤ M ≤ 89.**
+  - L(86..89) = 332, 335, 339, 343, each at the parity threshold. There are no new integrality gaps.
+  - 4M − L(M) is 12 at M = 86 and 13 for 87 ≤ M ≤ 89.
+  - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker.
+  - The lower bounds were re-checked by exact LP duality (29 instances).
+- The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`.
+  - Expert question 4 is still blocked.
+  - OpenAlex and Semantic Scholar list the 2020 AKCE survey as gold OA (CC BY), but the publisher PDF and HTML both return HTTP 403 from this environment, and no repository copy was found (DOAJ lists only metadata).
+  - A human can likely open https://doi.org/10.1080/09728600.2020.1832853 directly in a browser.
