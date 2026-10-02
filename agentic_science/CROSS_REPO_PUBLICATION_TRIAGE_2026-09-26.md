@@ -45,3 +45,13 @@ Agentic_solvers decisions:
   table is now exact for 10 ≤ M ≤ 39 except M = 32. The side package stays `EXPERT_REVIEW_READY`.
 - Agentic_solvers PR #21 (evening triage note) is merged through this branch; its content duplicated the section
   above. PR #18 is unchanged and still needs the owner's decision.
+
+## Update 2026-10-02 (scheduled run)
+- Agentic_maths P05 least-length side results (`research/P05_MINMOD_LOWER_BOUND_2026-09-27.md` §B, PR on branch
+  `claude/admiring-einstein-wrpla0`):
+  - new exact LP-probing certificates (`probe_exact.py`, with an independent checker) settle **L(32) = 123**, one
+    above the LP threshold. They also make **L(40) ∈ {154, 155}** exact; it was previously conditional on CP-SAT;
+  - a sweep adds L(M) = LP threshold for M = 42, 44, 45, 47..51 (gap 4M − L(M) up to 8). M = 40, 41, 43, 46 are
+    open.
+  The side package stays `EXPERT_REVIEW_READY`.
+- Agentic_solvers packages were not changed this run. PR #18 is no longer open.
