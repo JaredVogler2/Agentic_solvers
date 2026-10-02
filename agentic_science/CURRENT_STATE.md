@@ -1,5 +1,10 @@
 # CURRENT STATE — publication program
 
+> Superseded 2026-10-02 for scheduled runs. The governing brief is `prompts/DAILY_DISCOVERY_PROGRAM.md` in
+> JaredVogler2/Agentic_maths; resume from `publication_scout/MASTER_STATUS.md` there. New work on these projects goes
+> to `publication_scout/opportunities/<PS-Lnnn>_<slug>/` (brief §15.1). Material here is referenced in place through
+> `canonical_paths` and is never moved when CI or Lean builds depend on it. This file is not a resume point.
+
 Last checkpoint: 2026-09-26
 Recovery rule: read this file first after any timeout.
 
