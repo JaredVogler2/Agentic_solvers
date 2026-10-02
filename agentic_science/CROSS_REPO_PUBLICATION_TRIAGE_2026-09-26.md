@@ -57,3 +57,16 @@ Agentic_solvers decisions:
   (HTTP 403). The survey's reference list contains no computer-verification source (see `PRIOR_ART.md`). No other
   change.
 
+
+## Update 2026-10-02 (second scheduled run)
+- Agentic_maths `main` (PR #116, parity cut) settles **L(32) = 123** and **L(40) = 154**, and makes the P05
+  least-length table exact for 10 ≤ M ≤ 64 (with M = 26 from the earlier run). Details are in Agentic_maths
+  `research/P05_PARITY_CUT_2026-10-02.md`.
+- This run (Agentic_maths PR #120) adds a **second exact certification by a different method** for the integrality
+  gaps (n, M) = (122, 32), (153, 40) and (64, 17). These are LP-probing proofs, a chain of exact LP-dual class
+  eliminations that does not use the parity lemma. Each proof is accepted by two independent exact checkers, one in
+  Python and one in C + GMP; the C checker was written from the format specification alone.
+- So every gap entry of the table now rests on two independent certificate types. The P05 side package (Theorem LB
+  plus the least-length table) stays `EXPERT_REVIEW_READY`. What remains is for a human: review of the parity lemma,
+  Lemma 1, and the encoding of the IRDCS definition.
+- Tree-labelling package: no change. Expert question 4 (the 2020 AKCE survey) is still open.
