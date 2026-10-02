@@ -116,7 +116,59 @@ Agentic_solvers decisions:
 - The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
 
+## Update 2026-10-02 (evening scheduled run)
+- **Agentic_maths PR #124: the P05 least-length table is exact for every 10 ≤ M ≤ 85.**
+  - L(78..85) = 301, 305, 308, 312, 316, 320, 324, 328, each at the parity threshold. The offset 4M − L(M) rises to 12 for 80 ≤ M ≤ 85.
+  - **A fifth integrality gap at (79, 304):** the plain LP is feasible there, and only the parity cut excludes it. It is the first gap since M = 64. Like (64, 246), it rests on the parity certificate alone (two independent checkers). LP probing did not finish within about 95 CPU-minutes.
+  - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker. The lower bounds were re-checked by exact LP duality (60 instances).
+- The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
+
 ## Update 2026-10-02 (night scheduled run)
+- **Agentic_maths PR #125 (merged): the P05 least-length table is exact for every 10 ≤ M ≤ 89.**
+  - L(86..89) = 332, 335, 339, 343, each at the parity threshold. There are no new integrality gaps.
+  - 4M − L(M) is 12 at M = 86 and 13 for 87 ≤ M ≤ 89.
+  - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker.
+  - The lower bounds were re-checked by exact LP duality (29 instances).
+- The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`.
+  - Expert question 4 is still blocked.
+  - OpenAlex and Semantic Scholar list the 2020 AKCE survey as gold OA (CC BY), but the publisher PDF and HTML both return HTTP 403 from this environment, and no repository copy was found (DOAJ lists only metadata).
+  - A human can likely open https://doi.org/10.1080/09728600.2020.1832853 directly in a browser.
+
+## Update 2026-10-02 (late scheduled run)
+- **Agentic_maths PR #126: the P05 least-length table is exact for every 10 ≤ M ≤ 95.**
+  - L(90..95) = 347, 351, 355, 359, 363, 366, each at the parity threshold. The offset 4M − L(M) is 13 for 87 ≤ M ≤ 94 and 14 at M = 95.
+  - **A sixth integrality gap at (94, 362):** the parity bounds force S = 27 (odd) while n is even. Two independent checkers accept it. The gaps are at M = 17, 32, 40, 64, 79, 94. A side observation: 64, 79, 94 are 15 apart, so M = 109 is a cheap test.
+  - This run also reproduced L(86..89) independently of PR #125, with identical covers.
+- The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
+- Agentic_solvers packages: no change.
+
+## Update 2026-10-02 (scheduled run, about 17:20 UTC)
+- Agentic_maths PR #126 (L(90..95), sixth parity gap (94, 362)) was merged by its own session.
+- Agentic_maths PR #127 adds exploratory work, with nothing claimed, on MPS open problem (1): can the minimum modulus
+  of an IRDCS be arbitrarily large?
+  - Bounded class size is enough.
+  - No IRDCS of length 4 ≤ n ≤ 160 consists only of residue-0 or residue-(n+1) classes (CP-SAT).
+  - Proposed proof route: an explicit skeleton plus a rainbow perfect matching (Erdős–Spencer, lopsided LLL).
+  - See Agentic_maths `research/P05_MPS1_EXPLORATION_2026-10-02.md`. Labels are `EXPERIMENTAL` and `PROPOSAL`.
+    This does not change any review package.
+- Agentic_solvers packages: no change this run.
+
+## Update 2026-10-02 (evening scheduled run)
+- Agentic_maths (branch `claude/admiring-einstein-655x4p`): further exploratory work on MPS open problem (1), with
+  nothing claimed.
+  - An IRDCS whose classes all have 2 or 3 points has minimum modulus ≥ (n + 1)/4. Such covers exist for every
+    65 ≤ n ≤ 202 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
+    search for n ≤ 35).
+  - Conjecture C23: they exist for every n ≥ 65. This would answer MPS (1) positively at the near-optimal rate
+    (n + 1)/4; Theorem LB caps the rate at 31/120.
+  - Elementary Lemma P: no IRDCS consists only of 2-point classes.
+  - Searches for an explicit linear family were negative. See Agentic_maths
+    `research/P05_MPS1_EXPLORATION_2026-10-02.md` §5. Labels: `EXPERIMENTAL`, `CONJECTURE`.
+- No review package changes in either repository. Agentic_solvers packages: no change this run.
+
+## Update 2026-10-02 (late-night scheduled run; P03)
 - **Agentic_maths P03 (Earth–Moon, n = 19 programme): leaf 16 has no counterexample.** This is conditional on the
   reduction chain: the unrefereed n ≤ 18 claim, the t = 12/15 `PROOF_DRAFT`s, and Szeider's α ≤ 2 result.
   - A five-line lemma gives α(J) ≤ 3.
