@@ -81,6 +81,20 @@ The audit found no source that states this implication; Brinkmann et al. do not 
     Bagga–Heinz 2010 (Zbl 1231.05226; all graceful labelings of Sun(n,k)) and Pambe Biatch–Bagga–Fotso 2019
     (Zbl 1428.05264; specific classes). The survey's full text is still unread, so it stays **UNVERIFIED**, but the
     risk that it contains a larger bound is now lower.
+    2026-10-02 re-check. The full text is still blocked: tandfonline returns HTTP 403 (Cloudflare) for the PDF and
+    HTML, and the Semantic Scholar and OpenAlex open-access links point back to tandfonline. The survey's reference
+    list, from the Semantic Scholar API (10 of its 11 references resolved), contains no computer-verification
+    source and does not list Doma's thesis:
+    * Truszczyński 1984;
+    * Gallian's dynamic survey;
+    * Gallian 1989;
+    * "New Classes of Graceful Unicyclic Graphs" (2015);
+    * "Gracefully Cultivating Trees on a Cycle" (2015);
+    * "New Results on Graceful Unicyclic Graphs" (2018);
+    * wheels (1979), pendant edges (2005), super edge-magic (2006), and one unrelated item.
+    This is indirect evidence only. Status stays **UNVERIFIED**. Bagga's FAU 2021 talk abstract on the same survey
+    (https://www.math.fau.edu/combinatorics2021/bagga022521.pdf) calls the conjecture "still open" and mentions no
+    computation.
   - Bagga, Heinz and Majumder (2007, 2008, 2010) generate all graceful labelings of particular unicyclic classes; this
     is not an exhaustive verification of all graphs of an order.
   - Consequence: our n ≤ 19 extends the known exhaustive bound from 9 to 19 (n ≤ 18 at the time of the correction). It is not a first bound.
