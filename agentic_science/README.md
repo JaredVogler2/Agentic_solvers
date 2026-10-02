@@ -1,5 +1,10 @@
 # Agentic Science
 
+> Superseded 2026-10-02 for scheduled runs. The governing brief is `prompts/DAILY_DISCOVERY_PROGRAM.md` in
+> JaredVogler2/Agentic_maths; resume from `publication_scout/MASTER_STATUS.md` there. New work on these projects goes
+> to `publication_scout/opportunities/<PS-Lnnn>_<slug>/` (brief §15.1). Material here is referenced in place through
+> `canonical_paths` and is never moved when CI or Lean builds depend on it. This file is not a resume point.
+
 An autonomous computational-mathematics research program, run from the brief in [`../Prompt-0`](../Prompt-0).
 
 The aim is correct, independently verifiable, publishable results — restricted theorems, new families, record constructions, certified classifications — not claims to have solved the famous parent problems.
