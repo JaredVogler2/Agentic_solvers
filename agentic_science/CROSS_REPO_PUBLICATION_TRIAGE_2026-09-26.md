@@ -159,7 +159,7 @@ Agentic_solvers decisions:
 - Agentic_maths (branch `claude/admiring-einstein-655x4p`): further exploratory work on MPS open problem (1), with
   nothing claimed.
   - An IRDCS whose classes all have 2 or 3 points has minimum modulus ≥ (n + 1)/4. Such covers exist for every
-    65 ≤ n ≤ 160 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
+    65 ≤ n ≤ 202 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
     search for n ≤ 32).
   - Conjecture C23: they exist for every n ≥ 65. This would answer MPS (1) positively at the near-optimal rate
     (n + 1)/4; Theorem LB caps the rate at 31/120.
