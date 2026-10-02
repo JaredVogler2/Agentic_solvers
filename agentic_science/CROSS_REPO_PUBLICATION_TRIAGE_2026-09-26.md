@@ -154,3 +154,16 @@ Agentic_solvers decisions:
   - See Agentic_maths `research/P05_MPS1_EXPLORATION_2026-10-02.md`. Labels are `EXPERIMENTAL` and `PROPOSAL`.
     This does not change any review package.
 - Agentic_solvers packages: no change this run.
+
+## Update 2026-10-02 (evening scheduled run)
+- Agentic_maths (branch `claude/admiring-einstein-655x4p`): further exploratory work on MPS open problem (1), with
+  nothing claimed.
+  - An IRDCS whose classes all have 2 or 3 points has minimum modulus ≥ (n + 1)/4. Such covers exist for every
+    65 ≤ n ≤ 202 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
+    search for n ≤ 35).
+  - Conjecture C23: they exist for every n ≥ 65. This would answer MPS (1) positively at the near-optimal rate
+    (n + 1)/4; Theorem LB caps the rate at 31/120.
+  - Elementary Lemma P: no IRDCS consists only of 2-point classes.
+  - Searches for an explicit linear family were negative. See Agentic_maths
+    `research/P05_MPS1_EXPLORATION_2026-10-02.md` §5. Labels: `EXPERIMENTAL`, `CONJECTURE`.
+- No review package changes in either repository. Agentic_solvers packages: no change this run.
