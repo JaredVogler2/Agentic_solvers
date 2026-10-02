@@ -74,3 +74,16 @@ Agentic_solvers decisions:
   longer needed for the table.
 - Agentic_solvers packages: no change this run. The tree-labelling package is still `EXPERT_REVIEW_READY`, and
   expert question 4 (the 2020 AKCE survey full text) is still open.
+
+## Update 2026-10-02 (scheduled run)
+- The Agentic_maths P05 least-length side package now has an exact table for every 10 ≤ M ≤ 65.
+  - PR #116 (merged) introduced a parity cut: the number of odd-size classes of an IRDCS of [1, n] is ≡ n mod 2. It
+    closes every integrality gap seen so far: (M, n) = (17, 64), (32, 122), (40, 153) and (64, 246). Together with
+    the PR #113 covers (lengths 123 and 124 at M = 32; length 154 at M = 40, found by HiGHS), this gives L(32) = 123
+    and L(40) = 154.
+  - PR #117 adds L(58) = 223, L(59) = 227, L(60) = 231 and L(65) = 250. Each cover is accepted by three verifiers,
+    and the lower bounds are exact parity certificates that are independently re-checked.
+  - In every case L(M) equals the parity threshold (Conjecture D′).
+  - See Agentic_maths `research/P05_PARITY_CUT_2026-10-02.md`.
+- Agentic_solvers packages are unchanged this run. The tree-labelling package is still `EXPERT_REVIEW_READY`, and its
+  open gate (expert question 4, the 2020 AKCE survey) still needs a human with journal access.
