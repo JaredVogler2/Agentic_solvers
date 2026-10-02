@@ -72,6 +72,15 @@ The audit found no source that states this implication; Brinkmann et al. do not 
     the survey page reproduce only the Doma sentence ("all unicyclic graphs on up to nine edges (except C5, C6 and
     C9) are graceful") and Gallian's "out of reach" remark; no larger computer bound surfaced. The survey's full text
     remains **UNVERIFIED**; a library copy is still needed.
+  - **Fourth retrieval attempt (2026-10-02, scheduled run).**
+    * Semantic Scholar lists the survey as Gold open access (CC BY), with its PDF at tandfonline. That PDF, the full
+      text page, CORE and the Wayback Machine (no snapshot) were all refused or empty (HTTP 403, Cloudflare). fatcat
+      reset the connection.
+    * A web search found J. Bagga's abstract for the 2021 FAU combinatorics conference, "Graceful Labelings of
+      Unicyclic Graphs" (math.fau.edu/combinatorics2021/bagga022521.pdf). It summarises the same survey and says
+      only that Truszczyński's conjecture "is still open". It gives no computational bound.
+    * The full text is still **UNVERIFIED**. Since it is CC BY, a human with ordinary browser access should be able
+      to download it.
   - **zbMATH / OpenAlex check (2026-09-27, later scheduled run).** The survey is Zbl 1477.05159 (DOI match via the
     zbMATH Open API). The zbMATH review by R. Euler says: "This conjecture is still open and the authors survey large
     classes of unicyclic graphs known to be graceful. Finally, they show the gracefulness of [star-plus-paths
