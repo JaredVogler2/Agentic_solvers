@@ -160,7 +160,7 @@ Agentic_solvers decisions:
   nothing claimed.
   - An IRDCS whose classes all have 2 or 3 points has minimum modulus ≥ (n + 1)/4. Such covers exist for every
     65 ≤ n ≤ 202 (explicit, verified covers) and for no n ≤ 64 with n ≡ 0 (mod 4) (CP-SAT, plus an exhaustive C
-    search for n ≤ 32).
+    search for n ≤ 35).
   - Conjecture C23: they exist for every n ≥ 65. This would answer MPS (1) positively at the near-optimal rate
     (n + 1)/4; Theorem LB caps the rate at 31/120.
   - Elementary Lemma P: no IRDCS consists only of 2-point classes.
