@@ -115,3 +115,11 @@ Agentic_solvers decisions:
   - The lower bounds were independently re-checked by exact LP duality (51 instances).
 - The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
+
+## Update 2026-10-02 (evening scheduled run)
+- **Agentic_maths PR #124: the P05 least-length table is exact for every 10 ≤ M ≤ 85.**
+  - L(78..85) = 301, 305, 308, 312, 316, 320, 324, 328, each at the parity threshold. The offset 4M − L(M) rises to 12 for 80 ≤ M ≤ 85.
+  - **A fifth integrality gap at (79, 304):** the plain LP is feasible there, and only the parity cut excludes it. It is the first gap since M = 64. Like (64, 246), it rests on the parity certificate alone (two independent checkers). LP probing did not finish within about 95 CPU-minutes.
+  - The covers are accepted by the Python, C and Rust verifiers and a from-scratch checker. The lower bounds were re-checked by exact LP duality (60 instances).
+- The side package stays `EXPERT_REVIEW_READY`. The expert questions are unchanged, apart from the extra gap and the longer table.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
