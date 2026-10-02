@@ -189,3 +189,14 @@ Agentic_solvers decisions:
   convention (#130). This run did not do the bootstrap, so as not to collide with a session that may be running it.
   The P03 work stays in `research/` and `results/P03/`, and the bootstrap should register a P03 opportunity folder
   that points there.
+
+## Update 2026-10-02 (late scheduled run, session_01QqUN5gzN9GHQqX4A4FHaJ3)
+- **Agentic_maths PR #131: candidate answer to MPS open problem (1).**
+  - Theorem M: for every t ≥ 5 with gcd(t, 6) = 1 there is an explicit IRDCS of [1, 45t]. Its classes have 2 or 3
+    points and its moduli are exactly [12t − h, 31t + h], where h = (t − 1)/2. So the minimum modulus of an IRDCS can be
+    arbitrarily large (n/min < 3.913; the proven limit is ≈ 3.871).
+  - Labels: `PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`. It was checked for every admissible t ≤ 999, three verifiers
+    accept 76 certificates, and an agent red-team found no error.
+  - Next: a novelty citation search, Lean, and expert review. The hub opportunity folder is `PS-L055`.
+- Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`; expert question 4
+  still needs journal access (the AKCE survey returns 403).
