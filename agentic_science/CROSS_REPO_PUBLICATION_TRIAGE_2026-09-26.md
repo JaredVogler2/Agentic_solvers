@@ -200,3 +200,7 @@ Agentic_solvers decisions:
   - Next: a novelty citation search, Lean, and expert review. The hub opportunity folder is `PS-L055`.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`; expert question 4
   still needs journal access (the AKCE survey returns 403).
+
+## Update 2026-10-02 (late scheduled run, session 01Eohwq9)
+- **Agentic_maths Theorem M (MPS open problem (1)) was re-checked by a third literal checker** (`results/P05/large_minmod/blowup/indep_check_theorem_M.py`). It covers all 134 admissible t ≤ 399 and t = 1001, 2003, with moduli exactly [12t − h, 31t + h]. It checks the generator's output, not the proof. Status unchanged: candidate, waiting on human expert review and the novelty audit.
+- This session independently tried the same blow-up route with a different gadget library and no run absorber. The design LP is feasible from T = 72, but no integral design was found, so that attempt is superseded by Theorem M. It is recorded in Agentic_maths `research/P05_MPS_Q1_BLOWUP_2026-10-02.md`.
