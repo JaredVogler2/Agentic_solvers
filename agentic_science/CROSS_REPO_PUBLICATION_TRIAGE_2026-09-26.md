@@ -115,3 +115,25 @@ Agentic_solvers decisions:
   - The lower bounds were independently re-checked by exact LP duality (51 instances).
 - The side package stays `EXPERT_REVIEW_READY`; only the table length changes.
 - Agentic_solvers packages: no change. The tree-labelling package is still `EXPERT_REVIEW_READY`, and expert question 4 still needs journal access.
+
+## Update 2026-10-02 (night scheduled run)
+- **Agentic_maths P03 (Earth–Moon, n = 19 programme): leaf 16 has no counterexample.** This is conditional on the
+  reduction chain: the unrefereed n ≤ 18 claim, the t = 12/15 `PROOF_DRAFT`s, and Szeider's α ≤ 2 result.
+  - A five-line lemma gives α(J) ≤ 3.
+  - Every J − T is then one of 1,522 + 42 explicit 15-vertex bases. Neither the 1,522 nor the 42 can be extended
+    back to J: exact attachment SAT finds 0 solutions.
+  - The 42 come from 500,000 12-vertex cores R. SMS and geng plus a C filter (5.4 × 10^9 graphs) give the same set of
+    cores.
+  - An independent referee re-implemented every finite step and found no blocking issue.
+  - **Leaf 11 (K6 ∨ C5) is the only open leaf before N10 ≥ 20**, which would be a new lower bound on the order of a
+    10-chromatic biplanar graph. Not yet expert-review ready, because leaf 11 is open.
+  - See Agentic_maths `research/P03_LEAF16_ALPHA3_2026-10-02.md` and `research/P03_LEAF16_REFEREE_2026-10-02.md`.
+- **Decision:** P03 moves from MAYBE to **active, high priority**. The next run should attack leaf 11 with the
+  exact-clause method that closed leaf 16; the plan is at the end of the leaf-16 note.
+- **Tree labelling (expert question 4):** a fourth retrieval attempt failed (`labeling_conjectures/PRIOR_ART.md`).
+  Semantic Scholar marks the 2020 AKCE survey as Gold open access (CC BY), but every route from this container is
+  blocked by Cloudflare. A human with a browser can download it directly.
+- **Process:** Agentic_maths `main` now has the daily discovery program brief (#129) and the per-opportunity folder
+  convention (#130). This run did not do the bootstrap, so as not to collide with a session that may be running it.
+  The P03 work stays in `research/` and `results/P03/`, and the bootstrap should register a P03 opportunity folder
+  that points there.
